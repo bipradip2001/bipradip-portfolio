@@ -6,14 +6,14 @@ import { lightboxFor } from '../lib/lightboxData';
 ---
 <section id="motion" class="section reels" aria-labelledby="motion-title">
   <header class="sec-head">
-    <p class="eyebrow">05 — Production &amp; motion</p>
+    <p class="eyebrow">05 / production &amp; motion</p>
     <h2 id="motion-title" class="display sec-title">Reels &amp; <span class="dim">Motion</span></h2>
     <p class="sec-sub">Short-form, product films and motion graphics. Hover to preview, click to watch.</p>
   </header>
   <div class="reels__grid">
     {reels.map((r) => (
       <button type="button" class="reel" data-cursor="Play" data-hover-host data-lightbox={lightboxFor(r.loop, r.title, r.full)}>
-        <Media key={r.loop} alt={`${r.title} — video preview`} play="hover" sizes="(max-width: 768px) 50vw, 20vw" />
+        <Media key={r.loop} alt={`${r.title}: video preview`} play="hover" sizes="(max-width: 768px) 50vw, 20vw" />
         <span class="reel__title">{r.title}</span>
         <span class="reel__play" aria-hidden="true">▶</span>
       </button>

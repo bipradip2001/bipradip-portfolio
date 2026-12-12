@@ -9,13 +9,13 @@ const sizes = ['xl', 's', 's', 'tall', 'm', 'm', 'wide', 's', 'tall', 's', 'm', 
 ---
 <section id="photography" class="section photos" aria-labelledby="photo-title">
   <header class="sec-head">
-    <p class="eyebrow">03 — Through the lens</p>
+    <p class="eyebrow">03 / through the lens</p>
     <h2 id="photo-title" class="display sec-title">Photo<span class="dim">graphy</span></h2>
-    <p class="sec-sub">Interiors, jewellery and product — shot and graded in-house.</p>
+    <p class="sec-sub">Interiors, jewellery and product, shot and graded in-house.</p>
   </header>
   <div class="photos__grid">
     {photos.map((k, i) => (
-      <button type="button" class:list={['photo', `photo--${sizes[i % sizes.length]}`]} data-cursor="Open" data-lightbox={lightboxFor(k, `Photograph — ${label(k)}`)}>
+      <button type="button" class:list={['photo', `photo--${sizes[i % sizes.length]}`]} data-cursor="Open" data-lightbox={lightboxFor(k, `Photograph: ${label(k)}`)}>
         <Media key={k} alt={`Photograph: ${label(k)}`} sizes="(max-width: 768px) 100vw, 40vw" />
         <span class="photo__cap">{String(i + 1).padStart(2, '0')} · {label(k)}</span>
       </button>

@@ -2,77 +2,72 @@
 import Media from './Media.astro';
 import Marquee from './Marquee.astro';
 import Scribble from './Scribble.astro';
+import Tape from './Tape.astro';
 import { profile, marquee } from '../data/site';
-const icons = ['Ps', 'Ai', '▶', '◎'];
+// "…create brands that stand out and sell." → highlight the last phrase in orange marker.
+const tagEnd = 'stand out and sell.';
+const tagStart = profile.tagline.endsWith(tagEnd) ? profile.tagline.slice(0, -tagEnd.length) : profile.tagline;
+const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ads Matter: 40+ brands, 500+ brand creatives, 150+ campaigns, 375% social engagement growth';
 ---
 <section id="hero" class="hero">
   <div class="hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow hand hero__eyebrow"><span class="dot"></span> {profile.name}, <span class="scribble-wrap">Bengaluru<Scribble kind="circle" /></span></p>
+      <p class="eyebrow hand hero__eyebrow">
+        <span class="hero__handle" aria-hidden="true"></span>
+        <span>{profile.name}, <span class="scribble-wrap">Bengaluru<Scribble kind="circle" /></span>, India</span>
+      </p>
       <h1 class="display hero__title">
         <span class="line"><span class="line__inner">Brand</span></span>{" "}
-        <span class="line"><span class="line__inner">Marketing</span></span>{" "}
+        <span class="line"><span class="line__inner"><span class="hl">Marketing</span></span></span>{" "}
         <span class="line"><span class="line__inner">&amp; Content</span></span>{" "}
         <span class="line"><span class="line__inner dim">Specialist</span></span>
       </h1>
       <div class="hero__foot">
-        <p class="hero__tagline" data-reveal>{profile.tagline}</p>
+        <p class="hero__tagline" data-reveal>{tagStart}{profile.tagline.endsWith(tagEnd) && <span class="hl-o">{tagEnd}</span>}</p>
         <a href="#work" class="hero__cta" data-cursor="View" data-reveal>
           <span>See the work</span><span class="hero__arrow" aria-hidden="true">↓</span>
         </a>
       </div>
     </div>
-    <div class="hero__visual" data-reveal>
-      <div class="orbit" aria-hidden="true">
-        <svg class="orbit__ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" /></svg>
-        <div class="orbit__spin">
-          {icons.map((ic, i) => <span class="orbit__icon" style={`--a:${i * 90 + 20}deg`}><span>{ic}</span></span>)}
-        </div>
-      </div>
-      <div class="hero__portrait">
-        <Media key={profile.portrait} alt="Portrait of Bipradip Mandal" priority sizes="(max-width: 768px) 70vw, 30vw" />
-      </div>
-    </div>
+    <figure class="hero__poster" data-reveal>
+      <Tape tone="yellow" angle={-8} class="hero__tape1" />
+      <Tape tone="orange" angle={12} class="hero__tape2" />
+      <Media key={profile.portrait} alt={posterAlt} priority sizes="(max-width: 900px) 300px, 34vw" />
+      <p class="hero__note hand" aria-hidden="true">that's me!</p>
+      <Scribble kind="arrow" color="ink" class="hero__note-arrow" />
+    </figure>
   </div>
   <Marquee items={marquee} />
 </section>
 
 <style>
-  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 6vh, 4rem); padding-top: 7rem; }
-  .hero__grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 4vw, 5rem); align-items: end; padding-inline: var(--pad); max-width: var(--maxw); margin: 0 auto; width: 100%; }
-  .hero__eyebrow { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.5rem; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 10px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
-  .hero__title { font-size: clamp(3rem, 1rem + 7.2vw, 8.8rem); }
-  .line { display: block; overflow: hidden; padding-bottom: .04em; }
+  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 6vh, 4rem); padding-top: 6.5rem; }
+  .hero__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-inline: calc(var(--pad) + 2.5rem) var(--pad); max-width: var(--maxw); margin: 0 auto; width: 100%; }
+  .hero__eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.5rem; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.8rem); color: var(--ink); }
+  .hero__handle { flex: none; width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--ink); }
+  .hero__title { font-size: clamp(3rem, 1rem + 6.6vw, 8.2rem); }
+  .line { display: block; overflow: hidden; padding-bottom: .06em; }
   .line__inner { display: inline-block; }
   .hero__foot { display: flex; gap: 2rem; align-items: center; justify-content: space-between; margin-top: 2.25rem; flex-wrap: wrap; }
-  .hero__tagline { max-width: 30ch; color: var(--muted-2); font-size: 1.1rem; margin: 0; }
-  .hero__cta { display: inline-flex; align-items: center; gap: .9rem; font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; padding: 1rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; transition: background .4s var(--ease-out), color .4s, border-color .4s; }
-  .hero__cta:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .hero__tagline { max-width: 32ch; color: var(--ink); font-size: 1.1rem; margin: 0; }
+  .hero__cta { display: inline-flex; align-items: center; gap: .9rem; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; padding: 1rem 1.4rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--accent); color: var(--ink); box-shadow: var(--shadow-ink); transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+  .hero__cta:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
   .hero__arrow { display: inline-block; animation: nudge 1.8s var(--ease-in-out) infinite; }
   @keyframes nudge { 50% { transform: translateY(4px); } }
 
-  .hero__visual { position: relative; aspect-ratio: 4/5; max-width: 460px; justify-self: end; width: 100%; }
-  .hero__portrait { position: absolute; inset: 9%; border-radius: 999px 999px 24px 24px; overflow: hidden; }
-  .hero__portrait :global(.media) { height: 100%; aspect-ratio: auto; }
-  .hero__portrait :global(img) { object-position: 50% 20%; filter: grayscale(.15) contrast(1.05); }
-  .orbit { position: absolute; inset: -6%; }
-  .orbit__ring { width: 100%; height: 100%; overflow: visible; }
-  .orbit__ring circle { fill: none; stroke: var(--accent); stroke-width: .35; stroke-dasharray: 1.6 2.4; animation: dash 30s linear infinite; }
-  @keyframes dash { to { stroke-dashoffset: -100; } }
-  .orbit__spin { position: absolute; inset: 0; animation: spin 40s linear infinite; }
-  .orbit__icon { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(calc(min(460px, 38vw) * .56)); }
-  .orbit__icon > span { position: absolute; translate: -50% -50%; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-weight: 700; font-size: .85rem; animation: spin 40s linear infinite reverse; box-shadow: 0 8px 30px rgba(255,106,26,.35); }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .orbit__icon { animation: none; }
-  .orbit__spin .orbit__icon > span { rotate: calc(var(--a) * -1); }
+  .hero__poster { position: relative; margin: 0; justify-self: center; width: min(100%, 420px); rotate: 3deg; }
+  .hero__poster :global(.media) { display: block; border-radius: 3px; overflow: hidden; box-shadow: 0 18px 40px rgba(21,21,21,.22), 0 2px 6px rgba(21,21,21,.12); }
+  .hero__poster :global(img) { width: 100%; height: auto; display: block; }
+  .hero__poster :global(.hero__tape1) { top: -12px; left: 18%; }
+  .hero__poster :global(.hero__tape2) { top: -8px; right: -14px; }
+  .hero__note { position: absolute; left: -9.5rem; bottom: 22%; margin: 0; font-size: 2rem; font-weight: 700; rotate: -8deg; color: var(--ink); }
+  .hero__poster :global(.hero__note-arrow) { position: absolute; left: -5.2rem; bottom: 12%; rotate: -6deg; }
 
   @media (max-width: 900px) {
-    .hero__grid { grid-template-columns: 1fr; }
-    .hero__visual { justify-self: center; max-width: 320px; order: -1; }
-    .orbit__icon { transform: rotate(var(--a)) translateX(calc(min(320px, 70vw) * .56)); }
-    .orbit__icon > span { width: 36px; height: 36px; font-size: .7rem; }
+    .hero { padding-top: 5.5rem; }
+    .hero__grid { grid-template-columns: 1fr; padding-inline: var(--pad); }
+    .hero__poster { order: -1; width: min(72vw, 300px); }
+    .hero__note, .hero__poster :global(.hero__note-arrow) { display: none; }
   }
   :global(html.motion) .line__inner { transform: translateY(110%); }
   :global(html.motion) [data-reveal] { opacity: 0; transform: translateY(24px); }

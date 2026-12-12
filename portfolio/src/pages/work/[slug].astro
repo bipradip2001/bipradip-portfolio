@@ -11,7 +11,7 @@ interface Props { project: Project; next: Project }
 const { project: p, next } = Astro.props;
 const og = (media as any)[p.cover]?.webp ?? (media as any)[p.cover]?.poster;
 ---
-<Base title={`${p.title} — Bipradip Mandal`} description={`${p.title}: ${p.line} Work by Bipradip Mandal ${p.credit}.`} ogImage={og}>
+<Base title={`${p.title} | Bipradip Mandal`} description={`${p.title}: ${p.line} Work by Bipradip Mandal ${p.credit}.`} ogImage={og}>
   <article class="project">
     <header class="project__head section">
       <a href="/#work" class="project__back" data-cursor-hover>← All work</a>
@@ -24,7 +24,7 @@ const og = (media as any)[p.cover]?.webp ?? (media as any)[p.cover]?.poster;
     </header>
 
     <div class="project__cover">
-      <Media key={p.cover} alt={`${p.title} — cover`} priority sizes="100vw" />
+      <Media key={p.cover} alt={`${p.title}: cover`} priority sizes="100vw" />
     </div>
 
     {p.results && (
@@ -41,7 +41,7 @@ const og = (media as any)[p.cover]?.webp ?? (media as any)[p.cover]?.poster;
         <div class="project__vgrid">
           {p.videos.map((v) => (
             <figure class="pv" data-hover-host>
-              <Media key={v.loop} alt={`${p.title} — ${v.title}`} play="view" sizes="(max-width: 768px) 50vw, 25vw" />
+              <Media key={v.loop} alt={`${p.title}: ${v.title}`} play="view" sizes="(max-width: 768px) 50vw, 25vw" />
               <figcaption>{v.title}</figcaption>
             </figure>
           ))}
@@ -53,7 +53,7 @@ const og = (media as any)[p.cover]?.webp ?? (media as any)[p.cover]?.poster;
       <section class="section project__gallery" aria-label="Gallery">
         <p class="eyebrow">Stills</p>
         <div class="project__ggrid">
-          {p.gallery.map((g, i) => <div class:list={['pg', { 'pg--wide': i % 5 === 0 }]} data-reveal-up><Media key={g} alt={`${p.title} — still ${i + 1}`} sizes="(max-width: 768px) 100vw, 50vw" /></div>)}
+          {p.gallery.map((g, i) => <div class:list={['pg', { 'pg--wide': i % 5 === 0 }]} data-reveal-up><Media key={g} alt={`${p.title}: still ${i + 1}`} sizes="(max-width: 768px) 100vw, 50vw" /></div>)}
         </div>
       </section>
     )}

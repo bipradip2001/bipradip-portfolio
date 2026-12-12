@@ -3,7 +3,7 @@ import { roles, profile } from '../data/site';
 ---
 <section id="experience" class="section timeline" aria-labelledby="exp-title">
   <header class="sec-head">
-    <p class="eyebrow">06 — Experience · {profile.years} years</p>
+    <p class="eyebrow">06 / experience · {profile.years} years</p>
     <h2 id="exp-title" class="display sec-title">The <span class="dim">Path</span></h2>
   </header>
   <div class="timeline__body">
@@ -24,6 +24,7 @@ import { roles, profile } from '../data/site';
   </div>
 </section>
 <style is:global>
+  .timeline { overflow-x: clip; }
   .timeline__body { position: relative; padding-left: clamp(2rem, 5vw, 4.5rem); }
   .timeline__rail { position: absolute; left: clamp(.4rem, 1.2vw, 1rem); top: .5rem; bottom: 0; width: 2px; background: var(--line); }
   .timeline__progress { position: absolute; inset: 0; background: var(--accent); transform-origin: top; transform: scaleY(1); }
@@ -37,5 +38,5 @@ import { roles, profile } from '../data/site';
   .role__bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: .8rem; color: #d5d1cb; }
   .role__bullets li { padding-left: 1.4rem; position: relative; }
   .role__bullets li::before { content: '→'; position: absolute; left: 0; color: var(--muted); }
-  @media (max-width: 767px) { .role { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) { .role { grid-template-columns: minmax(0, 1fr); } .role__title { overflow-wrap: anywhere; } }
 </style>

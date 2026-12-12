@@ -34,3 +34,23 @@ test('decorations are hidden from assistive tech', async ({ page }) => {
   expect(bad).toBe(0);
   expect(await page.locator('.scribble').count()).toBeGreaterThan(0);
 });
+
+test('no em dashes anywhere', async ({ page }) => {
+  for (const url of ['/', '/work/ksfic/', '/work/hunkal-stays/', '/nope']) {
+    await page.goto(url);
+    const text = await page.evaluate(() => document.title + document.body.innerText + (document.querySelector('meta[name="description"]')?.getAttribute('content') ?? ''));
+    expect(text, url).not.toContain('—');
+  }
+});
+
+test.describe('360px phone', () => {
+  test.use({ viewport: { width: 360, height: 780 } });
+  test('no horizontal scroll on a 360px phone', async ({ page }) => {
+    for (const url of ['/', '/work/ksfic/']) {
+      await page.goto(url);
+      await page.waitForTimeout(800);
+      const [sw, iw] = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+      expect(sw, url).toBeLessThanOrEqual(iw);
+    }
+  });
+});

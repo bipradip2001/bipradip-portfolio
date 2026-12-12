@@ -39,3 +39,23 @@ test.describe('reduced motion', () => {
     await expect(page.locator('#proof .stat__value').first()).toHaveText('11.6x');
   });
 });
+
+test('hero shows the poster and no orbit or live dot', async ({ page }) => {
+  await page.goto('/');
+  const img = page.locator('.hero__poster img');
+  await expect(img).toBeVisible({ timeout: 4000 });
+  expect(await img.evaluate((i: HTMLImageElement) => i.currentSrc)).toContain('good-ads-matter');
+  await expect(page.locator('.orbit')).toHaveCount(0);
+  await expect(page.locator('.hero .dot')).toHaveCount(0);
+  await expect(page.locator('.hero__handle')).toBeVisible();
+  await expect(page.locator('.hero .hl').first()).toHaveText('Marketing');
+});
+
+test('poster is shown whole', async ({ page }) => {
+  await page.goto('/');
+  const img = page.locator('.hero__poster img');
+  await expect(img).toBeVisible({ timeout: 4000 });
+  const r = await img.evaluate((i: HTMLImageElement) => ({ box: i.offsetWidth / i.offsetHeight, fit: getComputedStyle(i).objectFit }));
+  if (r.fit === 'cover') expect(Math.abs(r.box - 1024 / 1536)).toBeLessThan(0.02);
+  else expect(Math.abs(r.box - 1024 / 1536)).toBeLessThan(0.02);
+});

@@ -28,7 +28,7 @@ export const profile = {
     "I build brand identity systems and content strategies that make brands recognizable, then use paid channels to scale what's already working. From guidelines to shoot to final creative, I own the whole process.",
   email: 'bipradipm2001@gmail.com',
   linkedin: 'https://linkedin.com/in/bipradip',
-  portrait: 'portrait/bipradip',
+  portrait: 'portrait/good-ads-matter',
   years: 3,
 };
 
@@ -63,7 +63,7 @@ export const projects: Project[] = [
   {
     slug: 'ramaiah',
     title: 'Ramaiah',
-    line: 'Admission ad series — Commerce, Humanities, Masters, Science.',
+    line: 'Admission ad series: Commerce, Humanities, Masters, Science.',
     credit,
     tags: ['Ad Films', 'Production'],
     cover: 'reel/ramaiah-commerce',
@@ -184,7 +184,7 @@ export const tools: Tool[] = [
 
 export const budgets = ['<₹10,000', '₹10,000 – ₹30,000', '₹30,000 – ₹80,000', '₹80,000 – ₹1,00,000'];
 
-// "See all" links under each gallery — full folders on Google Drive (must stay shared as "Anyone with the link").
+// "See all" links under each gallery: full folders on Google Drive (must stay shared as "Anyone with the link").
 export const driveFolders = {
   photography: 'https://drive.google.com/drive/folders/1Vn7iOUS0qGx56Tj5d-E2NckuEiayKhPt',
   design: 'https://drive.google.com/drive/folders/1zRFndcL0xM6puv2oEGEdp07F5MgQ02wP',

@@ -64,3 +64,10 @@ describe('media keys', () => {
     expect(site.posters).toHaveLength(12);
   });
 });
+
+import * as siteAll from '../../src/data/site';
+describe('copy rules', () => {
+  it('no em dash in site data', () => {
+    expect(JSON.stringify(siteAll)).not.toContain('—');
+  });
+});

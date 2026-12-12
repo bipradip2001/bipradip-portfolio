@@ -29,11 +29,11 @@ export function initContact(): void {
     if (r === 'ok') {
       form.reset();
       status.classList.add('is-ok');
-      status.textContent = "Thanks — I'll reply within a day or two.";
+      status.textContent = "Thanks, I'll reply within a day or two.";
     } else {
       status.classList.add('is-error');
       const email = document.querySelector<HTMLElement>('.copy-email')?.dataset.email ?? '';
-      status.textContent = `Couldn't send right now. Your message is still here — try again, or email ${email}.`;
+      status.textContent = `Couldn't send right now. Your message is still here. Try again, or email ${email}.`;
     }
   });
 

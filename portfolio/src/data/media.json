@@ -260,6 +260,15 @@
     "w": 1125,
     "h": 2000
   },
+  "portrait/good-ads-matter": {
+    "type": "image",
+    "webp": "/media/portrait/good-ads-matter.webp",
+    "avif": "/media/portrait/good-ads-matter.avif",
+    "webpSm": "/media/portrait/good-ads-matter-sm.webp",
+    "avifSm": "/media/portrait/good-ads-matter-sm.avif",
+    "w": 1024,
+    "h": 1536
+  },
   "poster/01-darsh-bollywood": {
     "type": "image",
     "webp": "/media/poster/01-darsh-bollywood.webp",

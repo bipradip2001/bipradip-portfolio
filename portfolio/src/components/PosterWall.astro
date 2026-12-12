@@ -7,13 +7,13 @@ const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, 
 ---
 <section id="design" class="section posters" aria-labelledby="design-title">
   <header class="sec-head">
-    <p class="eyebrow">04 — Graphic design</p>
+    <p class="eyebrow">04 / graphic design</p>
     <h2 id="design-title" class="display sec-title">Poster <span class="dim">Wall</span></h2>
     <p class="sec-sub">Event key art, social campaigns and brand creatives.</p>
   </header>
   <div class="posters__grid">
     {posters.map((k, i) => (
-      <button type="button" class="poster" style={`--i:${i}`} data-cursor="Open" data-lightbox={lightboxFor(k, `Poster — ${label(k)}`)}>
+      <button type="button" class="poster" style={`--i:${i}`} data-cursor="Open" data-lightbox={lightboxFor(k, `Poster: ${label(k)}`)}>
         <span class="poster__inner"><Media key={k} alt={`Poster: ${label(k)}`} sizes="(max-width: 768px) 50vw, 25vw" /></span>
       </button>
     ))}

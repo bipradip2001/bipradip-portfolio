@@ -83,7 +83,7 @@ test('video blocked: spread still shows poster', async ({ page }) => {
 
 test('KSFIC page shows exact line and results', async ({ page }) => {
   await page.goto('/work/ksfic');
-  await expect(page).toHaveTitle(/^KSFIC — Bipradip Mandal/);
+  await expect(page).toHaveTitle(/^KSFIC \| Bipradip Mandal/);
   await expect(page.locator('.project__line')).toHaveText('KSFIC, a Karnataka state government body. Meta + Google Ads.');
   await expect(page.locator('.result__value')).toHaveText(['30–40%', '11.6x']);
 });
