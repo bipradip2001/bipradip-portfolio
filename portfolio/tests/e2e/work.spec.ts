@@ -1,0 +1,100 @@
+import { test, expect, type Page } from '@playwright/test';
+
+const spreads = (p: Page) => p.locator('#work .spread');
+const skipLoader = async (p: Page) => { await p.addInitScript(() => sessionStorage.setItem('seenLoader', '1')); };
+
+test('desktop: 4 spreads in order, each credited, horizontal track moves on scroll', async ({ page }) => {
+  await skipLoader(page);
+  await page.goto('/');
+  await expect(spreads(page)).toHaveCount(4);
+  await expect(page.locator('#work .spread__title')).toHaveText(['KSFIC', 'Ramaiah', 'FirstClub', 'Hunkal Stays']);
+  for (let i = 0; i < 4; i++) await expect(spreads(page).nth(i)).toContainText('at Sukha Dukha Media');
+  const track = page.locator('#work .work__track');
+  const top = await page.locator('#work').evaluate((e) => e.getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => scrollTo(0, y), top);
+  await page.waitForTimeout(400);
+  const x0 = await track.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41);
+  await page.evaluate((y) => scrollTo(0, y + innerHeight * 1.5), top);
+  await page.waitForTimeout(1200);
+  const x1 = await track.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41);
+  expect(x1).toBeLessThan(x0 - 100);
+});
+
+for (const [name, opts] of [
+  ['mobile', { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }],
+  ['reduced motion', { reducedMotion: 'reduce' as const }],
+] as const) {
+  test.describe(name, () => {
+    test.use(opts as any);
+    test('spreads stack vertically with no horizontal overflow', async ({ page }) => {
+      await skipLoader(page);
+      await page.goto('/');
+      const xs = await spreads(page).evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
+      expect(new Set(xs).size).toBe(1);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(over).toBeLessThanOrEqual(0);
+    });
+  });
+}
+
+test('resize while pinned does not leave work overlapping the next section', async ({ page }) => {
+  await skipLoader(page);
+  await page.goto('/');
+  const top = await page.locator('#work').evaluate((e) => e.getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => scrollTo(0, y + 300), top);
+  await page.setViewportSize({ width: 800, height: 900 });
+  await page.waitForTimeout(400);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(600);
+  await page.locator('#photography').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  const [workBottom, photoTop] = await page.evaluate(() => [
+    document.querySelector('#work')!.getBoundingClientRect().bottom,
+    document.querySelector('#photography')!.getBoundingClientRect().top,
+  ]);
+  expect(workBottom).toBeLessThanOrEqual(photoTop + 1);
+});
+
+test('keyboard: all spread links reachable with visible focus', async ({ page }) => {
+  await skipLoader(page);
+  await page.goto('/');
+  const hrefs: string[] = [];
+  for (let i = 0; i < 40 && hrefs.length < 4; i++) {
+    await page.keyboard.press('Tab');
+    const info = await page.evaluate(() => {
+      const a = document.activeElement as HTMLElement;
+      return a?.classList.contains('spread') ? { href: a.getAttribute('href'), outline: getComputedStyle(a).outlineStyle } : null;
+    });
+    if (info) { hrefs.push(info.href!); expect(info.outline).not.toBe('none'); }
+  }
+  expect(hrefs).toEqual(['/work/ksfic', '/work/ramaiah', '/work/firstclub', '/work/hunkal-stays']);
+});
+
+test('video blocked: spread still shows poster', async ({ page }) => {
+  await skipLoader(page);
+  await page.route(/\.(mp4|webm)$/, (r) => r.abort());
+  await page.goto('/');
+  const poster = spreads(page).nth(1).locator('.media__poster');
+  await poster.scrollIntoViewIfNeeded();
+  const box = await poster.boundingBox();
+  expect(box!.width).toBeGreaterThan(50);
+  expect(await poster.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+});
+
+test('KSFIC page shows exact line and results', async ({ page }) => {
+  await page.goto('/work/ksfic');
+  await expect(page).toHaveTitle(/^KSFIC — Bipradip Mandal/);
+  await expect(page.locator('.project__line')).toHaveText('KSFIC, a Karnataka state government body. Meta + Google Ads.');
+  await expect(page.locator('.result__value')).toHaveText(['30–40%', '11.6x']);
+});
+
+test('Ramaiah page has 4 videos and no metrics', async ({ page }) => {
+  await page.goto('/work/ramaiah');
+  await expect(page.locator('.project__videos .media--video')).toHaveCount(4);
+  await expect(page.locator('main')).not.toContainText(/ROAS|%/);
+});
+
+test('next project link wraps around', async ({ page }) => {
+  await page.goto('/work/hunkal-stays');
+  await expect(page.locator('a.project__next')).toHaveAttribute('href', '/work/ksfic');
+});

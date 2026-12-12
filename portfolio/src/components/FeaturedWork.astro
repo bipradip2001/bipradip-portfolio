@@ -1,0 +1,66 @@
+---
+import Spread from './Spread.astro';
+import { projects } from '../data/site';
+---
+<section id="work" class="work" aria-labelledby="work-title">
+  <div class="work__pin">
+    <header class="work__head">
+      <p class="eyebrow">Selected work · 2024 — now</p>
+      <h2 id="work-title" class="display work__title">Featured <span class="dim">Work</span></h2>
+    </header>
+    <div class="work__viewport">
+      <div class="work__track">
+        {projects.map((p, i) => <Spread project={p} index={i} />)}
+        <div class="work__end" aria-hidden="true"><span>More below ↓</span></div>
+      </div>
+    </div>
+    <div class="work__progress" aria-hidden="true"><span></span></div>
+  </div>
+</section>
+
+<style is:global>
+  .work { position: relative; }
+  .work__pin { padding: clamp(5rem, 10vh, 8rem) 0 3rem; }
+  .work__head { padding-inline: var(--pad); max-width: var(--maxw); margin: 0 auto 2.5rem; }
+  .work__title { font-size: clamp(2.75rem, 1rem + 6vw, 7.5rem); }
+  .work__track { display: flex; flex-direction: column; gap: clamp(3rem, 8vh, 6rem); padding-inline: var(--pad); max-width: var(--maxw); margin: 0 auto; }
+  .work__end { display: none; }
+  .work__progress { display: none; }
+
+  .spread { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; border-radius: var(--radius); transition: background .5s var(--ease-out); }
+  .spread:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; }
+  .spread__index { font-family: var(--font-display); color: var(--accent); font-size: .95rem; letter-spacing: .1em; }
+  .spread__title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; line-height: .9; font-size: clamp(3rem, 1rem + 6vw, 7.5rem); margin: .75rem 0 1.25rem; transition: color .4s; }
+  .spread:hover .spread__title { color: var(--accent); }
+  .spread__line { font-size: 1.15rem; max-width: 32ch; margin: 0 0 1.25rem; }
+  .spread__results { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; gap: 2rem; }
+  .spread__results strong { display: block; font-family: var(--font-display); font-size: clamp(2rem, 1rem + 2vw, 3rem); color: var(--accent); line-height: 1; }
+  .spread__results li { color: var(--muted-2); font-size: .9rem; }
+  .spread__media { position: relative; display: flex; align-items: flex-end; gap: 1rem; justify-content: center; }
+  .spread__main { width: min(100%, 340px); border-radius: var(--radius); overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6); transition: transform .8s var(--ease-out); }
+  .spread__main .media { aspect-ratio: 9 / 16; }
+  .spread__second { width: min(46%, 220px); border-radius: var(--radius); overflow: hidden; margin-bottom: 2rem; transition: transform .8s var(--ease-out); }
+  .spread__second .media { aspect-ratio: 4 / 5; }
+  .spread:hover .spread__main { transform: translateY(-10px) rotate(-1.5deg); }
+  .spread:hover .spread__second { transform: translateY(8px) rotate(2deg); }
+
+  /* horizontal mode — only when JS enabled it */
+  .work.is-horizontal .work__pin { height: 100svh; display: flex; flex-direction: column; padding: 6.5rem 0 2rem; overflow: hidden; }
+  .work.is-horizontal .work__head { margin-bottom: 1.5rem; width: 100%; }
+  .work.is-horizontal .work__title { font-size: clamp(2.5rem, 1rem + 3.5vw, 4.5rem); }
+  .work.is-horizontal .work__viewport { flex: 1; min-height: 0; }
+  .work.is-horizontal .work__track { flex-direction: row; height: 100%; max-width: none; margin: 0; gap: 6vw; width: max-content; will-change: transform; }
+  .work.is-horizontal .spread { width: min(82vw, 1180px); height: 100%; flex-shrink: 0; }
+  .work.is-horizontal .spread__main { width: auto; height: min(62vh, 620px); }
+  .work.is-horizontal .spread__main .media { height: 100%; width: auto; }
+  .work.is-horizontal .work__end { display: grid; place-items: center; width: 30vw; flex-shrink: 0; font-family: var(--font-display); text-transform: uppercase; color: var(--muted-2); }
+  .work.is-horizontal .work__progress { display: block; height: 2px; margin: 1.5rem var(--pad) 0; background: var(--line); }
+  .work.is-horizontal .work__progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+  @media (max-width: 767px) {
+    .spread { grid-template-columns: 1fr; }
+    .spread__media { justify-content: flex-start; }
+    .spread__main { width: 62%; }
+    .spread__second { width: 34%; }
+  }
+</style>

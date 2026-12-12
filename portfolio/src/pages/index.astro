@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import Loader from '../components/Loader.astro';
 import Hero from '../components/Hero.astro';
 import Stats from '../components/Stats.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
 ---
 <Base title="Bipradip Mandal — Brand Marketing & Content Specialist" description="Bipradip Mandal builds brand identity systems and content that make brands recognisable, then scales what works with paid media. Based in Bengaluru.">
   <Loader />
   <Hero />
   <Stats />
-  <section id="work" class="section"></section>
+  <FeaturedWork />
   <section id="photography" class="section"></section>
   <section id="design" class="section"></section>
   <section id="motion" class="section"></section>
@@ -19,9 +20,12 @@ import Stats from '../components/Stats.astro';
     import { initLoader } from '../scripts/motion/loader';
     import { revealHero } from '../scripts/motion/hero';
     import { initStats } from '../scripts/motion/stats';
+    import { initFeatured } from '../scripts/motion/featured';
     document.addEventListener('astro:page-load', async () => {
       if (location.pathname !== '/') return;
       initStats();
+      const off = initFeatured();
+      document.addEventListener('astro:before-swap', off, { once: true });
       await initLoader();
       revealHero();
     });

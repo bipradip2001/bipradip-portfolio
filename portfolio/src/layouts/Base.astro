@@ -50,6 +50,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import { isTouch } from '../scripts/motion/env';
       import { initVideos } from '../scripts/videos';
       initTransitions();
+      document.addEventListener('astro:before-swap', async () => {
+        const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+        ScrollTrigger.getAll().forEach((t) => t.kill());
+      });
       document.addEventListener('astro:page-load', () => {
         if (!isTouch()) document.documentElement.classList.add('has-cursor');
         initCursor();

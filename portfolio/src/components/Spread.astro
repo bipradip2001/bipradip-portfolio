@@ -1,0 +1,27 @@
+---
+import Media from './Media.astro';
+import type { Project } from '../data/site';
+interface Props { project: Project; index: number }
+const { project: p, index } = Astro.props;
+const second = p.gallery[0] && p.gallery[0] !== p.cover ? p.gallery[0] : p.gallery[1];
+---
+<a href={`/work/${p.slug}`} class="spread" data-cursor="View" data-hover-host>
+  <div class="spread__text">
+    <span class="spread__index">{String(index + 1).padStart(2, '0')}</span>
+    <h3 class="spread__title">{p.title}</h3>
+    <p class="spread__line">{p.line}</p>
+    <ul class="spread__tags">{p.tags.map((t) => <li>{t}</li>)}</ul>
+    <p class="spread__credit">{p.credit}</p>
+    {p.results && (
+      <ul class="spread__results">{p.results.map((r) => <li><strong>{r.value}</strong> {r.label}</li>)}</ul>
+    )}
+  </div>
+  <div class="spread__media">
+    <div class="spread__main">
+      <Media key={p.loop ?? p.cover} alt={`${p.title} — work sample`} play="hover" sizes="(max-width: 768px) 80vw, 28vw" />
+    </div>
+    {second && (
+      <div class="spread__second"><Media key={second} alt={`${p.title} — still`} sizes="(max-width: 768px) 60vw, 20vw" /></div>
+    )}
+  </div>
+</a>
