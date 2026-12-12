@@ -1,0 +1,555 @@
+{
+  "hunkal/01": {
+    "type": "image",
+    "webp": "/media/hunkal/01.webp",
+    "avif": "/media/hunkal/01.avif",
+    "webpSm": "/media/hunkal/01-sm.webp",
+    "avifSm": "/media/hunkal/01-sm.avif",
+    "w": 2000,
+    "h": 1350
+  },
+  "hunkal/02": {
+    "type": "image",
+    "webp": "/media/hunkal/02.webp",
+    "avif": "/media/hunkal/02.avif",
+    "webpSm": "/media/hunkal/02-sm.webp",
+    "avifSm": "/media/hunkal/02-sm.avif",
+    "w": 1500,
+    "h": 2000
+  },
+  "hunkal/03": {
+    "type": "image",
+    "webp": "/media/hunkal/03.webp",
+    "avif": "/media/hunkal/03.avif",
+    "webpSm": "/media/hunkal/03-sm.webp",
+    "avifSm": "/media/hunkal/03-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "hunkal/04": {
+    "type": "image",
+    "webp": "/media/hunkal/04.webp",
+    "avif": "/media/hunkal/04.avif",
+    "webpSm": "/media/hunkal/04-sm.webp",
+    "avifSm": "/media/hunkal/04-sm.avif",
+    "w": 1784,
+    "h": 2000
+  },
+  "hunkal/05": {
+    "type": "image",
+    "webp": "/media/hunkal/05.webp",
+    "avif": "/media/hunkal/05.avif",
+    "webpSm": "/media/hunkal/05-sm.webp",
+    "avifSm": "/media/hunkal/05-sm.avif",
+    "w": 2000,
+    "h": 1356
+  },
+  "hunkal/06": {
+    "type": "image",
+    "webp": "/media/hunkal/06.webp",
+    "avif": "/media/hunkal/06.avif",
+    "webpSm": "/media/hunkal/06-sm.webp",
+    "avifSm": "/media/hunkal/06-sm.avif",
+    "w": 1607,
+    "h": 2000
+  },
+  "hunkal/07": {
+    "type": "image",
+    "webp": "/media/hunkal/07.webp",
+    "avif": "/media/hunkal/07.avif",
+    "webpSm": "/media/hunkal/07-sm.webp",
+    "avifSm": "/media/hunkal/07-sm.avif",
+    "w": 1333,
+    "h": 2000
+  },
+  "hunkal/08": {
+    "type": "image",
+    "webp": "/media/hunkal/08.webp",
+    "avif": "/media/hunkal/08.avif",
+    "webpSm": "/media/hunkal/08-sm.webp",
+    "avifSm": "/media/hunkal/08-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/01": {
+    "type": "image",
+    "webp": "/media/ksfic/01.webp",
+    "avif": "/media/ksfic/01.avif",
+    "webpSm": "/media/ksfic/01-sm.webp",
+    "avifSm": "/media/ksfic/01-sm.avif",
+    "w": 1080,
+    "h": 1350
+  },
+  "ksfic/02": {
+    "type": "image",
+    "webp": "/media/ksfic/02.webp",
+    "avif": "/media/ksfic/02.avif",
+    "webpSm": "/media/ksfic/02-sm.webp",
+    "avifSm": "/media/ksfic/02-sm.avif",
+    "w": 1080,
+    "h": 1350
+  },
+  "ksfic/03": {
+    "type": "image",
+    "webp": "/media/ksfic/03.webp",
+    "avif": "/media/ksfic/03.avif",
+    "webpSm": "/media/ksfic/03-sm.webp",
+    "avifSm": "/media/ksfic/03-sm.avif",
+    "w": 1080,
+    "h": 1350
+  },
+  "ksfic/04": {
+    "type": "image",
+    "webp": "/media/ksfic/04.webp",
+    "avif": "/media/ksfic/04.avif",
+    "webpSm": "/media/ksfic/04-sm.webp",
+    "avifSm": "/media/ksfic/04-sm.avif",
+    "w": 1080,
+    "h": 1350
+  },
+  "ksfic/05": {
+    "type": "image",
+    "webp": "/media/ksfic/05.webp",
+    "avif": "/media/ksfic/05.avif",
+    "webpSm": "/media/ksfic/05-sm.webp",
+    "avifSm": "/media/ksfic/05-sm.avif",
+    "w": 2000,
+    "h": 2000
+  },
+  "ksfic/06": {
+    "type": "image",
+    "webp": "/media/ksfic/06.webp",
+    "avif": "/media/ksfic/06.avif",
+    "webpSm": "/media/ksfic/06-sm.webp",
+    "avifSm": "/media/ksfic/06-sm.avif",
+    "w": 1080,
+    "h": 1350
+  },
+  "ksfic/07": {
+    "type": "image",
+    "webp": "/media/ksfic/07.webp",
+    "avif": "/media/ksfic/07.avif",
+    "webpSm": "/media/ksfic/07-sm.webp",
+    "avifSm": "/media/ksfic/07-sm.avif",
+    "w": 1080,
+    "h": 1350
+  },
+  "ksfic/cover": {
+    "type": "image",
+    "webp": "/media/ksfic/cover.webp",
+    "avif": "/media/ksfic/cover.avif",
+    "webpSm": "/media/ksfic/cover-sm.webp",
+    "avifSm": "/media/ksfic/cover-sm.avif",
+    "w": 1080,
+    "h": 1350
+  },
+  "photo/01-dining": {
+    "type": "image",
+    "webp": "/media/photo/01-dining.webp",
+    "avif": "/media/photo/01-dining.avif",
+    "webpSm": "/media/photo/01-dining-sm.webp",
+    "avifSm": "/media/photo/01-dining-sm.avif",
+    "w": 2000,
+    "h": 1558
+  },
+  "photo/02-staircase": {
+    "type": "image",
+    "webp": "/media/photo/02-staircase.webp",
+    "avif": "/media/photo/02-staircase.avif",
+    "webpSm": "/media/photo/02-staircase-sm.webp",
+    "avifSm": "/media/photo/02-staircase-sm.avif",
+    "w": 1711,
+    "h": 2000
+  },
+  "photo/03-lounge": {
+    "type": "image",
+    "webp": "/media/photo/03-lounge.webp",
+    "avif": "/media/photo/03-lounge.avif",
+    "webpSm": "/media/photo/03-lounge-sm.webp",
+    "avifSm": "/media/photo/03-lounge-sm.avif",
+    "w": 1334,
+    "h": 2000
+  },
+  "photo/04-spiral": {
+    "type": "image",
+    "webp": "/media/photo/04-spiral.webp",
+    "avif": "/media/photo/04-spiral.avif",
+    "webpSm": "/media/photo/04-spiral-sm.webp",
+    "avifSm": "/media/photo/04-spiral-sm.avif",
+    "w": 1334,
+    "h": 2000
+  },
+  "photo/05-pendant": {
+    "type": "image",
+    "webp": "/media/photo/05-pendant.webp",
+    "avif": "/media/photo/05-pendant.avif",
+    "webpSm": "/media/photo/05-pendant-sm.webp",
+    "avifSm": "/media/photo/05-pendant-sm.avif",
+    "w": 1539,
+    "h": 1923
+  },
+  "photo/06-bridal": {
+    "type": "image",
+    "webp": "/media/photo/06-bridal.webp",
+    "avif": "/media/photo/06-bridal.avif",
+    "webpSm": "/media/photo/06-bridal-sm.webp",
+    "avifSm": "/media/photo/06-bridal-sm.avif",
+    "w": 2000,
+    "h": 1333
+  },
+  "photo/07-heirloom": {
+    "type": "image",
+    "webp": "/media/photo/07-heirloom.webp",
+    "avif": "/media/photo/07-heirloom.avif",
+    "webpSm": "/media/photo/07-heirloom-sm.webp",
+    "avifSm": "/media/photo/07-heirloom-sm.avif",
+    "w": 1329,
+    "h": 2000
+  },
+  "photo/08-necklace-green": {
+    "type": "image",
+    "webp": "/media/photo/08-necklace-green.webp",
+    "avif": "/media/photo/08-necklace-green.avif",
+    "webpSm": "/media/photo/08-necklace-green-sm.webp",
+    "avifSm": "/media/photo/08-necklace-green-sm.avif",
+    "w": 2000,
+    "h": 1818
+  },
+  "photo/09-diamond-set": {
+    "type": "image",
+    "webp": "/media/photo/09-diamond-set.webp",
+    "avif": "/media/photo/09-diamond-set.avif",
+    "webpSm": "/media/photo/09-diamond-set-sm.webp",
+    "avifSm": "/media/photo/09-diamond-set-sm.avif",
+    "w": 2000,
+    "h": 1871
+  },
+  "photo/10-ring": {
+    "type": "image",
+    "webp": "/media/photo/10-ring.webp",
+    "avif": "/media/photo/10-ring.avif",
+    "webpSm": "/media/photo/10-ring-sm.webp",
+    "avifSm": "/media/photo/10-ring-sm.avif",
+    "w": 1956,
+    "h": 2000
+  },
+  "photo/11-gold-rings": {
+    "type": "image",
+    "webp": "/media/photo/11-gold-rings.webp",
+    "avif": "/media/photo/11-gold-rings.avif",
+    "webpSm": "/media/photo/11-gold-rings-sm.webp",
+    "avifSm": "/media/photo/11-gold-rings-sm.avif",
+    "w": 1327,
+    "h": 2000
+  },
+  "photo/12-love-drunk": {
+    "type": "image",
+    "webp": "/media/photo/12-love-drunk.webp",
+    "avif": "/media/photo/12-love-drunk.avif",
+    "webpSm": "/media/photo/12-love-drunk-sm.webp",
+    "avifSm": "/media/photo/12-love-drunk-sm.avif",
+    "w": 1500,
+    "h": 2000
+  },
+  "portrait/bipradip": {
+    "type": "image",
+    "webp": "/media/portrait/bipradip.webp",
+    "avif": "/media/portrait/bipradip.avif",
+    "webpSm": "/media/portrait/bipradip-sm.webp",
+    "avifSm": "/media/portrait/bipradip-sm.avif",
+    "w": 1125,
+    "h": 2000
+  },
+  "poster/01-darsh-bollywood": {
+    "type": "image",
+    "webp": "/media/poster/01-darsh-bollywood.webp",
+    "avif": "/media/poster/01-darsh-bollywood.avif",
+    "webpSm": "/media/poster/01-darsh-bollywood-sm.webp",
+    "avifSm": "/media/poster/01-darsh-bollywood-sm.avif",
+    "w": 787,
+    "h": 975
+  },
+  "poster/02-own-the-court": {
+    "type": "image",
+    "webp": "/media/poster/02-own-the-court.webp",
+    "avif": "/media/poster/02-own-the-court.avif",
+    "webpSm": "/media/poster/02-own-the-court-sm.webp",
+    "avifSm": "/media/poster/02-own-the-court-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/03-pickler": {
+    "type": "image",
+    "webp": "/media/poster/03-pickler.webp",
+    "avif": "/media/poster/03-pickler.avif",
+    "webpSm": "/media/poster/03-pickler-sm.webp",
+    "avifSm": "/media/poster/03-pickler-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/04-corporate-groove": {
+    "type": "image",
+    "webp": "/media/poster/04-corporate-groove.webp",
+    "avif": "/media/poster/04-corporate-groove.avif",
+    "webpSm": "/media/poster/04-corporate-groove-sm.webp",
+    "avifSm": "/media/poster/04-corporate-groove-sm.avif",
+    "w": 787,
+    "h": 975
+  },
+  "poster/05-quality-time": {
+    "type": "image",
+    "webp": "/media/poster/05-quality-time.webp",
+    "avif": "/media/poster/05-quality-time.avif",
+    "webpSm": "/media/poster/05-quality-time-sm.webp",
+    "avifSm": "/media/poster/05-quality-time-sm.avif",
+    "w": 1350,
+    "h": 1350
+  },
+  "poster/06-drop-dink": {
+    "type": "image",
+    "webp": "/media/poster/06-drop-dink.webp",
+    "avif": "/media/poster/06-drop-dink.avif",
+    "webpSm": "/media/poster/06-drop-dink-sm.webp",
+    "avifSm": "/media/poster/06-drop-dink-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/07-live-music": {
+    "type": "image",
+    "webp": "/media/poster/07-live-music.webp",
+    "avif": "/media/poster/07-live-music.avif",
+    "webpSm": "/media/poster/07-live-music-sm.webp",
+    "avifSm": "/media/poster/07-live-music-sm.avif",
+    "w": 787,
+    "h": 975
+  },
+  "poster/08-ready-to-pickle": {
+    "type": "image",
+    "webp": "/media/poster/08-ready-to-pickle.webp",
+    "avif": "/media/poster/08-ready-to-pickle.avif",
+    "webpSm": "/media/poster/08-ready-to-pickle-sm.webp",
+    "avifSm": "/media/poster/08-ready-to-pickle-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/09-caregiver": {
+    "type": "image",
+    "webp": "/media/poster/09-caregiver.webp",
+    "avif": "/media/poster/09-caregiver.avif",
+    "webpSm": "/media/poster/09-caregiver-sm.webp",
+    "avifSm": "/media/poster/09-caregiver-sm.avif",
+    "w": 1350,
+    "h": 1350
+  },
+  "poster/10-savanth": {
+    "type": "image",
+    "webp": "/media/poster/10-savanth.webp",
+    "avif": "/media/poster/10-savanth.avif",
+    "webpSm": "/media/poster/10-savanth-sm.webp",
+    "avifSm": "/media/poster/10-savanth-sm.avif",
+    "w": 787,
+    "h": 975
+  },
+  "poster/11-what-is-pickleball": {
+    "type": "image",
+    "webp": "/media/poster/11-what-is-pickleball.webp",
+    "avif": "/media/poster/11-what-is-pickleball.avif",
+    "webpSm": "/media/poster/11-what-is-pickleball-sm.webp",
+    "avifSm": "/media/poster/11-what-is-pickleball-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/12-eat-dink-repeat": {
+    "type": "image",
+    "webp": "/media/poster/12-eat-dink-repeat.webp",
+    "avif": "/media/poster/12-eat-dink-repeat.avif",
+    "webpSm": "/media/poster/12-eat-dink-repeat-sm.webp",
+    "avifSm": "/media/poster/12-eat-dink-repeat-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "reel/care": {
+    "type": "video",
+    "mp4": "/media/reel/care.mp4",
+    "webm": "/media/reel/care.webm",
+    "poster": "/media/reel/care.webp",
+    "w": 1280,
+    "h": 720
+  },
+  "reel/club-house": {
+    "type": "video",
+    "mp4": "/media/reel/club-house.mp4",
+    "webm": "/media/reel/club-house.webm",
+    "poster": "/media/reel/club-house.webp",
+    "w": 1280,
+    "h": 720
+  },
+  "reel/firstclub-1": {
+    "type": "video",
+    "mp4": "/media/reel/firstclub-1.mp4",
+    "webm": "/media/reel/firstclub-1.webm",
+    "poster": "/media/reel/firstclub-1.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/firstclub-2": {
+    "type": "video",
+    "mp4": "/media/reel/firstclub-2.mp4",
+    "webm": "/media/reel/firstclub-2.webm",
+    "poster": "/media/reel/firstclub-2.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/firstclub-3": {
+    "type": "video",
+    "mp4": "/media/reel/firstclub-3.mp4",
+    "webm": "/media/reel/firstclub-3.webm",
+    "poster": "/media/reel/firstclub-3.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/firstclub-4": {
+    "type": "video",
+    "mp4": "/media/reel/firstclub-4.mp4",
+    "webm": "/media/reel/firstclub-4.webm",
+    "poster": "/media/reel/firstclub-4.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/firstclub-5": {
+    "type": "video",
+    "mp4": "/media/reel/firstclub-5.mp4",
+    "webm": "/media/reel/firstclub-5.webm",
+    "poster": "/media/reel/firstclub-5.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/firstclub-product": {
+    "type": "video",
+    "mp4": "/media/reel/firstclub-product.mp4",
+    "webm": "/media/reel/firstclub-product.webm",
+    "poster": "/media/reel/firstclub-product.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/grocery-swap": {
+    "type": "video",
+    "mp4": "/media/reel/grocery-swap.mp4",
+    "webm": "/media/reel/grocery-swap.webm",
+    "poster": "/media/reel/grocery-swap.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/hunkal-stays": {
+    "type": "video",
+    "mp4": "/media/reel/hunkal-stays.mp4",
+    "webm": "/media/reel/hunkal-stays.webm",
+    "poster": "/media/reel/hunkal-stays.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/ksfic-power-show": {
+    "type": "video",
+    "mp4": "/media/reel/ksfic-power-show.mp4",
+    "webm": "/media/reel/ksfic-power-show.webm",
+    "poster": "/media/reel/ksfic-power-show.webp",
+    "w": 1280,
+    "h": 720
+  },
+  "reel/motion-2d": {
+    "type": "video",
+    "mp4": "/media/reel/motion-2d.mp4",
+    "webm": "/media/reel/motion-2d.webm",
+    "poster": "/media/reel/motion-2d.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/motion-3d": {
+    "type": "video",
+    "mp4": "/media/reel/motion-3d.mp4",
+    "webm": "/media/reel/motion-3d.webm",
+    "poster": "/media/reel/motion-3d.webp",
+    "w": 1280,
+    "h": 720
+  },
+  "reel/product-1": {
+    "type": "video",
+    "mp4": "/media/reel/product-1.mp4",
+    "webm": "/media/reel/product-1.webm",
+    "poster": "/media/reel/product-1.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/product-2": {
+    "type": "video",
+    "mp4": "/media/reel/product-2.mp4",
+    "webm": "/media/reel/product-2.webm",
+    "poster": "/media/reel/product-2.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/product-3": {
+    "type": "video",
+    "mp4": "/media/reel/product-3.mp4",
+    "webm": "/media/reel/product-3.webm",
+    "poster": "/media/reel/product-3.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/product-4": {
+    "type": "video",
+    "mp4": "/media/reel/product-4.mp4",
+    "webm": "/media/reel/product-4.webm",
+    "poster": "/media/reel/product-4.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/ramaiah-commerce": {
+    "type": "video",
+    "mp4": "/media/reel/ramaiah-commerce.mp4",
+    "webm": "/media/reel/ramaiah-commerce.webm",
+    "poster": "/media/reel/ramaiah-commerce.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/ramaiah-humanities": {
+    "type": "video",
+    "mp4": "/media/reel/ramaiah-humanities.mp4",
+    "webm": "/media/reel/ramaiah-humanities.webm",
+    "poster": "/media/reel/ramaiah-humanities.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/ramaiah-masters": {
+    "type": "video",
+    "mp4": "/media/reel/ramaiah-masters.mp4",
+    "webm": "/media/reel/ramaiah-masters.webm",
+    "poster": "/media/reel/ramaiah-masters.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/ramaiah-science": {
+    "type": "video",
+    "mp4": "/media/reel/ramaiah-science.mp4",
+    "webm": "/media/reel/ramaiah-science.webm",
+    "poster": "/media/reel/ramaiah-science.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/typography": {
+    "type": "video",
+    "mp4": "/media/reel/typography.mp4",
+    "webm": "/media/reel/typography.webm",
+    "poster": "/media/reel/typography.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/yoga": {
+    "type": "video",
+    "mp4": "/media/reel/yoga.mp4",
+    "webm": "/media/reel/yoga.webm",
+    "poster": "/media/reel/yoga.webp",
+    "w": 720,
+    "h": 1280
+  }
+}

@@ -46,3 +46,21 @@ describe('site content', () => {
     expect(site.profile.name).toBe('Bipradip Mandal');
   });
 });
+
+import media from '../../src/data/media.json';
+describe('media keys', () => {
+  it('every media key referenced in site.ts exists in media.json', () => {
+    const keys = new Set(Object.keys(media));
+    const refs = [
+      site.profile.portrait,
+      ...site.photos, ...site.posters,
+      ...site.reels.map((r) => r.loop),
+      ...site.projects.flatMap((p) => [p.cover, p.loop, ...p.gallery, ...p.videos.map((v) => v.loop)]),
+    ].filter(Boolean) as string[];
+    expect(refs.filter((r) => !keys.has(r))).toEqual([]);
+  });
+  it('gallery sizes', () => {
+    expect(site.photos).toHaveLength(12);
+    expect(site.posters).toHaveLength(12);
+  });
+});

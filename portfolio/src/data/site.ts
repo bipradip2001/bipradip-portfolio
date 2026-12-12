@@ -53,7 +53,7 @@ export const projects: Project[] = [
     tags: ['Paid Media', 'Product Photography', 'Video'],
     cover: 'ksfic/cover',
     loop: 'reel/ksfic-power-show',
-    gallery: ['ksfic/01', 'ksfic/02', 'ksfic/03', 'ksfic/04', 'ksfic/05', 'ksfic/06', 'ksfic/07', 'ksfic/08'],
+    gallery: ['ksfic/05', 'ksfic/01', 'ksfic/03', 'ksfic/02', 'ksfic/04', 'ksfic/06', 'ksfic/07'],
     videos: [{ title: 'KSFIC Website Power Show', loop: 'reel/ksfic-power-show' }],
     results: [
       { value: '30–40%', label: 'more digital reach' },
@@ -97,19 +97,27 @@ export const projects: Project[] = [
   {
     slug: 'hunkal-stays',
     title: 'Hunkal Stays',
-    line: 'Hospitality brand film.',
+    line: 'Hospitality brand film and interiors shoot.',
     credit,
-    tags: ['Brand Film', 'Production'],
-    cover: 'reel/hunkal-stays',
+    tags: ['Brand Film', 'Interiors Photography'],
+    cover: 'hunkal/01',
     loop: 'reel/hunkal-stays',
-    gallery: [],
+    gallery: ['hunkal/01', 'hunkal/02', 'hunkal/03', 'hunkal/04', 'hunkal/05', 'hunkal/06', 'hunkal/07', 'hunkal/08'],
     videos: [{ title: 'Hunkal Stays', loop: 'reel/hunkal-stays' }],
   },
 ];
 
-// Filled with real keys once media is processed (Task 4).
-export const photos: string[] = Array.from({ length: 12 }, (_, i) => `photo/${String(i + 1).padStart(2, '0')}`);
-export const posters: string[] = Array.from({ length: 12 }, (_, i) => `poster/${String(i + 1).padStart(2, '0')}`);
+export const photos: string[] = [
+  'photo/01-dining', 'photo/06-bridal', 'photo/02-staircase', 'photo/09-diamond-set',
+  'photo/03-lounge', 'photo/07-heirloom', 'photo/04-spiral', 'photo/10-ring',
+  'photo/05-pendant', 'photo/08-necklace-green', 'photo/11-gold-rings', 'photo/12-love-drunk',
+];
+
+export const posters: string[] = [
+  'poster/01-darsh-bollywood', 'poster/02-own-the-court', 'poster/05-quality-time', 'poster/04-corporate-groove',
+  'poster/03-pickler', 'poster/07-live-music', 'poster/09-caregiver', 'poster/06-drop-dink',
+  'poster/10-savanth', 'poster/08-ready-to-pickle', 'poster/11-what-is-pickleball', 'poster/12-eat-dink-repeat',
+];
 
 export const reels: Video[] = [
   { title: 'Care', loop: 'reel/care' },
