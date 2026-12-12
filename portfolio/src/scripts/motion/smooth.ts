@@ -40,15 +40,24 @@ export function scrollToSection(id: string, immediate = false): void {
 }
 
 let anchorsBound = false;
-/** Same-page hash links (e.g. nav "/#work" while on "/") scroll smoothly instead of going through the router. */
+/** Same-page links scroll instead of going through the router: "/#work" on "/" scrolls to the section,
+ *  and a plain link to the current page (BM, Home) scrolls back to the top. */
 export function initAnchors(): void {
   if (anchorsBound) return;
   anchorsBound = true;
   document.addEventListener('click', (e) => {
-    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
-    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
     const url = new URL(a.href, location.href);
-    if (url.pathname !== location.pathname || !url.hash || url.hash === '#main') return;
+    if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash === '#main') return;
+    if (!url.hash) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (location.hash) history.pushState(null, '', url.pathname);
+      if (lenis) lenis.scrollTo(0, { force: true });
+      else window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     history.pushState(null, '', url.hash);
