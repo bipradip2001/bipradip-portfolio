@@ -17,7 +17,7 @@ export type Project = {
   results?: { value: string; label: string }[];
 };
 export type Role = { title: string; company: string; place?: string; dates: string; bullets: string[] };
-export type Tool = { name: string; use: string; icon: string };
+export type Tool = { name: string; use: string; logo: string };
 
 export const profile = {
   name: 'Bipradip Mandal',
@@ -171,15 +171,15 @@ export const roles: Role[] = [
 ];
 
 export const tools: Tool[] = [
-  { name: 'Photoshop', use: 'Photo editing', icon: 'Ps' },
-  { name: 'Lightroom', use: 'Colour grading', icon: 'Lr' },
-  { name: 'Premiere Pro', use: 'Video editing', icon: 'Pr' },
-  { name: 'Illustrator', use: 'Logo design', icon: 'Ai' },
-  { name: 'InDesign', use: 'Catalogue design', icon: 'Id' },
-  { name: 'Figma', use: 'UI & layouts', icon: 'Fg' },
-  { name: 'Claude Code', use: 'Agentic AI', icon: 'Cc' },
-  { name: 'Midjourney', use: 'AI imagery', icon: 'Mj' },
-  { name: 'Firefly', use: 'Generative fill', icon: 'Ff' },
+  { name: 'Photoshop', use: 'Photo editing', logo: '/logos/photoshop.svg' },
+  { name: 'Lightroom', use: 'Colour grading', logo: '/logos/lightroom.svg' },
+  { name: 'Premiere Pro', use: 'Video editing', logo: '/logos/premiere-pro.svg' },
+  { name: 'Illustrator', use: 'Logo design', logo: '/logos/illustrator.svg' },
+  { name: 'InDesign', use: 'Catalogue design', logo: '/logos/indesign.svg' },
+  { name: 'Figma', use: 'UI & layouts', logo: '/logos/figma.svg' },
+  { name: 'Claude Code', use: 'Agentic AI', logo: '/logos/claude.svg' },
+  { name: 'Midjourney', use: 'AI imagery', logo: '/logos/midjourney.svg' },
+  { name: 'Firefly', use: 'Generative fill', logo: '/logos/firefly.svg' },
 ];
 
 export const budgets = ['<₹10,000', '₹10,000 – ₹30,000', '₹30,000 – ₹80,000', '₹80,000 – ₹1,00,000'];

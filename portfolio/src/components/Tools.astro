@@ -8,8 +8,8 @@ import { tools } from '../data/site';
   </header>
   <ul class="tools__grid">
     {tools.map((t, i) => (
-      <li class="tool" style={`--d:${(i % 4) * 0.7}s`}>
-        <span class="tool__icon" aria-hidden="true">{t.icon}</span>
+      <li class="tool" style={`--d:${(i % 4) * 0.7}s;--tilt:${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg`}>
+        <img class="tool__logo" src={t.logo} alt="" width="44" height="44" loading="lazy" decoding="async" />
         <span class="tool__name">{t.name}</span>
         <span class="tool__use">{t.use}</span>
       </li>
@@ -17,12 +17,12 @@ import { tools } from '../data/site';
   </ul>
 </section>
 <style is:global>
-  .tools__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 44vw), 1fr)); gap: 1rem; }
-  .tool { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: grid; gap: .3rem; background: var(--bg-2); transition: border-color .4s, transform .4s var(--ease-out); }
-  .tool:hover { border-color: var(--accent); transform: translateY(-4px); }
-  .tool__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-weight: 700; margin-bottom: .8rem; animation: float 5s var(--ease-in-out) var(--d) infinite; }
+  .tools__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 44vw), 1fr)); gap: 1.2rem; }
+  .tool { border: 1.5px solid var(--ink); border-radius: 12px; padding: 1.3rem; display: grid; gap: .25rem; background: var(--paper-2); box-shadow: var(--shadow-ink); rotate: var(--tilt, 0deg); transition: rotate .4s var(--ease-out), transform .4s var(--ease-out); }
+  .tool:hover { rotate: 0deg; transform: translateY(-4px); }
+  .tool__logo { width: 44px; height: 44px; object-fit: contain; margin-bottom: .7rem; animation: float 5s var(--ease-in-out) var(--d) infinite; }
   .tool__name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
-  .tool__use { color: var(--muted-2); font-size: .9rem; }
-  @keyframes float { 50% { transform: translateY(-6px); } }
-  @media (prefers-reduced-motion: reduce) { .tool__icon { animation: none; } }
+  .tool__use { color: var(--pencil); font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.1; }
+  @keyframes float { 50% { transform: translateY(-5px); } }
+  @media (prefers-reduced-motion: reduce) { .tool__logo { animation: none; } }
 </style>

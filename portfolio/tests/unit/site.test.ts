@@ -71,3 +71,14 @@ describe('copy rules', () => {
     expect(JSON.stringify(siteAll)).not.toContain('—');
   });
 });
+
+import { existsSync } from 'node:fs';
+describe('tools', () => {
+  it('every tool has a logo file', () => {
+    expect(siteAll.tools).toHaveLength(9);
+    for (const t of siteAll.tools) {
+      expect(t.logo).toMatch(/^\/logos\/[a-z-]+\.svg$/);
+      expect(existsSync('public' + t.logo), t.logo).toBe(true);
+    }
+  });
+});

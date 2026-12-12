@@ -109,3 +109,15 @@ test('nav link to #experience from home scrolls past pinned track', async ({ pag
   const top = await page.locator('#experience').evaluate((e) => e.getBoundingClientRect().top);
   expect(Math.abs(top)).toBeLessThan(120);
 });
+
+test('tools show real logos', async ({ page }) => {
+  await page.goto('/');
+  const imgs = page.locator('#tools .tool img');
+  await expect(imgs).toHaveCount(9);
+  await page.locator('#tools').scrollIntoViewIfNeeded();
+  for (let i = 0; i < 9; i++) {
+    await expect.poll(() => imgs.nth(i).evaluate((im: HTMLImageElement) => im.complete && im.naturalWidth > 0)).toBe(true);
+    await expect(imgs.nth(i)).toHaveAttribute('alt', '');
+  }
+  await expect(page.locator('#tools .tool__icon')).toHaveCount(0);
+});
