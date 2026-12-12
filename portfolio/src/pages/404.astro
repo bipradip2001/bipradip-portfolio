@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Bipradip Mandal — Page not found" description="This page doesn't exist. Head back to Bipradip Mandal's portfolio.">
+  <section class="section nf">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="display nf__title">Lost <span class="dim">the plot.</span></h1>
+    <p class="nf__lead">This page doesn't exist — but the work does.</p>
+    <a href="/" class="hero__cta nf__cta" data-cursor="Home"><span>Back home</span> →</a>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+  .nf__title { font-size: clamp(4rem, 2rem + 12vw, 16rem); }
+  .nf__lead { color: var(--muted-2); font-size: 1.2rem; margin: 0; }
+  .nf__cta { width: fit-content; display: inline-flex; gap: .8rem; padding: 1rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; text-transform: uppercase; font-family: var(--font-display); font-weight: 600; letter-spacing: .06em; font-size: .85rem; }
+  .nf__cta:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+</style>

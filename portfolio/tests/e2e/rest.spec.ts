@@ -1,0 +1,111 @@
+import { test, expect } from '@playwright/test';
+import { budgets } from '../../src/data/site';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('seenLoader', '1'));
+});
+
+test('timeline lists the three roles in order', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#experience .role__title')).toHaveText(['Brand Marketing & Content Lead', 'Operations Intern', 'Founder Office Associate']);
+  await expect(page.locator('#experience .role__dates')).toHaveText(['Sept 2024 – Present', 'Jan 2024 – Jul 2024', 'Oct 2022 – Jan 2023']);
+  await expect(page.locator('#experience')).toContainText('3 years');
+});
+
+test('timeline line grows with scroll', async ({ page }) => {
+  await page.goto('/');
+  const line = page.locator('#experience .timeline__progress');
+  await page.locator('#experience').evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * 0.6));
+  await page.waitForTimeout(800);
+  const a = await line.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).d);
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(1200);
+  const b = await line.evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).d);
+  expect(b).toBeGreaterThan(a);
+});
+
+test('tools include Premiere Pro', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#tools')).toContainText('Premiere Pro');
+  await expect(page.locator('#tools .tool')).toHaveCount(9);
+});
+
+test('budget options are exact', async ({ page }) => {
+  await page.goto('/');
+  const opts = await page.locator('#contact select[name="budget"] option:not([disabled])').allTextContents();
+  expect(opts).toEqual(budgets);
+});
+
+const fill = async (page: any) => {
+  await page.fill('#contact [name="name"]', 'Asha Rao');
+  await page.fill('#contact [name="email"]', 'asha@example.com');
+  await page.selectOption('#contact select[name="budget"]', { index: 2 });
+  await page.fill('#contact [name="message"]', 'Need a brand film.');
+};
+
+test('submit success shows thanks and resets form', async ({ page }) => {
+  await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+  await page.goto('/');
+  await fill(page);
+  await page.click('#contact button[type="submit"]');
+  await expect(page.locator('#contact .form__status')).toContainText('Thanks');
+  await expect(page.locator('#contact [name="name"]')).toHaveValue('');
+});
+
+for (const [label, handler] of [
+  ['server error', (r: any) => r.fulfill({ status: 500, body: 'x' })],
+  ['offline', (r: any) => r.abort()],
+] as const) {
+  test(`submit ${label} shows error and keeps text`, async ({ page }) => {
+    await page.route('https://formspree.io/**', handler);
+    await page.goto('/');
+    await fill(page);
+    await page.click('#contact button[type="submit"]');
+    await expect(page.locator('#contact .form__status')).toContainText(/couldn.t send/i);
+    await expect(page.locator('#contact [name="name"]')).toHaveValue('Asha Rao');
+    await expect(page.locator('#contact [name="message"]')).toHaveValue('Need a brand film.');
+  });
+}
+
+test('empty submit is blocked by required fields', async ({ page }) => {
+  let hit = false;
+  await page.route('https://formspree.io/**', (r) => { hit = true; r.fulfill({ status: 200, body: '{}' }); });
+  await page.goto('/');
+  await page.click('#contact button[type="submit"]');
+  await page.waitForTimeout(300);
+  expect(hit).toBe(false);
+  expect(await page.locator('#contact [name="name"]').evaluate((e: HTMLInputElement) => e.validity.valueMissing)).toBe(true);
+});
+
+test('copy email', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  await page.locator('#contact .copy-email').click();
+  await expect(page.locator('#contact .copy-email')).toContainText('Copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('bipradipm2001@gmail.com');
+});
+
+test('404 page is styled with a link home', async ({ page }) => {
+  const res = await page.goto('/nope');
+  expect(res!.status()).toBe(404);
+  await expect(page).toHaveTitle(/^Bipradip/);
+  await expect(page.locator('main a[href="/"]')).toBeVisible();
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(bg).toBe('rgb(11, 11, 12)');
+});
+
+test('SEO: og image, description, sitemap', async ({ page, request }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /og\.jpg$/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /.{50,}/);
+  expect((await request.get('/og.jpg')).status()).toBe(200);
+  expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
+});
+
+test('nav link to #experience from home scrolls past pinned track', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('nav a[href="/#experience"]').click();
+  await page.waitForTimeout(2000);
+  const top = await page.locator('#experience').evaluate((e) => e.getBoundingClientRect().top);
+  expect(Math.abs(top)).toBeLessThan(120);
+});

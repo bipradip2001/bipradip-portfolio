@@ -7,6 +7,9 @@ import FeaturedWork from '../components/FeaturedWork.astro';
 import PhotoGallery from '../components/PhotoGallery.astro';
 import PosterWall from '../components/PosterWall.astro';
 import ReelGrid from '../components/ReelGrid.astro';
+import Timeline from '../components/Timeline.astro';
+import Tools from '../components/Tools.astro';
+import Contact from '../components/Contact.astro';
 ---
 <Base title="Bipradip Mandal — Brand Marketing & Content Specialist" description="Bipradip Mandal builds brand identity systems and content that make brands recognisable, then scales what works with paid media. Based in Bengaluru.">
   <Loader />
@@ -16,9 +19,9 @@ import ReelGrid from '../components/ReelGrid.astro';
   <PhotoGallery />
   <PosterWall />
   <ReelGrid />
-  <section id="experience" class="section"></section>
-  <section id="tools" class="section"></section>
-  <section id="contact" class="section"></section>
+  <Timeline />
+  <Tools />
+  <Contact />
   <script>
     import { initLoader } from '../scripts/motion/loader';
     import { revealHero } from '../scripts/motion/hero';
@@ -26,11 +29,15 @@ import ReelGrid from '../components/ReelGrid.astro';
     import { initFeatured } from '../scripts/motion/featured';
     import { initGalleries } from '../scripts/motion/galleries';
     import { scrollToSection } from '../scripts/motion/smooth';
+    import { initTimeline } from '../scripts/motion/timeline';
+    import { initContact } from '../scripts/contact';
     document.addEventListener('astro:page-load', async () => {
       if (location.pathname !== '/') return;
       initStats();
       const off = initFeatured();
       initGalleries();
+      initTimeline();
+      initContact();
       if (location.hash.length > 1) requestAnimationFrame(() => scrollToSection(location.hash.slice(1), true));
       document.addEventListener('astro:before-swap', off, { once: true });
       await initLoader();

@@ -1,0 +1,28 @@
+---
+import { tools } from '../data/site';
+---
+<section id="tools" class="section tools" aria-labelledby="tools-title">
+  <header class="sec-head">
+    <p class="eyebrow">07 — Toolkit</p>
+    <h2 id="tools-title" class="display sec-title">Tools <span class="dim">I use</span></h2>
+  </header>
+  <ul class="tools__grid">
+    {tools.map((t, i) => (
+      <li class="tool" style={`--d:${(i % 4) * 0.7}s`}>
+        <span class="tool__icon" aria-hidden="true">{t.icon}</span>
+        <span class="tool__name">{t.name}</span>
+        <span class="tool__use">{t.use}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+<style is:global>
+  .tools__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 44vw), 1fr)); gap: 1rem; }
+  .tool { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; display: grid; gap: .3rem; background: var(--bg-2); transition: border-color .4s, transform .4s var(--ease-out); }
+  .tool:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .tool__icon { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-family: var(--font-display); font-weight: 700; margin-bottom: .8rem; animation: float 5s var(--ease-in-out) var(--d) infinite; }
+  .tool__name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
+  .tool__use { color: var(--muted-2); font-size: .9rem; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .tool__icon { animation: none; } }
+</style>

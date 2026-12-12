@@ -1,0 +1,62 @@
+import { gsap } from 'gsap';
+import { isTouch, reducedMotion } from './motion/env';
+
+/** POSTs the form as JSON-accepting FormData. Never throws. */
+export async function submitContact(form: HTMLFormElement): Promise<'ok' | 'error'> {
+  try {
+    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    return res.ok ? 'ok' : 'error';
+  } catch {
+    return 'error';
+  }
+}
+
+export function initContact(): void {
+  const form = document.querySelector<HTMLFormElement>('#contact form');
+  if (!form || form.dataset.bound) return;
+  form.dataset.bound = '1';
+  const status = form.querySelector<HTMLElement>('.form__status')!;
+  const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    btn.disabled = true;
+    status.className = 'form__status';
+    status.textContent = 'Sending…';
+    const r = await submitContact(form);
+    btn.disabled = false;
+    if (r === 'ok') {
+      form.reset();
+      status.classList.add('is-ok');
+      status.textContent = "Thanks — I'll reply within a day or two.";
+    } else {
+      status.classList.add('is-error');
+      const email = document.querySelector<HTMLElement>('.copy-email')?.dataset.email ?? '';
+      status.textContent = `Couldn't send right now. Your message is still here — try again, or email ${email}.`;
+    }
+  });
+
+  const copy = document.querySelector<HTMLButtonElement>('.copy-email');
+  copy?.addEventListener('click', async () => {
+    const state = copy.querySelector('.copy-email__state')!;
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      state.textContent = 'Copied ✓';
+    } catch {
+      location.href = `mailto:${copy.dataset.email}`;
+    }
+    setTimeout(() => { state.textContent = 'Copy email'; }, 2200);
+  });
+
+  // Magnetic submit (desktop, motion allowed)
+  if (isTouch() || reducedMotion()) return;
+  const mx = gsap.quickTo(btn, 'x', { duration: 0.4, ease: 'power3.out' });
+  const my = gsap.quickTo(btn, 'y', { duration: 0.4, ease: 'power3.out' });
+  btn.addEventListener('mousemove', (e) => {
+    const r = btn.getBoundingClientRect();
+    mx((e.clientX - r.left - r.width / 2) * 0.35);
+    my((e.clientY - r.top - r.height / 2) * 0.35);
+  });
+  btn.addEventListener('mouseleave', () => { mx(0); my(0); });
+}

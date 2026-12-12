@@ -1,0 +1,69 @@
+---
+import { profile, budgets } from '../data/site';
+import { FORMSPREE_ENDPOINT } from '../config';
+---
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <p class="eyebrow">08 — Contact</p>
+  <h2 id="contact-title" class="display contact__title">Let's make <span class="dim">something</span> loud.</h2>
+  <div class="contact__grid">
+    <div class="contact__side">
+      <p class="contact__lead">Brand identity, content, shoots or paid media — tell me what you're building.</p>
+      <button type="button" class="copy-email" data-email={profile.email} data-cursor-hover>
+        <span class="copy-email__addr">{profile.email}</span>
+        <span class="copy-email__state" aria-live="polite">Copy email</span>
+      </button>
+      <a class="contact__link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+      <p class="contact__loc">{profile.location}</p>
+    </div>
+    <form class="form" action={FORMSPREE_ENDPOINT} method="POST" novalidate={false}>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+      <label class="field"><span>Budget</span>
+        <select name="budget" required>
+          <option value="" disabled selected>Choose a range</option>
+          {budgets.map((b) => <option value={b}>{b}</option>)}
+        </select>
+      </label>
+      <label class="field field--wide"><span>Project</span><textarea name="message" rows="5" required></textarea></label>
+      <div class="form__foot">
+        <button type="submit" class="form__submit" data-magnetic><span>Send it</span> →</button>
+        <p class="form__status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+<footer class="footer">
+  <span>© {new Date().getFullYear()} {profile.name}</span>
+  <a href="#hero">Back to top ↑</a>
+</footer>
+<style is:global>
+  .contact__title { font-size: clamp(3rem, 1rem + 8vw, 10rem); margin: 1rem 0 clamp(2.5rem, 6vh, 4rem); }
+  .contact__grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: clamp(2rem, 5vw, 5rem); }
+  .contact__side { display: grid; gap: 1.25rem; align-content: start; }
+  .contact__lead { font-size: 1.2rem; margin: 0; max-width: 30ch; }
+  .copy-email { all: unset; cursor: pointer; display: grid; gap: .3rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+  .copy-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .copy-email__addr { font-family: var(--font-display); font-size: clamp(1.1rem, .8rem + 1vw, 1.6rem); transition: color .3s; word-break: break-all; }
+  .copy-email:hover .copy-email__addr { color: var(--accent); }
+  .copy-email__state { color: var(--muted-2); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
+  .contact__link { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; width: fit-content; }
+  .contact__link:hover { color: var(--accent); }
+  .contact__loc { color: var(--muted-2); margin: 0; }
+  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+  .field { display: grid; gap: .45rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-2); }
+  .field--wide { grid-column: 1 / -1; }
+  .field input, .field select, .field textarea { font: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--fg); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; resize: vertical; }
+  .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted-2) 50%), linear-gradient(135deg, var(--muted-2) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+  .field :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .form__foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: .5rem; }
+  .form__submit { font: inherit; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1rem; background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 1.1rem 2rem; cursor: pointer; transition: background .3s; }
+  .form__submit:hover { background: var(--fg); }
+  .form__submit:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+  .form__submit[disabled] { opacity: .6; cursor: progress; }
+  .form__status { margin: 0; font-size: .95rem; }
+  .form__status.is-ok { color: #7ee08a; }
+  .form__status.is-error { color: #ff8a65; }
+  .footer { display: flex; justify-content: space-between; padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--muted-2); font-size: .85rem; max-width: var(--maxw); margin: 0 auto; }
+  .footer a:hover { color: var(--accent); }
+  @media (max-width: 767px) { .contact__grid, .form { grid-template-columns: 1fr; } }
+</style>
