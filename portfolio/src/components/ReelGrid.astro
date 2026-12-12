@@ -1,6 +1,7 @@
 ---
 import Media from './Media.astro';
-import { reels } from '../data/site';
+import { reels, driveFolders } from '../data/site';
+import DriveLink from './DriveLink.astro';
 import { lightboxFor } from '../lib/lightboxData';
 ---
 <section id="motion" class="section reels" aria-labelledby="motion-title">
@@ -18,6 +19,7 @@ import { lightboxFor } from '../lib/lightboxData';
       </button>
     ))}
   </div>
+  <DriveLink href={driveFolders.production} label="See all videos" />
 </section>
 <style is:global>
   .reels__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 44vw), 1fr)); gap: clamp(.6rem, 1.2vw, 1rem); }

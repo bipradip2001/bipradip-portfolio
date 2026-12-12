@@ -1,0 +1,21 @@
+---
+interface Props { href: string; label: string }
+const { href, label } = Astro.props;
+---
+<div class="drive">
+  <a class="drive-link" href={href} target="_blank" rel="noopener noreferrer" data-cursor="Open">
+    <span>{label}</span><span class="drive-link__arrow" aria-hidden="true">↗</span>
+    <span class="visually-hidden"> (opens Google Drive in a new tab)</span>
+  </a>
+  <p class="drive-link__note" aria-hidden="true">Opens Google Drive</p>
+</div>
+<style is:global>
+  .drive { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin-top: clamp(2rem, 5vh, 3.5rem); }
+  .drive-link { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; min-height: 48px; padding: .9rem 1.6rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-display); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; transition: background .4s var(--ease-out), color .4s, border-color .4s; }
+  .drive-link:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .drive-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .drive-link__arrow { transition: transform .4s var(--ease-out); }
+  .drive-link:hover .drive-link__arrow { transform: translate(3px, -3px); }
+  .drive-link__note { margin: 0; color: var(--muted-2); font-size: .8rem; }
+  @media (max-width: 767px) { .drive-link { width: 100%; } }
+</style>

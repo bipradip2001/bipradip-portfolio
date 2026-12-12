@@ -1,6 +1,7 @@
 ---
 import Media from './Media.astro';
-import { posters } from '../data/site';
+import { posters, driveFolders } from '../data/site';
+import DriveLink from './DriveLink.astro';
 import { lightboxFor } from '../lib/lightboxData';
 const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, ' ');
 ---
@@ -17,6 +18,7 @@ const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, 
       </button>
     ))}
   </div>
+  <DriveLink href={driveFolders.design} label="See all designs" />
 </section>
 <style is:global>
   .posters__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.8rem, 1.6vw, 1.5rem); perspective: 1200px; }

@@ -82,3 +82,33 @@ test('deep link /#photography lands on the photography section (below the pinned
   const top = await page.locator('#photography').evaluate((e) => e.getBoundingClientRect().top);
   expect(Math.abs(top)).toBeLessThan(120);
 });
+
+test('each gallery links to its full Drive folder in a new tab', async ({ page }) => {
+  await page.goto('/');
+  const cases = [
+    ['#photography', 'See all photography', '1Vn7iOUS0qGx56Tj5d-E2NckuEiayKhPt'],
+    ['#design', 'See all designs', '1zRFndcL0xM6puv2oEGEdp07F5MgQ02wP'],
+    ['#motion', 'See all videos', '1yPq8VGMBLlKbndnbKuj5DpslEOANFDcd'],
+  ] as const;
+  for (const [sec, label, id] of cases) {
+    const a = page.locator(`${sec} a.drive-link`);
+    await expect(a).toHaveCount(1);
+    await expect(a).toContainText(label);
+    await expect(a).toHaveAttribute('href', `https://drive.google.com/drive/folders/${id}`);
+    await expect(a).toHaveAttribute('target', '_blank');
+    await expect(a).toHaveAttribute('rel', /noopener/);
+    await expect(page.locator(`${sec} .drive-link__note`)).toHaveText('Opens Google Drive');
+  }
+});
+
+test.describe('drive link on phone', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+  test('is full width and at least 44px tall', async ({ page }) => {
+    await page.goto('/');
+    const a = page.locator('#photography a.drive-link');
+    await a.scrollIntoViewIfNeeded();
+    const box = (await a.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.width).toBeGreaterThan(375 * 0.8);
+  });
+});

@@ -183,3 +183,10 @@ export const tools: Tool[] = [
 ];
 
 export const budgets = ['<₹10,000', '₹10,000 – ₹30,000', '₹30,000 – ₹80,000', '₹80,000 – ₹1,00,000'];
+
+// "See all" links under each gallery — full folders on Google Drive (must stay shared as "Anyone with the link").
+export const driveFolders = {
+  photography: 'https://drive.google.com/drive/folders/1Vn7iOUS0qGx56Tj5d-E2NckuEiayKhPt',
+  design: 'https://drive.google.com/drive/folders/1zRFndcL0xM6puv2oEGEdp07F5MgQ02wP',
+  production: 'https://drive.google.com/drive/folders/1yPq8VGMBLlKbndnbKuj5DpslEOANFDcd',
+};
