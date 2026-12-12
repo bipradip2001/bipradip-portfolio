@@ -49,3 +49,26 @@ button { font: inherit; color: inherit; }
 
 .skip-link { position: fixed; top: 1rem; left: 1rem; z-index: 9900; padding: .7rem 1.1rem; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; transform: translateY(-200%); }
 .skip-link:focus, .skip-link:focus-visible { transform: none; outline: 2px solid var(--fg); outline-offset: 2px; }
+
+/* ---------- hand-drawn primitives ---------- */
+.scribble { overflow: visible; pointer-events: none; }
+.scribble path { stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.scribble--ink path { stroke: var(--ink); }
+.scribble--marker path { stroke: #e0b400; }
+html.motion .scribble path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.scribble-wrap { position: relative; display: inline-block; }
+.scribble--circle { position: absolute; left: -12%; top: -30%; width: 124%; height: 160%; }
+.scribble--underline { position: absolute; left: -2%; bottom: -.32em; width: 104%; height: .45em; }
+.scribble--arrow { width: 72px; height: 54px; }
+.scribble--loop { width: 110px; height: 36px; }
+
+.tape { position: absolute; z-index: 2; width: 92px; height: 26px; rotate: var(--tilt, -6deg); pointer-events: none;
+  background: rgba(255, 216, 74, .78); box-shadow: 0 1px 2px rgba(0,0,0,.14);
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 97% 55%, 100% 82%, 96% 100%, 4% 96%, 0 72%, 3% 46%, 0 20%); }
+.tape--orange { background: rgba(255, 106, 26, .62); }
+.tape--clear { background: rgba(255, 255, 255, .55); box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+
+.torn-edge { position: absolute; left: 0; width: 100%; height: 18px; display: block; pointer-events: none; }
+.torn-edge path { fill: var(--torn-fill); }
+.torn-edge--top { top: -17px; }
+.torn-edge--bottom { bottom: -17px; transform: scaleY(-1); }

@@ -1,0 +1,16 @@
+---
+// Hand-drawn SVG mark. Decorative only. Strokes draw in on scroll (scripts/motion/scribbles.ts).
+interface Props { kind: 'circle' | 'arrow' | 'underline' | 'loop'; color?: 'accent' | 'ink' | 'marker'; class?: string; style?: string }
+const { kind, color = 'accent', class: cls, style } = Astro.props;
+const shapes = {
+  circle: { vb: '0 0 120 50', d: 'M10 27 C 7 8, 108 2, 114 22 C 119 42, 24 48, 8 34 C 1 26, 34 10, 70 11' },
+  arrow: { vb: '0 0 80 60', d: 'M4 52 C 22 54, 52 42, 70 12 M57 15 L71 10 L71 25' },
+  underline: { vb: '0 0 200 16', d: 'M3 10 C 40 4, 90 13, 130 7 C 160 3, 185 9, 197 6' },
+  loop: { vb: '0 0 120 40', d: 'M4 30 C 30 30, 40 6, 56 8 C 72 10, 60 34, 48 28 C 38 22, 70 10, 116 14' },
+} as const;
+const s = shapes[kind];
+---
+<svg class:list={['scribble', `scribble--${kind}`, `scribble--${color}`, cls]} style={style} viewBox={s.vb}
+  preserveAspectRatio={kind === 'circle' || kind === 'underline' ? 'none' : 'xMidYMid meet'} aria-hidden="true" focusable="false">
+  <path d={s.d} pathLength="1" fill="none" vector-effect="non-scaling-stroke" />
+</svg>

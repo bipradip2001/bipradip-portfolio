@@ -56,6 +56,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import { initVideos } from '../scripts/videos';
       import { initLightbox } from '../scripts/lightbox';
       import { initAnchors } from '../scripts/motion/smooth';
+      import { initScribbles } from '../scripts/motion/scribbles';
       initTransitions();
       initAnchors();
       // The router replaces <html> attributes on each swap; re-apply the motion flag the head script set.
@@ -72,6 +73,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         initSmooth();
         initVideos();
         initLightbox();
+        initScribbles();
       });
     </script>
   </body>

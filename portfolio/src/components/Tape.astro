@@ -1,0 +1,5 @@
+---
+interface Props { tone?: 'yellow' | 'orange' | 'clear'; angle?: number; class?: string; style?: string }
+const { tone = 'yellow', angle = -6, class: cls, style = '' } = Astro.props;
+---
+<span class:list={['tape', `tape--${tone}`, cls]} style={`--tilt:${angle}deg;${style}`} aria-hidden="true"></span>

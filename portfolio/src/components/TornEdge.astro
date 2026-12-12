@@ -1,0 +1,8 @@
+---
+// Ragged paper edge. Sits flush at the top or bottom of a positioned section.
+interface Props { position?: 'top' | 'bottom'; fill?: 'paper' | 'paper-2' | 'mat' }
+const { position = 'top', fill = 'paper-2' } = Astro.props;
+---
+<svg class:list={['torn-edge', `torn-edge--${position}`]} style={`--torn-fill:var(--${fill})`} viewBox="0 0 1200 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path d="M0 24 L0 12 L30 6 L62 14 L95 5 L128 13 L160 7 L196 15 L230 6 L262 12 L300 4 L333 13 L368 7 L402 15 L436 5 L470 12 L505 6 L540 14 L574 5 L610 13 L645 7 L680 15 L716 6 L750 12 L786 4 L820 13 L856 7 L890 15 L925 5 L960 12 L996 6 L1030 14 L1066 5 L1100 13 L1135 7 L1170 14 L1200 8 L1200 24 Z" />
+</svg>
