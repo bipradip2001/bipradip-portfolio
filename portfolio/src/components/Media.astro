@@ -1,0 +1,38 @@
+---
+import media from '../data/media.json';
+
+interface Props {
+  key: string;
+  alt: string;
+  loading?: 'eager' | 'lazy';
+  sizes?: string;
+  class?: string;
+  /** For video: 'hover' plays on pointer hover (in-view on touch), 'view' plays while in view. */
+  play?: 'hover' | 'view';
+  priority?: boolean;
+}
+const { key, alt, loading = 'lazy', sizes = '(max-width: 768px) 100vw, 50vw', class: cls = '', play = 'view', priority = false } = Astro.props;
+const m = (media as Record<string, any>)[key];
+if (!m) throw new Error(`Unknown media key: ${key}`);
+---
+{m.type === 'image' ? (
+  <picture class:list={['media', cls]} style={`--ar:${m.w}/${m.h}`}>
+    <source type="image/avif" srcset={`${m.avifSm} 900w, ${m.avif} ${m.w}w`} sizes={sizes} />
+    <img src={m.webp} srcset={`${m.webpSm} 900w, ${m.webp} ${m.w}w`} sizes={sizes} alt={alt} width={m.w} height={m.h}
+      loading={priority ? 'eager' : loading} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
+  </picture>
+) : (
+  <div class:list={['media media--video', cls]} style={`--ar:${m.w}/${m.h}`}>
+    <img class="media__poster" src={m.poster} alt={alt} width={m.w} height={m.h} loading={priority ? 'eager' : loading} decoding="async" />
+    <video muted playsinline loop preload="none" data-play={play} width={m.w} height={m.h} aria-hidden="true">
+      <source src={m.webm} type="video/webm" />
+      <source src={m.mp4} type="video/mp4" />
+    </video>
+  </div>
+)}
+<style is:global>
+  .media { display: block; position: relative; overflow: hidden; aspect-ratio: var(--ar); background: var(--bg-2); }
+  .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+  .media--video video { position: absolute; inset: 0; opacity: 0; transition: opacity .5s var(--ease-out); }
+  .media--video.is-playing video { opacity: 1; }
+</style>

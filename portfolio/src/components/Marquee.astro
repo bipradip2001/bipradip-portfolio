@@ -1,0 +1,22 @@
+---
+interface Props { items: string[]; reverse?: boolean }
+const { items, reverse = false } = Astro.props;
+const row = [...items, ...items];
+---
+<div class:list={['marquee', { 'marquee--rev': reverse }]} aria-label={items.join(', ')}>
+  {[0, 1].map((i) => (
+    <div class="marquee__track" aria-hidden={i === 1 ? 'true' : undefined}>
+      {row.map((t) => <span class="marquee__item">{t}<span class="marquee__dot">✦</span></span>)}
+    </div>
+  ))}
+</div>
+<style>
+  .marquee { display: flex; overflow: hidden; border-block: 1px solid var(--line); padding-block: 1.1rem; user-select: none; }
+  .marquee__track { display: flex; flex-shrink: 0; animation: marquee 38s linear infinite; }
+  .marquee--rev .marquee__track { animation-direction: reverse; }
+  .marquee:hover .marquee__track { animation-play-state: paused; }
+  .marquee__item { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 1rem + 2.5vw, 3.25rem); text-transform: uppercase; letter-spacing: -0.01em; white-space: nowrap; display: inline-flex; align-items: center; }
+  .marquee__item:nth-child(even) { color: transparent; -webkit-text-stroke: 1px var(--muted-2); }
+  .marquee__dot { color: var(--accent); font-size: .5em; margin-inline: 1.5rem; -webkit-text-stroke: 0; }
+  @keyframes marquee { to { transform: translateX(-100%); } }
+</style>

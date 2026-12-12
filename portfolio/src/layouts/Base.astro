@@ -26,6 +26,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, rm = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
+        try { seen = !!sessionStorage.getItem('seenLoader'); } catch (e) {}
+        if (!rm) d.classList.add('motion');
+        if (!rm && !seen && location.pathname === '/') d.dataset.loader = 'on';
+      })();
+    </script>
     <ClientRouter fallback="swap" />
     <slot name="head" />
   </head>
@@ -40,11 +48,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import { initCursor } from '../scripts/motion/cursor';
       import { initTransitions } from '../scripts/motion/transitions';
       import { isTouch } from '../scripts/motion/env';
+      import { initVideos } from '../scripts/videos';
       initTransitions();
       document.addEventListener('astro:page-load', () => {
         if (!isTouch()) document.documentElement.classList.add('has-cursor');
         initCursor();
         initSmooth();
+        initVideos();
       });
     </script>
   </body>

@@ -1,0 +1,15 @@
+---
+const name = 'Bipradip Mandal';
+---
+<div class="loader" aria-hidden="true">
+  <div class="loader__name">{[...name].map((c) => <span class="loader__ch">{c === ' ' ? ' ' : c}</span>)}</div>
+  <div class="loader__bar"><span></span></div>
+</div>
+<style>
+  .loader { display: none; position: fixed; inset: 0; z-index: 9700; background: var(--bg); align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem; }
+  :global(html[data-loader='on']) .loader { display: flex; }
+  .loader__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 5rem); text-transform: uppercase; letter-spacing: -0.02em; overflow: hidden; display: flex; }
+  .loader__ch { display: inline-block; transform: translateY(110%); }
+  .loader__bar { width: min(240px, 50vw); height: 2px; background: var(--line); overflow: hidden; }
+  .loader__bar span { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+</style>
