@@ -7,7 +7,7 @@ const links = [
 ];
 ---
 <nav class="nav" aria-label="Main">
-  <a href="/" class="nav__logo" aria-label="Bipradip Mandal — home">BM<span>.</span></a>
+  <a href="/" class="nav__logo">BM<span aria-hidden="true">.</span><span class="visually-hidden"> — Bipradip Mandal, home</span></a>
   <ul>
     {links.map((l) => <li><a href={l.href} data-cursor-hover>{l.label}</a></li>)}
   </ul>

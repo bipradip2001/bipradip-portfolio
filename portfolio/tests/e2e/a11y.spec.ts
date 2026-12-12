@@ -1,0 +1,22 @@
+import { test, expect } from '@playwright/test';
+
+const lum = (rgb: number[]) => {
+  const [r, g, b] = rgb.map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+test('two-tone grey headings meet 3:1 large-text contrast', async ({ page }) => {
+  await page.goto('/');
+  const [fg, bg] = await page.evaluate(() => {
+    const p = (s: string) => s.match(/\d+/g)!.slice(0, 3).map(Number);
+    return [p(getComputedStyle(document.querySelector('.dim')!).color), p(getComputedStyle(document.body).backgroundColor)];
+  });
+  const ratio = (lum(fg) + 0.05) / (lum(bg) + 0.05);
+  expect(ratio).toBeGreaterThanOrEqual(3);
+});
+
+test('logo accessible name contains its visible text', async ({ page }) => {
+  await page.goto('/');
+  const logo = page.locator('.nav__logo');
+  await expect(logo).toHaveAccessibleName(/^BM/);
+});
