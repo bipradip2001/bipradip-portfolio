@@ -3,6 +3,7 @@ import Media from './Media.astro';
 import { posters, driveFolders } from '../data/site';
 import DriveLink from './DriveLink.astro';
 import { lightboxFor } from '../lib/lightboxData';
+import Tape from './Tape.astro';
 const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, ' ');
 ---
 <section id="design" class="section posters" aria-labelledby="design-title">
@@ -13,7 +14,8 @@ const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, 
   </header>
   <div class="posters__grid">
     {posters.map((k, i) => (
-      <button type="button" class="poster" style={`--i:${i}`} data-cursor="Open" data-lightbox={lightboxFor(k, `Poster: ${label(k)}`)}>
+      <button type="button" class="poster" style={`--i:${i};--tilt:${[-2, 1.5, -1, 2][i % 4]}deg`} data-cursor="Open" data-lightbox={lightboxFor(k, `Poster: ${label(k)}`)}>
+        {i % 2 ? <Tape tone={i % 4 === 1 ? 'clear' : 'yellow'} angle={-4} class="poster__tape" /> : <span class="pin" aria-hidden="true"></span>}
         <span class="poster__inner"><Media key={k} alt={`Poster: ${label(k)}`} sizes="(max-width: 768px) 50vw, 25vw" /></span>
       </button>
     ))}
@@ -22,10 +24,12 @@ const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, 
 </section>
 <style is:global>
   .posters__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.8rem, 1.6vw, 1.5rem); perspective: 1200px; }
-  .poster { all: unset; cursor: pointer; display: block; }
+  .poster { all: unset; cursor: pointer; display: block; position: relative; rotate: var(--tilt, 0deg); }
+  .poster .poster__tape { top: -12px; left: 50%; translate: -50% 0; }
+  .pin { position: absolute; z-index: 3; top: -7px; left: 50%; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffb27a, var(--accent) 45%, #a8400c); box-shadow: 2px 4px 4px rgba(21,21,21,.35); }
   .poster:nth-child(4n + 2), .poster:nth-child(4n + 4) { margin-top: clamp(1.5rem, 4vw, 4rem); }
   .poster:focus-visible .poster__inner { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .poster__inner { display: block; border-radius: 10px; overflow: hidden; transform-style: preserve-3d; box-shadow: 0 20px 50px rgba(0,0,0,.5); will-change: transform; }
+  .poster__inner { display: block; padding: 7px; background: var(--paper-2); border-radius: 3px; overflow: hidden; transform-style: preserve-3d; box-shadow: 0 14px 30px rgba(21,21,21,.2), 0 1px 3px rgba(21,21,21,.1); will-change: transform; }
   .poster .media { aspect-ratio: 4 / 5; }
   @media (max-width: 767px) { .posters__grid { grid-template-columns: repeat(2, 1fr); } .poster:nth-child(4n + 4) { margin-top: 0; } .poster:nth-child(2n) { margin-top: 2rem; } }
 </style>

@@ -74,3 +74,17 @@ test('timeline uses handwriting for years', async ({ page }) => {
   const ff = await page.locator('#experience .role__dates').first().evaluate((e) => getComputedStyle(e).fontFamily);
   expect(ff).toContain('Caveat');
 });
+
+test('reels sit on the cutting mat', async ({ page }) => {
+  await page.goto('/');
+  const [bg, img] = await page.locator('#motion').evaluate((e) => { const cs = getComputedStyle(e); return [cs.backgroundColor, cs.backgroundImage]; });
+  expect(bg).toBe('rgb(31, 59, 51)');
+  expect(img).toContain('linear-gradient');
+});
+
+test('posters are pinned', async ({ page }) => {
+  await page.goto('/');
+  const missing = await page.evaluate(() => [...document.querySelectorAll('#design .poster')].filter((p) => !p.querySelector('.tape, .pin')).length);
+  expect(await page.locator('#design .poster').count()).toBeGreaterThan(0);
+  expect(missing).toBe(0);
+});

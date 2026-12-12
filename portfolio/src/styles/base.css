@@ -70,5 +70,5 @@ html.motion .scribble path { stroke-dasharray: 1; stroke-dashoffset: 1; }
 
 .torn-edge { position: absolute; left: 0; width: 100%; height: 18px; display: block; pointer-events: none; }
 .torn-edge path { fill: var(--torn-fill); }
-.torn-edge--top { top: -17px; }
-.torn-edge--bottom { bottom: -17px; transform: scaleY(-1); }
+.torn-edge--top { top: -1px; transform: scaleY(-1); }
+.torn-edge--bottom { bottom: -1px; }
