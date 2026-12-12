@@ -1,0 +1,17 @@
+:root {
+  --bg: #0b0b0c;
+  --bg-2: #141416;
+  --fg: #f4f1ec;
+  --muted: #5d5b58;
+  --muted-2: #9a9792;
+  --accent: #ff6a1a;
+  --accent-2: #ff9a5a;
+  --line: rgba(244, 241, 236, 0.12);
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --pad: clamp(1.25rem, 4vw, 4rem);
+  --maxw: 1440px;
+  --radius: 14px;
+}
