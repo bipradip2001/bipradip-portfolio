@@ -11,8 +11,8 @@ test('two-tone grey headings meet 3:1 large-text contrast', async ({ page }) => 
     const p = (s: string) => s.match(/\d+/g)!.slice(0, 3).map(Number);
     return [p(getComputedStyle(document.querySelector('.dim')!).color), p(getComputedStyle(document.body).backgroundColor)];
   });
-  const ratio = (lum(fg) + 0.05) / (lum(bg) + 0.05);
-  expect(ratio).toBeGreaterThanOrEqual(3);
+  const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+  expect((a + 0.05) / (b + 0.05)).toBeGreaterThanOrEqual(3);
 });
 
 test('logo accessible name contains its visible text', async ({ page }) => {
@@ -27,4 +27,14 @@ test('skip link is visible when focused', async ({ page }) => {
   const box = await page.locator('a[href="#main"]').boundingBox();
   expect(box!.width).toBeGreaterThan(40);
   expect(box!.height).toBeGreaterThan(16);
+});
+
+test('handwriting has AA contrast on paper', async ({ page }) => {
+  await page.goto('/');
+  const [fg, bg] = await page.evaluate(() => {
+    const p = (s: string) => s.match(/\d+/g)!.slice(0, 3).map(Number);
+    return [p(getComputedStyle(document.querySelector('.hand')!).color), p(getComputedStyle(document.body).backgroundColor)];
+  });
+  const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+  expect((a + 0.05) / (b + 0.05)).toBeGreaterThanOrEqual(4.5);
 });

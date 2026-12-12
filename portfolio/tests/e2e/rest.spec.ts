@@ -91,7 +91,7 @@ test('404 page is styled with a link home', async ({ page }) => {
   await expect(page).toHaveTitle(/^Bipradip/);
   await expect(page.locator('main a[href="/"]')).toBeVisible();
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(bg).toBe('rgb(11, 11, 12)');
+  expect(bg).toBe('rgb(246, 243, 234)');
 });
 
 test('SEO: og image, description, sitemap', async ({ page, request }) => {

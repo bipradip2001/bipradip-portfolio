@@ -1,6 +1,9 @@
 ---
 import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter-tight';
+import '@fontsource/caveat/500.css';
+import '@fontsource/caveat/700.css';
+import '@fontsource/permanent-marker';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/cursor.css';
@@ -21,7 +24,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#f6f3ea" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -43,7 +46,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Nav />
     <Lightbox />
     <main id="main"><slot /></main>
-    <div class="grain" aria-hidden="true" transition:persist></div>
+    <div class="paper-margin" aria-hidden="true" transition:persist></div>
     <div class="transition-wipe" aria-hidden="true" transition:persist></div>
     <script>
       import { initSmooth } from '../scripts/motion/smooth';
