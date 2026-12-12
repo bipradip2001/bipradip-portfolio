@@ -3,6 +3,8 @@ import '@fontsource-variable/space-grotesk';
 import '@fontsource-variable/inter-tight';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/cursor.css';
+import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 
 interface Props { title: string; description: string; ogImage?: string }
@@ -24,12 +26,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <ClientRouter fallback="swap" />
     <slot name="head" />
   </head>
   <body>
     <a class="visually-hidden" href="#main">Skip to content</a>
     <Nav />
     <main id="main"><slot /></main>
-    <div class="grain" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true" transition:persist></div>
+    <div class="transition-wipe" aria-hidden="true" transition:persist></div>
+    <script>
+      import { initSmooth } from '../scripts/motion/smooth';
+      import { initCursor } from '../scripts/motion/cursor';
+      import { initTransitions } from '../scripts/motion/transitions';
+      import { isTouch } from '../scripts/motion/env';
+      initTransitions();
+      document.addEventListener('astro:page-load', () => {
+        if (!isTouch()) document.documentElement.classList.add('has-cursor');
+        initCursor();
+        initSmooth();
+      });
+    </script>
   </body>
 </html>
