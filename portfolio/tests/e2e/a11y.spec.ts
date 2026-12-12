@@ -20,3 +20,11 @@ test('logo accessible name contains its visible text', async ({ page }) => {
   const logo = page.locator('.nav__logo');
   await expect(logo).toHaveAccessibleName(/^BM/);
 });
+
+test('skip link is visible when focused', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const box = await page.locator('a[href="#main"]').boundingBox();
+  expect(box!.width).toBeGreaterThan(40);
+  expect(box!.height).toBeGreaterThan(16);
+});

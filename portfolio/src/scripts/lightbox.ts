@@ -36,18 +36,24 @@ export function closeLightbox(): void {
   if (d?.open) d.close();
 }
 
+let clickBound = false;
+
+/** Call on every page load: binds the (new) dialog; the document click handler is bound only once. */
 export function initLightbox(): void {
   const d = dlg();
-  if (!d || d.dataset.bound) return;
-  d.dataset.bound = '1';
-  d.addEventListener('close', () => {
-    d.querySelector('.lightbox__stage')!.replaceChildren(); // stops playback
-    getLenis()?.start();
-    opener?.focus();
-    opener = null;
-  });
-  d.querySelector('.lightbox__close')!.addEventListener('click', closeLightbox);
-  d.addEventListener('click', (e) => { if (e.target === d) closeLightbox(); });
+  if (d && !d.dataset.bound) {
+    d.dataset.bound = '1';
+    d.addEventListener('close', () => {
+      d.querySelector('.lightbox__stage')!.replaceChildren(); // stops playback
+      getLenis()?.start();
+      opener?.focus();
+      opener = null;
+    });
+    d.querySelector('.lightbox__close')!.addEventListener('click', closeLightbox);
+    d.addEventListener('click', (e) => { if (e.target === d) closeLightbox(); });
+  }
+  if (clickBound) return;
+  clickBound = true;
   document.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest<HTMLElement>('[data-lightbox]');
     if (!t) return;

@@ -39,7 +39,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot name="head" />
   </head>
   <body>
-    <a class="visually-hidden" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Nav />
     <Lightbox />
     <main id="main"><slot /></main>
@@ -55,6 +55,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import { initAnchors } from '../scripts/motion/smooth';
       initTransitions();
       initAnchors();
+      // The router replaces <html> attributes on each swap; re-apply the motion flag the head script set.
+      document.addEventListener('astro:after-swap', () => {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      });
       document.addEventListener('astro:before-swap', async () => {
         const { ScrollTrigger } = await import('gsap/ScrollTrigger');
         ScrollTrigger.getAll().forEach((t) => t.kill());
