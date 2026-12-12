@@ -3,9 +3,9 @@ import Media from './Media.astro';
 import { photos, driveFolders } from '../data/site';
 import DriveLink from './DriveLink.astro';
 import { lightboxFor } from '../lib/lightboxData';
+import Tape from './Tape.astro';
 const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, ' ');
-// Editorial rhythm: big, small, small, tall… repeated
-const sizes = ['xl', 's', 's', 'tall', 'm', 'm', 'wide', 's', 'tall', 's', 'm', 'm'];
+const tilt = (i: number) => [-1.2, 0.8, -0.6, 1.3, -1, 0.5][i % 6];
 ---
 <section id="photography" class="section photos" aria-labelledby="photo-title">
   <header class="sec-head">
@@ -15,9 +15,10 @@ const sizes = ['xl', 's', 's', 'tall', 'm', 'm', 'wide', 's', 'tall', 's', 'm', 
   </header>
   <div class="photos__grid">
     {photos.map((k, i) => (
-      <button type="button" class:list={['photo', `photo--${sizes[i % sizes.length]}`]} data-cursor="Open" data-lightbox={lightboxFor(k, `Photograph: ${label(k)}`)}>
-        <Media key={k} alt={`Photograph: ${label(k)}`} sizes="(max-width: 768px) 100vw, 40vw" />
-        <span class="photo__cap">{String(i + 1).padStart(2, '0')} · {label(k)}</span>
+      <button type="button" class="photo" style={`--tilt:${tilt(i)}deg`} data-cursor="Open" data-lightbox={lightboxFor(k, `Photograph: ${label(k)}`)}>
+        {i % 3 === 0 && <Tape tone={i % 2 ? 'orange' : 'yellow'} angle={i % 2 ? 6 : -6} class="photo__tape" />}
+        <span class="photo__frame"><Media key={k} alt={`Photograph: ${label(k)}`} sizes="(max-width: 768px) 50vw, 30vw" /></span>
+        <span class="photo__cap hand">{String(i + 1).padStart(2, '0')} · {label(k)}</span>
       </button>
     ))}
   </div>
@@ -27,23 +28,15 @@ const sizes = ['xl', 's', 's', 'tall', 'm', 'm', 'wide', 's', 'tall', 's', 'm', 
   .sec-head { margin-bottom: clamp(2rem, 5vh, 3.5rem); display: grid; gap: 1rem; }
   .sec-title { font-size: clamp(2.75rem, 1rem + 6vw, 7.5rem); }
   .sec-sub { color: var(--muted-2); max-width: 44ch; margin: 0; font-size: 1.05rem; }
-  .photos__grid { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: clamp(140px, 14vw, 220px); gap: clamp(.6rem, 1.2vw, 1.1rem); grid-auto-flow: dense; }
-  .photo { all: unset; position: relative; overflow: hidden; border-radius: var(--radius); cursor: pointer; grid-column: span 2; grid-row: span 2; background: var(--bg-2); }
+  /* masonry: each photo keeps its own shape, columns fill top to bottom with no holes */
+  .photos__grid { columns: 3; column-gap: clamp(.8rem, 1.6vw, 1.4rem); }
+  .photo { all: unset; box-sizing: border-box; display: block; position: relative; width: 100%; break-inside: avoid; margin: 0 0 clamp(.8rem, 1.6vw, 1.4rem); padding: 8px 8px 0; background: var(--paper-2); border-radius: 3px; cursor: pointer; rotate: var(--tilt, 0deg); box-shadow: 0 10px 24px rgba(21,21,21,.16), 0 1px 3px rgba(21,21,21,.1); transition: rotate .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+  .photo:hover { rotate: 0deg; box-shadow: 0 16px 34px rgba(21,21,21,.22); }
   .photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .photo--xl { grid-column: span 4; grid-row: span 3; }
-  .photo--tall { grid-column: span 2; grid-row: span 3; }
-  .photo--wide { grid-column: span 4; grid-row: span 2; }
-  .photo--s { grid-column: span 2; grid-row: span 2; }
-  .photo--m { grid-column: span 3; grid-row: span 2; }
-  .photo .media { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
-  .photo img { transition: filter .6s var(--ease-out); will-change: transform; }
-  .photo:hover img { filter: brightness(1.08); }
-  .photo__cap { position: absolute; left: .9rem; bottom: .8rem; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(11,11,12,.7); padding: .35rem .6rem; border-radius: 999px; opacity: 0; transform: translateY(6px); transition: .4s var(--ease-out); }
-  .photo:hover .photo__cap, .photo:focus-visible .photo__cap { opacity: 1; transform: none; }
-  @media (hover: none) { .photo__cap { opacity: 1; transform: none; } }
-  @media (max-width: 767px) {
-    .photos__grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 42vw; }
-    .photo, .photo--s, .photo--m, .photo--tall { grid-column: span 1; grid-row: span 1; }
-    .photo--xl, .photo--wide { grid-column: span 2; grid-row: span 2; }
-  }
+  .photo__frame { display: block; overflow: hidden; border-radius: 2px; }
+  .photo .media { aspect-ratio: var(--ar); }
+  .photo img { will-change: transform; }
+  .photo .photo__tape { top: -12px; left: 50%; translate: -50% 0; width: 84px; }
+  .photo__cap { display: block; padding: .35rem .2rem .45rem; font-size: 1.2rem; line-height: 1.1; color: var(--ink); text-transform: lowercase; }
+  @media (max-width: 899px) { .photos__grid { columns: 2; } }
 </style>

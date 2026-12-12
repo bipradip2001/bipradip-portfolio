@@ -112,3 +112,44 @@ test.describe('drive link on phone', () => {
     expect(box.width).toBeGreaterThan(375 * 0.8);
   });
 });
+
+const columnGaps = (page: import('@playwright/test').Page) => page.evaluate(() => {
+  // layout boxes (offset*), so reveal transforms and tilts don't skew the measurement
+  const boxes = [...document.querySelectorAll<HTMLElement>('.photo')].map((e) => ({ left: e.offsetLeft, top: e.offsetTop, bottom: e.offsetTop + e.offsetHeight }));
+  const cols = new Map<number, { left: number; top: number; bottom: number }[]>();
+  boxes.forEach((b) => { const k = Math.round(b.left / 10) * 10; cols.set(k, [...(cols.get(k) ?? []), b]); });
+  let worst = 0;
+  cols.forEach((list) => { list.sort((a, b) => a.top - b.top); for (let i = 1; i < list.length; i++) worst = Math.max(worst, list[i].top - list[i - 1].bottom); });
+  return { cols: cols.size, worst };
+});
+
+test.describe('photo masonry desktop', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('photos keep their own shape', async ({ page }) => {
+    await page.goto('/');
+    await page.locator('#photography').scrollIntoViewIfNeeded();
+    const imgs = page.locator('.photo img');
+    for (let i = 0; i < await imgs.count(); i++) {
+      await imgs.nth(i).scrollIntoViewIfNeeded();
+      await expect.poll(() => imgs.nth(i).evaluate((im: HTMLImageElement) => im.complete && im.naturalWidth > 0)).toBe(true);
+      const r = await imgs.nth(i).evaluate((im: HTMLImageElement) => (im.offsetWidth / im.offsetHeight) / (im.naturalWidth / im.naturalHeight));
+      expect(Math.abs(r - 1), `photo ${i}`).toBeLessThan(0.02);
+    }
+  });
+  test('photo grid has no holes (3 columns)', async ({ page }) => {
+    await page.goto('/');
+    const g = await columnGaps(page);
+    expect(g.cols).toBe(3);
+    expect(g.worst).toBeLessThanOrEqual(24);
+  });
+});
+
+test.describe('photo masonry phone', () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+  test('photo grid has no holes (2 columns)', async ({ page }) => {
+    await page.goto('/');
+    const g = await columnGaps(page);
+    expect(g.cols).toBe(2);
+    expect(g.worst).toBeLessThanOrEqual(24);
+  });
+});
