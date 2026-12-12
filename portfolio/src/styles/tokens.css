@@ -9,6 +9,7 @@
   --marker: #ffd84a;
   --accent: #ff6a1a;
   --accent-2: #ff9a5a;
+  --accent-ink: #b93e0b; /* orange for text on paper: 5:1 */
   --mat: #1f3b33;
 
   /* legacy names, re-pointed to paper */

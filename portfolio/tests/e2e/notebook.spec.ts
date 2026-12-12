@@ -3,7 +3,7 @@ import { test, expect, type Page } from '@playwright/test';
 const offsets = (page: Page, sel: string) =>
   page.evaluate((s) => [...document.querySelectorAll(s)].map((p) => getComputedStyle(p).strokeDashoffset), sel);
 
-test.fixme('scribbles draw in when scrolled into view', async ({ page }) => {
+test('scribbles draw in when scrolled into view', async ({ page }) => {
   await page.goto('/');
   await expect.poll(() => offsets(page, '.hero .scribble path').then((o) => o[0]), { timeout: 2000 }).toBe('0px');
   await page.locator('#proof').scrollIntoViewIfNeeded();
@@ -53,4 +53,24 @@ test.describe('360px phone', () => {
       expect(sw, url).toBeLessThanOrEqual(iw);
     }
   });
+});
+
+test('stats are annotated', async ({ page }) => {
+  await page.goto('/');
+  const n = await page.locator('#proof .scribble').count();
+  expect(n).toBeGreaterThanOrEqual(1);
+  expect(n).toBeLessThanOrEqual(2);
+});
+
+test('featured cards are taped', async ({ page }) => {
+  await page.goto('/');
+  const missing = await page.evaluate(() => [...document.querySelectorAll('#work .spread')].filter((c) => !c.querySelector('.tape')).length);
+  expect(await page.locator('#work .spread').count()).toBeGreaterThan(0);
+  expect(missing).toBe(0);
+});
+
+test('timeline uses handwriting for years', async ({ page }) => {
+  await page.goto('/');
+  const ff = await page.locator('#experience .role__dates').first().evaluate((e) => getComputedStyle(e).fontFamily);
+  expect(ff).toContain('Caveat');
 });

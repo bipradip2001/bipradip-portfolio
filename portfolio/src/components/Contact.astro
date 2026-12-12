@@ -44,10 +44,10 @@ import { FORMSPREE_ENDPOINT } from '../config';
   .copy-email { all: unset; cursor: pointer; display: grid; gap: .3rem; border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
   .copy-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
   .copy-email__addr { font-family: var(--font-display); font-size: clamp(1.1rem, .8rem + 1vw, 1.6rem); transition: color .3s; word-break: break-all; }
-  .copy-email:hover .copy-email__addr { color: var(--accent); }
+  .copy-email:hover .copy-email__addr { color: var(--accent-ink); }
   .copy-email__state { color: var(--muted-2); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
   .contact__link { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; width: fit-content; }
-  .contact__link:hover { color: var(--accent); }
+  .contact__link:hover { color: var(--accent-ink); }
   .contact__loc { color: var(--muted-2); margin: 0; }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
   .field { display: grid; gap: .45rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-2); }
@@ -64,6 +64,6 @@ import { FORMSPREE_ENDPOINT } from '../config';
   .form__status.is-ok { color: #7ee08a; }
   .form__status.is-error { color: #ff8a65; }
   .footer { display: flex; justify-content: space-between; padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--muted-2); font-size: .85rem; max-width: var(--maxw); margin: 0 auto; }
-  .footer a:hover { color: var(--accent); }
+  .footer a:hover { color: var(--accent-ink); }
   @media (max-width: 767px) { .contact__grid, .form { grid-template-columns: 1fr; } }
 </style>

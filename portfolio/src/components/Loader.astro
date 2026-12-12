@@ -1,15 +1,21 @@
 ---
-const name = 'Bipradip Mandal';
+import Tape from './Tape.astro';
 ---
 <div class="loader" aria-hidden="true">
-  <div class="loader__name">{[...name].map((c) => <span class="loader__ch">{c === ' ' ? ' ' : c}</span>)}</div>
-  <div class="loader__bar"><span></span></div>
+  <div class="loader__cover">
+    <Tape tone="orange" angle={-4} class="loader__tape" />
+    <p class="loader__name marker-font">Bipradip Mandal</p>
+    <p class="loader__sub hand">portfolio · notebook no. 1</p>
+  </div>
 </div>
 <style>
-  .loader { display: none; position: fixed; inset: 0; z-index: 9700; background: var(--bg); align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem; }
+  .loader { display: none; position: fixed; inset: 0; z-index: 9700; align-items: center; justify-content: center; perspective: 1600px;
+    background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; }
   :global(html[data-loader='on']) .loader { display: flex; }
-  .loader__name { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 6vw, 5rem); text-transform: uppercase; letter-spacing: -0.02em; overflow: hidden; display: flex; }
-  .loader__ch { display: inline-block; transform: translateY(110%); }
-  .loader__bar { width: min(240px, 50vw); height: 2px; background: var(--line); overflow: hidden; }
-  .loader__bar span { display: block; height: 100%; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+  .loader__cover { position: relative; width: min(78vw, 440px); aspect-ratio: 3 / 4; background: var(--accent); border: 2px solid var(--ink); border-radius: 4px 14px 14px 4px;
+    box-shadow: 8px 8px 0 var(--ink); transform-origin: left center; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; text-align: center; padding: 2rem; }
+  .loader__cover::before { content: ""; position: absolute; left: 18px; top: 0; bottom: 0; width: 3px; background: rgba(21,21,21,.25); }
+  .loader__cover :global(.loader__tape) { top: 18%; left: 50%; translate: -50% 0; width: 70%; height: 34px; }
+  .loader__name { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1; color: var(--ink); position: relative; z-index: 3; }
+  .loader__sub { margin: 0; font-size: 1.5rem; color: var(--ink); }
 </style>

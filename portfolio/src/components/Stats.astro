@@ -1,25 +1,31 @@
 ---
 import { stats } from '../data/site';
+import Scribble from './Scribble.astro';
 ---
 <section id="proof" class="section stats" aria-label="Results at a glance">
-  <p class="eyebrow">Proof, not adjectives</p>
+  <p class="eyebrow">proof, not adjectives</p>
   <ul class="stats__list">
     {stats.map((s, i) => (
       <li class="stat" style={`--i:${i}`}>
-        <span class="stat__value" data-stat={JSON.stringify(s)}>{`${s.prefix ?? ''}${s.decimals ? s.value.toFixed(s.decimals) : s.value}${s.suffix}`}</span>
+        <span class="scribble-wrap stat__wrap">
+          <span class="stat__value" data-stat={JSON.stringify(s)}>{`${s.prefix ?? ''}${s.decimals ? s.value.toFixed(s.decimals) : s.value}${s.suffix}`}</span>
+          {i === 0 && <Scribble kind="circle" />}
+          {i === 1 && <Scribble kind="underline" color="ink" />}
+        </span>
         <span class="stat__label">{s.label}</span>
       </li>
     ))}
   </ul>
 </section>
 <style>
-  .stats__list { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); }
-  .stat { padding: 2rem 1.25rem 0 0; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: .75rem; }
+  .stats__list { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1.5px dashed var(--line); }
+  .stat { padding: 2rem 1.25rem 0 0; border-right: 1.5px dashed var(--line); display: flex; flex-direction: column; gap: .75rem; }
   .stat:not(:first-child) { padding-left: 1.25rem; }
   .stat:last-child { border-right: 0; }
   .stat__value { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 1rem + 4vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-  .stat:first-child .stat__value { color: var(--accent); }
-  .stat__label { color: var(--muted-2); font-size: .95rem; max-width: 18ch; }
+  .stat:first-child .stat__value { color: var(--accent-ink); }
+  .stat__wrap { align-self: flex-start; }
+  .stat__label { color: var(--pencil); font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.15; max-width: 16ch; }
   @media (max-width: 900px) {
     .stats__list { grid-template-columns: repeat(2, 1fr); }
     .stat { border-right: 0; border-bottom: 1px solid var(--line); padding: 1.5rem 0 !important; }
