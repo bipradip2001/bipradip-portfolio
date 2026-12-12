@@ -1,0 +1,84 @@
+import { test, expect } from '@playwright/test';
+import { reels } from '../../src/data/site';
+
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => sessionStorage.setItem('seenLoader', '1'));
+});
+
+test('gallery counts', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#photography .photo')).toHaveCount(12);
+  await expect(page.locator('#design .poster')).toHaveCount(12);
+  await expect(page.locator('#motion .reel')).toHaveCount(reels.length);
+});
+
+test('every image has non-empty alt', async ({ page }) => {
+  await page.goto('/');
+  const bad = await page.locator('img').evaluateAll((imgs) => imgs.filter((i) => !(i.getAttribute('alt') ?? '').trim()).length);
+  expect(bad).toBe(0);
+});
+
+test('desktop: hovering a reel plays it', async ({ page }) => {
+  await page.goto('/');
+  const reel = page.locator('#motion .reel').first();
+  await reel.scrollIntoViewIfNeeded();
+  await reel.hover();
+  await expect.poll(() => reel.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
+});
+
+test('desktop: poster tilts toward cursor', async ({ page }) => {
+  await page.goto('/');
+  const poster = page.locator('#design .poster').first();
+  await poster.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(800);
+  const before = await poster.locator('.poster__inner').evaluate((e) => getComputedStyle(e).transform);
+  const box = (await poster.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.1);
+  await page.waitForTimeout(500);
+  const after = await poster.locator('.poster__inner').evaluate((e) => getComputedStyle(e).transform);
+  expect(after).not.toBe(before);
+});
+
+test('lightbox: opens with focus inside, Esc closes and returns focus', async ({ page }) => {
+  await page.goto('/');
+  const reel = page.locator('#motion .reel').first();
+  await reel.scrollIntoViewIfNeeded();
+  await reel.click();
+  const dialog = page.locator('dialog.lightbox');
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveAttribute('role', 'dialog');
+  expect(await page.evaluate(() => !!document.activeElement?.closest('dialog.lightbox'))).toBe(true);
+  await expect(dialog.locator('video')).toHaveAttribute('controls', '');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  expect(await page.evaluate(() => document.activeElement?.classList.contains('reel'))).toBe(true);
+});
+
+test('lightbox opens a photo too', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#photography .photo').first().click();
+  await expect(page.locator('dialog.lightbox img')).toBeVisible();
+  await page.locator('dialog.lightbox .lightbox__close').click();
+  await expect(page.locator('dialog.lightbox')).toBeHidden();
+});
+
+test.describe('touch', () => {
+  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
+  test('reel in view plays without hover; no tilt', async ({ page }) => {
+    await page.goto('/');
+    const reel = page.locator('#motion .reel').first();
+    await reel.scrollIntoViewIfNeeded();
+    await expect.poll(() => reel.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
+    const poster = page.locator('#design .poster').first();
+    await poster.scrollIntoViewIfNeeded();
+    const t = await poster.locator('.poster__inner').evaluate((e) => getComputedStyle(e).transform);
+    expect(t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true);
+  });
+});
+
+test('deep link /#photography lands on the photography section (below the pinned track)', async ({ page }) => {
+  await page.goto('/#photography');
+  await page.waitForTimeout(1500);
+  const top = await page.locator('#photography').evaluate((e) => e.getBoundingClientRect().top);
+  expect(Math.abs(top)).toBeLessThan(120);
+});

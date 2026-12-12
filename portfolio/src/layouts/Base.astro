@@ -6,6 +6,7 @@ import '../styles/base.css';
 import '../styles/cursor.css';
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
+import Lightbox from '../components/Lightbox.astro';
 
 interface Props { title: string; description: string; ogImage?: string }
 const { title, description, ogImage = '/og.jpg' } = Astro.props;
@@ -40,6 +41,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="visually-hidden" href="#main">Skip to content</a>
     <Nav />
+    <Lightbox />
     <main id="main"><slot /></main>
     <div class="grain" aria-hidden="true" transition:persist></div>
     <div class="transition-wipe" aria-hidden="true" transition:persist></div>
@@ -49,7 +51,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       import { initTransitions } from '../scripts/motion/transitions';
       import { isTouch } from '../scripts/motion/env';
       import { initVideos } from '../scripts/videos';
+      import { initLightbox } from '../scripts/lightbox';
+      import { initAnchors } from '../scripts/motion/smooth';
       initTransitions();
+      initAnchors();
       document.addEventListener('astro:before-swap', async () => {
         const { ScrollTrigger } = await import('gsap/ScrollTrigger');
         ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -59,6 +64,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         initCursor();
         initSmooth();
         initVideos();
+        initLightbox();
       });
     </script>
   </body>

@@ -17,6 +17,9 @@ beforeAll(() => {
   mkdirSync(join(src, 'reel'), { recursive: true });
   copyFileSync(join(root, 'tests/fixtures/sample.jpg'), join(src, 'photo/DSC 0001.jpg'));
   copyFileSync(join(root, 'tests/fixtures/sample.mp4'), join(src, 'reel/Sample Clip.mp4'));
+  // Clip whose loop starts on black (fade-in): poster must not be the black first frame
+  execFileSync('ffmpeg', ['-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=640x360:d=3.5', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:d=4.5',
+    '-filter_complex', '[0][1]concat=n=2:v=1', '-pix_fmt', 'yuv420p', join(src, 'reel/fade-in.mp4')]);
   const man = join(dir, 'media.json');
   execFileSync('node', [join(root, 'scripts/process-media.mjs'), '--src', src, '--out', out, '--manifest', man, '--public-prefix', '/media']);
   manifest = JSON.parse(readFileSync(man, 'utf8'));
@@ -24,7 +27,7 @@ beforeAll(() => {
 
 describe('process-media', () => {
   it('writes slugged keys for both files', () => {
-    expect(Object.keys(manifest).sort()).toEqual(['photo/dsc-0001', 'reel/sample-clip']);
+    expect(Object.keys(manifest).sort()).toEqual(['photo/dsc-0001', 'reel/fade-in', 'reel/sample-clip']);
   });
 
   it('images are ≤2000px and webp ≤400KB, with avif too', async () => {
@@ -49,5 +52,12 @@ describe('process-media', () => {
     expect(statSync(mp4).size).toBeLessThanOrEqual(3 * 1024 * 1024);
     expect(existsSync(join(out, m.webm.replace('/media/', '')))).toBe(true);
     expect(existsSync(join(out, m.poster.replace('/media/', '')))).toBe(true);
+  });
+
+  it('video poster skips a black opening', async () => {
+    const m = manifest['reel/fade-in'];
+    const st = await sharp(join(out, m.poster.replace('/media/', ''))).stats();
+    const mean = st.channels.slice(0, 3).reduce((a, c) => a + c.mean, 0) / 3;
+    expect(mean).toBeGreaterThan(30);
   });
 });

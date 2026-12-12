@@ -29,3 +29,29 @@ export function destroySmooth(): void {
   lenis = null;
   tick = null;
 }
+
+/** Scroll to an in-page section, after pin spacers exist (positions change once the featured track pins). */
+export function scrollToSection(id: string, immediate = false): void {
+  const el = document.getElementById(id);
+  if (!el) return;
+  ScrollTrigger.refresh();
+  if (lenis) lenis.scrollTo(el, { immediate, offset: 0, force: true });
+  else el.scrollIntoView({ behavior: immediate || reducedMotion() ? 'auto' : 'smooth' });
+}
+
+let anchorsBound = false;
+/** Same-page hash links (e.g. nav "/#work" while on "/") scroll smoothly instead of going through the router. */
+export function initAnchors(): void {
+  if (anchorsBound) return;
+  anchorsBound = true;
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname || !url.hash || url.hash === '#main') return;
+    e.preventDefault();
+    e.stopPropagation();
+    history.pushState(null, '', url.hash);
+    scrollToSection(url.hash.slice(1));
+  }, true);
+}

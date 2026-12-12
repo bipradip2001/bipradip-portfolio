@@ -22,13 +22,13 @@ if (!m) throw new Error(`Unknown media key: ${key}`);
       loading={priority ? 'eager' : loading} decoding="async" fetchpriority={priority ? 'high' : 'auto'} />
   </picture>
 ) : (
-  <div class:list={['media media--video', cls]} style={`--ar:${m.w}/${m.h}`}>
+  <span class:list={['media media--video', cls]} style={`--ar:${m.w}/${m.h}`}>
     <img class="media__poster" src={m.poster} alt={alt} width={m.w} height={m.h} loading={priority ? 'eager' : loading} decoding="async" />
     <video muted playsinline loop preload="none" data-play={play} width={m.w} height={m.h} aria-hidden="true">
       <source src={m.webm} type="video/webm" />
       <source src={m.mp4} type="video/mp4" />
     </video>
-  </div>
+  </span>
 )}
 <style is:global>
   .media { display: block; position: relative; overflow: hidden; aspect-ratio: var(--ar); background: var(--bg-2); }

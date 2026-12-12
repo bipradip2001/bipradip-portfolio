@@ -64,7 +64,11 @@ function video(file, folder, key) {
     }
     ff(['-i', mp4, '-an', '-c:v', 'libvpx-vp9', '-crf', '40', '-b:v', '0', '-deadline', 'good', '-cpu-used', '4', webm]);
     const tmp = join(dir, `${name}.poster.jpg`);
-    ff(['-i', mp4, '-frames:v', '1', '-q:v', '3', tmp]);
+    // Representative frame (skips black fades) rather than the first frame
+    try {
+      ff(['-i', mp4, '-vf', 'signalstats,metadata=mode=select:key=lavfi.signalstats.YAVG:value=40:function=greater,thumbnail=30', '-frames:v', '1', '-q:v', '3', tmp]);
+    } catch { /* every frame is dark */ }
+    if (!existsSync(tmp)) ff(['-i', mp4, '-frames:v', '1', '-q:v', '3', tmp]);
     execFileSync('node', ['-e', `require('sharp')(${JSON.stringify(tmp)}).webp({quality:70}).toFile(${JSON.stringify(poster)}).then(()=>require('fs').unlinkSync(${JSON.stringify(tmp)}))`]);
   }
   const o = probe(mp4).streams.find((s) => s.codec_type === 'video');

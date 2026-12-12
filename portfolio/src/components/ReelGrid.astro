@@ -1,0 +1,30 @@
+---
+import Media from './Media.astro';
+import { reels } from '../data/site';
+import { lightboxFor } from '../lib/lightboxData';
+---
+<section id="motion" class="section reels" aria-labelledby="motion-title">
+  <header class="sec-head">
+    <p class="eyebrow">05 — Production &amp; motion</p>
+    <h2 id="motion-title" class="display sec-title">Reels &amp; <span class="dim">Motion</span></h2>
+    <p class="sec-sub">Short-form, product films and motion graphics. Hover to preview, click to watch.</p>
+  </header>
+  <div class="reels__grid">
+    {reels.map((r) => (
+      <button type="button" class="reel" data-cursor="Play" data-hover-host data-lightbox={lightboxFor(r.loop, r.title, r.full)}>
+        <Media key={r.loop} alt={`${r.title} — video preview`} play="hover" sizes="(max-width: 768px) 50vw, 20vw" />
+        <span class="reel__title">{r.title}</span>
+        <span class="reel__play" aria-hidden="true">▶</span>
+      </button>
+    ))}
+  </div>
+</section>
+<style is:global>
+  .reels__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 44vw), 1fr)); gap: clamp(.6rem, 1.2vw, 1rem); }
+  .reel { all: unset; cursor: pointer; position: relative; border-radius: var(--radius); overflow: hidden; display: block; background: var(--bg-2); }
+  .reel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .reel .media { aspect-ratio: 9 / 16; }
+  .reel__title { position: absolute; left: 0; right: 0; bottom: 0; padding: 2.5rem .9rem .8rem; background: linear-gradient(transparent, rgba(0,0,0,.8)); font-family: var(--font-display); font-weight: 600; text-transform: uppercase; font-size: .9rem; letter-spacing: .03em; }
+  .reel__play { position: absolute; top: .7rem; right: .7rem; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--bg); font-size: .7rem; transition: transform .4s var(--ease-out); }
+  .reel:hover .reel__play { transform: scale(1.15); }
+</style>
