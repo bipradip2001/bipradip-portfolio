@@ -1,0 +1,48 @@
+import { describe, it, expect } from 'vitest';
+import * as site from '../../src/data/site';
+
+describe('site content', () => {
+  it('stats match resume', () => {
+    expect(site.stats.map((s) => [s.value, s.suffix])).toEqual([
+      [11.6, 'x'], [375, '%'], [150, '+'], [500, '+'], [40, '+'],
+    ]);
+    expect(site.stats[0].label).toMatch(/ROAS/);
+  });
+
+  it('roles match resume', () => {
+    expect(site.roles.map((r) => [r.title, r.company, r.dates])).toEqual([
+      ['Brand Marketing & Content Lead', 'Sukha Dukha Media', 'Sept 2024 – Present'],
+      ['Operations Intern', 'NoBroker', 'Jan 2024 – Jul 2024'],
+      ['Founder Office Associate', 'Haura', 'Oct 2022 – Jan 2023'],
+    ]);
+  });
+
+  it('projects order and slugs; only ksfic has results', () => {
+    expect(site.projects.map((p) => p.slug)).toEqual(['ksfic', 'ramaiah', 'firstclub', 'hunkal-stays']);
+    expect(site.projects.filter((p) => p.results).map((p) => p.slug)).toEqual(['ksfic']);
+    expect(site.projects[0].results).toEqual([
+      { value: '30–40%', label: 'more digital reach' },
+      { value: '11.6x', label: 'ROAS' },
+    ]);
+    for (const p of site.projects) expect(p.credit).toBe('at Sukha Dukha Media');
+  });
+
+  it('ksfic line is exact', () => {
+    expect(site.projects[0].line).toBe('KSFIC, a Karnataka state government body. Meta + Google Ads.');
+  });
+
+  it('no typos', () => {
+    expect(JSON.stringify(site)).not.toMatch(/Premire|BIpradip/);
+    expect(site.tools.map((t) => t.name)).toContain('Premiere Pro');
+  });
+
+  it('budgets are the four options', () => {
+    expect(site.budgets).toEqual(['<₹10,000', '₹10,000 – ₹30,000', '₹30,000 – ₹80,000', '₹80,000 – ₹1,00,000']);
+  });
+
+  it('profile contact details', () => {
+    expect(site.profile.email).toBe('bipradipm2001@gmail.com');
+    expect(site.profile.linkedin).toBe('https://linkedin.com/in/bipradip');
+    expect(site.profile.name).toBe('Bipradip Mandal');
+  });
+});
