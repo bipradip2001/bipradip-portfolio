@@ -1,6 +1,8 @@
 ---
 import { profile, budgets } from '../data/site';
 import { FORMSPREE_ENDPOINT } from '../config';
+import TornEdge from './TornEdge.astro';
+import Scribble from './Scribble.astro';
 ---
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <p class="eyebrow">08 / contact</p>
@@ -14,8 +16,10 @@ import { FORMSPREE_ENDPOINT } from '../config';
       </button>
       <a class="contact__link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
       <p class="contact__loc">{profile.location}</p>
+      <p class="contact__note hand" aria-hidden="true">let's talk <Scribble kind="arrow" color="ink" class="contact__arrow" /></p>
     </div>
     <form class="form" action={FORMSPREE_ENDPOINT} method="POST" novalidate={false}>
+      <TornEdge position="top" fill="paper" />
       <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
       <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
       <label class="field"><span>Budget</span>
@@ -45,25 +49,27 @@ import { FORMSPREE_ENDPOINT } from '../config';
   .copy-email:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
   .copy-email__addr { font-family: var(--font-display); font-size: clamp(1.1rem, .8rem + 1vw, 1.6rem); transition: color .3s; word-break: break-all; }
   .copy-email:hover .copy-email__addr { color: var(--accent-ink); }
-  .copy-email__state { color: var(--muted-2); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; }
+  .copy-email__state { color: var(--pencil); font-family: var(--font-hand); font-size: 1.25rem; }
   .contact__link { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; width: fit-content; }
   .contact__link:hover { color: var(--accent-ink); }
   .contact__loc { color: var(--muted-2); margin: 0; }
-  .form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
-  .field { display: grid; gap: .45rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted-2); }
+  .form { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.25rem); background-color: var(--paper-2); background-image: repeating-linear-gradient(transparent 0 31px, rgba(110, 160, 200, .22) 31px 32px); box-shadow: 0 14px 34px rgba(21,21,21,.14); rotate: -.6deg; }
+  .field { display: grid; gap: .2rem; font-family: var(--font-hand); font-size: 1.35rem; color: var(--pencil); }
   .field--wide { grid-column: 1 / -1; }
-  .field input, .field select, .field textarea { font: inherit; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--fg); background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1rem; resize: vertical; }
+  .field input, .field select, .field textarea { font: inherit; font-family: var(--font-body); font-size: 1rem; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: .55rem .1rem; resize: vertical; }
   .field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted-2) 50%), linear-gradient(135deg, var(--muted-2) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
   .field :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
   .form__foot { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; margin-top: .5rem; }
-  .form__submit { font: inherit; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1rem; background: var(--accent); color: var(--bg); border: 0; border-radius: 999px; padding: 1.1rem 2rem; cursor: pointer; transition: background .3s; }
-  .form__submit:hover { background: var(--fg); }
+  .form__submit { font: inherit; font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1rem; background: var(--accent); color: var(--ink); border: 2px solid var(--ink); box-shadow: var(--shadow-ink); border-radius: 999px; padding: 1.05rem 2rem; cursor: pointer; transition: background .3s, transform .25s var(--ease-out); }
+  .form__submit:hover { background: var(--marker); transform: translate(-2px, -2px); }
   .form__submit:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   .form__submit[disabled] { opacity: .6; cursor: progress; }
   .form__status { margin: 0; font-size: .95rem; }
-  .form__status.is-ok { color: #7ee08a; }
-  .form__status.is-error { color: #ff8a65; }
+  .form__status.is-ok { color: #1d7a35; }
+  .form__status.is-error { color: #b3261e; }
   .footer { display: flex; justify-content: space-between; padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--muted-2); font-size: .85rem; max-width: var(--maxw); margin: 0 auto; }
   .footer a:hover { color: var(--accent-ink); }
-  @media (max-width: 767px) { .contact__grid, .form { grid-template-columns: 1fr; } }
+  .contact__note { position: relative; margin: 1rem 0 0; font-size: 2rem; font-weight: 700; rotate: -6deg; width: fit-content; }
+  .contact__arrow { position: absolute; left: 100%; top: -.2rem; rotate: 10deg; }
+  @media (max-width: 767px) { .contact__grid, .form { grid-template-columns: 1fr; } .contact__note { display: none; } }
 </style>

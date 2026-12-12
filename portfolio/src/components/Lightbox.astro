@@ -4,15 +4,15 @@
   <p class="lightbox__title"></p>
 </dialog>
 <style is:global>
-  .lightbox { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; color: var(--fg); }
+  .lightbox { border: 0; padding: 0; background: transparent; max-width: none; max-height: none; width: 100vw; height: 100dvh; color: var(--paper); }
   .lightbox[open] { display: grid; place-items: center; grid-template-rows: 1fr auto; padding: 4rem var(--pad) 2rem; }
   .lightbox::backdrop { background: rgba(8, 8, 9, .94); backdrop-filter: blur(6px); }
   .lightbox__stage { display: grid; place-items: center; min-height: 0; width: 100%; height: 100%; }
   .lightbox__stage img, .lightbox__stage video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
   .lightbox__stage iframe { width: min(100%, 1280px); aspect-ratio: 16/9; border: 0; border-radius: 8px; }
-  .lightbox__title { margin: 1rem 0 0; color: var(--muted-2); font-size: .95rem; }
+  .lightbox__title { margin: 1rem 0 0; color: #d9d4c9; font-family: var(--font-hand); font-size: 1.4rem; }
   .lightbox__close { position: fixed; top: 1.25rem; right: 1.25rem; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font-size: 1.6rem; line-height: 1; cursor: pointer; }
-  .lightbox__close:hover, .lightbox__close:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+  .lightbox__close:hover, .lightbox__close:focus-visible { background: var(--accent); color: var(--ink); outline: none; }
   .lightbox[open] .lightbox__stage > * { animation: lb-in .45s var(--ease-out); }
   @keyframes lb-in { from { opacity: 0; transform: scale(.96); } }
   @media (prefers-reduced-motion: reduce) { .lightbox[open] .lightbox__stage > * { animation: none; } }

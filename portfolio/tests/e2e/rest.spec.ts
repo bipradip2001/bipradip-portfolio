@@ -121,3 +121,9 @@ test('tools show real logos', async ({ page }) => {
   }
   await expect(page.locator('#tools .tool__icon')).toHaveCount(0);
 });
+
+test('contact sits on a torn page', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#contact .torn-edge').first()).toBeAttached();
+  expect(await page.locator('#contact .form').evaluate((f) => getComputedStyle(f).backgroundColor)).toBe('rgb(255, 253, 248)');
+});

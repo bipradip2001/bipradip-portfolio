@@ -1,14 +1,14 @@
 .cursor { position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 9500; opacity: 0; transition: opacity .3s; }
 .cursor.is-on { opacity: 1; }
 .cursor__dot, .cursor__ring { position: fixed; top: 0; left: 0; border-radius: 50%; }
-.cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent); }
+.cursor__dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--ink); }
 .cursor__ring {
-  width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1px solid rgba(244,241,236,.45);
+  width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(21,21,21,.55);
   display: grid; place-items: center; transition: width .35s var(--ease-out), height .35s var(--ease-out), margin .35s var(--ease-out), background .35s, border-color .35s;
 }
 .cursor.is-hover .cursor__ring { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: var(--accent); }
 .cursor.has-label .cursor__ring { width: 88px; height: 88px; margin: -44px 0 0 -44px; background: var(--accent); border-color: var(--accent); }
-.cursor__label { font-family: var(--font-display); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--bg); opacity: 0; transition: opacity .2s; }
+.cursor__label { font-family: var(--font-display); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); opacity: 0; transition: opacity .2s; }
 .cursor.has-label .cursor__label { opacity: 1; }
 .cursor.has-label .cursor__dot { opacity: 0; }
 @media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; } }

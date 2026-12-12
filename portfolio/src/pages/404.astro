@@ -1,18 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import Tape from '../components/Tape.astro';
+import Scribble from '../components/Scribble.astro';
 ---
 <Base title="Bipradip Mandal | Page not found" description="This page doesn't exist. Head back to Bipradip Mandal's portfolio.">
   <section class="section nf">
-    <p class="eyebrow">Error 404</p>
-    <h1 class="display nf__title">Lost <span class="dim">the plot.</span></h1>
+    <div class="nf__note">
+    <Tape tone="yellow" angle={-5} class="nf__tape" />
+    <p class="eyebrow">error 404</p>
+    <h1 class="display nf__title">Lost <span class="scribble-wrap dim">the plot.<Scribble kind="underline" /></span></h1>
     <p class="nf__lead">This page doesn't exist, but the work does.</p>
     <a href="/" class="hero__cta nf__cta" data-cursor="Home"><span>Back home</span> →</a>
+    </div>
   </section>
 </Base>
 <style>
-  .nf { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
-  .nf__title { font-size: clamp(4rem, 2rem + 12vw, 16rem); }
-  .nf__lead { color: var(--muted-2); font-size: 1.2rem; margin: 0; }
-  .nf__cta { width: fit-content; display: inline-flex; gap: .8rem; padding: 1rem 1.4rem; border: 1px solid var(--line); border-radius: 999px; text-transform: uppercase; font-family: var(--font-display); font-weight: 600; letter-spacing: .06em; font-size: .85rem; }
-  .nf__cta:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .nf { min-height: 100svh; display: grid; place-items: center; }
+  .nf__note { position: relative; display: flex; flex-direction: column; gap: 1.5rem; max-width: 100%; padding: clamp(2rem, 5vw, 4rem); background: var(--paper-2); box-shadow: 0 18px 40px rgba(21,21,21,.16); rotate: -1.5deg; clip-path: polygon(0 2%, 6% 0, 18% 1.5%, 33% 0, 52% 1.8%, 70% .3%, 86% 1.6%, 100% 0, 99% 30%, 100% 62%, 98.6% 100%, 80% 98.6%, 60% 100%, 38% 98.4%, 20% 100%, 0 98.8%, 1.2% 66%, 0 34%); }
+  .nf__note :global(.nf__tape) { top: -4px; left: 50%; translate: -50% 0; }
+  .nf__title { font-size: clamp(3.5rem, 2rem + 9vw, 12rem); }
+  .nf__lead { color: var(--ink); font-size: 1.2rem; margin: 0; }
+  .nf__cta { width: fit-content; display: inline-flex; gap: .8rem; padding: 1rem 1.4rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--accent); color: var(--ink); box-shadow: var(--shadow-ink); text-transform: uppercase; font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; font-size: .85rem; }
 </style>

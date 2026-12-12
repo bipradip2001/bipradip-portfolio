@@ -12,9 +12,10 @@ test('gallery counts', async ({ page }) => {
   await expect(page.locator('#motion .reel')).toHaveCount(reels.length);
 });
 
-test('every image has non-empty alt', async ({ page }) => {
+test('every content image has non-empty alt', async ({ page }) => {
   await page.goto('/');
-  const bad = await page.locator('img').evaluateAll((imgs) => imgs.filter((i) => !(i.getAttribute('alt') ?? '').trim()).length);
+  // tool logos are decorative (the tool name sits right next to them) and must keep alt=""
+  const bad = await page.locator('img:not(.tool__logo)').evaluateAll((imgs) => imgs.filter((i) => !(i.getAttribute('alt') ?? '').trim()).length);
   expect(bad).toBe(0);
 });
 
