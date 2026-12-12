@@ -7,3 +7,8 @@ test-results/
 playwright-report/
 .lighthouseci/
 .astro/
+.env
+.env.*
+!.env.example
+.netlify/
+.claude/settings.local.json

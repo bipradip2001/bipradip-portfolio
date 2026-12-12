@@ -1,0 +1,33 @@
+# Netlify: the Astro site lives in portfolio/; the repo root also holds docs/.
+[build]
+  base = "portfolio"
+  command = "npm run build"
+  publish = "dist"            # relative to base → portfolio/dist
+
+[build.environment]
+  NODE_VERSION = "24"          # Astro 7 needs Node >= 22.23
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+# Any path with no matching file gets the custom 404 page (with a 404 status).
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# Hashed build assets never change → cache forever.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Media keeps stable names; cache a week, revalidate after.
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
