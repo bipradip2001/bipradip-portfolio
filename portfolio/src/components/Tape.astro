@@ -1,5 +1,15 @@
 ---
-interface Props { tone?: 'yellow' | 'orange' | 'clear'; angle?: number; class?: string; style?: string }
-const { tone = 'yellow', angle = -6, class: cls, style = '' } = Astro.props;
+// A strip of tape. With `glue`, it slaps down, presses flat, catches a shine and squeezes out beads of glue.
+interface Props { tone?: 'yellow' | 'orange' | 'clear'; angle?: number; class?: string; style?: string; glue?: number; delay?: number }
+const { tone = 'yellow', angle = -6, class: cls, style = '', glue = 0, delay = 0 } = Astro.props;
+// bead spots along the strip's edges: [left %, top px, size px]
+const beads = [[8, 22, 9], [74, -5, 7], [93, 20, 6], [3, -4, 8], [88, 25, 9]].slice(0, glue);
 ---
-<span class:list={['tape', `tape--${tone}`, cls]} style={`--tilt:${angle}deg;${style}`} aria-hidden="true"></span>
+{glue ? (
+  <span class:list={['tape', 'tape--glued', `tape--${tone}`, cls]} style={`--tilt:${angle}deg;--d:${delay}s;${style}`} aria-hidden="true">
+    <span class="tape__strip"></span>
+    {beads.map(([l, t, s], i) => <span class="glue" style={`left:${l}%;top:${t}px;width:${s}px;height:${Math.round(s * 0.8)}px;--gd:${(i * 0.1).toFixed(2)}s`}></span>)}
+  </span>
+) : (
+  <span class:list={['tape', `tape--${tone}`, cls]} style={`--tilt:${angle}deg;${style}`} aria-hidden="true"></span>
+)}

@@ -99,7 +99,7 @@ test('hero shows the poster and no orbit or live dot', async ({ page }) => {
   await expect(page.locator('.orbit')).toHaveCount(0);
   await expect(page.locator('.hero .dot')).toHaveCount(0);
   await expect(page.locator('.hero__handle')).toBeVisible();
-  await expect(page.locator('.hero .hl').first()).toHaveText('Marketing');
+  await expect(page.locator('.hero .sel').first()).toHaveText('Marketing');
 });
 
 test('poster is shown whole', async ({ page }) => {
@@ -109,4 +109,50 @@ test('poster is shown whole', async ({ page }) => {
   const r = await img.evaluate((i: HTMLImageElement) => ({ box: i.offsetWidth / i.offsetHeight, fit: getComputedStyle(i).objectFit }));
   if (r.fit === 'cover') expect(Math.abs(r.box - 1024 / 1536)).toBeLessThan(0.02);
   else expect(Math.abs(r.box - 1024 / 1536)).toBeLessThan(0.02);
+});
+
+// ---- round 2: still poster, gluey tape, reference highlights ----
+test('hero poster is tilted and stays still; only the tape moves', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const poster = page.locator('figure.hero__poster');
+  await expect(poster).not.toHaveAttribute('data-reveal', /.*/);
+  const rot = await poster.evaluate((e) => parseFloat(getComputedStyle(e).rotate));
+  expect(Math.abs(rot)).toBeGreaterThanOrEqual(3);
+  expect(Math.abs(rot)).toBeLessThanOrEqual(5);
+  const moving = await poster.evaluate((e) => e.getAnimations({ subtree: true })
+    .map((a) => (a as CSSAnimation).effect?.target as Element)
+    .filter((t) => t && !t.closest('.tape')).length);
+  expect(moving).toBe(0);
+});
+
+test('tape glues on with beads of glue', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.hero__poster .tape')).toHaveCount(2);
+  await expect(page.locator('.hero__poster .tape .glue')).toHaveCount(5);
+});
+
+test('reference highlights in the hero', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.hero__title .sel')).toHaveText('Marketing');
+  await expect(page.locator('.hero__bubble')).toHaveText("(that's me!)");
+  await expect(page.locator('.hero__title .scribble--loops')).toHaveCount(1);
+  await expect(page.locator('.hero__title .scribble--underline.scribble--red')).toHaveCount(1);
+  await expect(page.locator('.hero__scrawl')).toHaveText('500+ creatives, not a typo');
+  await expect(page.locator('.hero__note')).toHaveCount(0);
+});
+
+test('red scrawl note is readable', async ({ page }) => {
+  await page.goto('/');
+  const ratio = await page.locator('.hero__scrawl').evaluate((e) => {
+    const lum = (c: string) => {
+      const [r, g, b] = c.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const fg = lum(getComputedStyle(e).color);
+    const bg = lum(getComputedStyle(document.body).backgroundColor);
+    return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+  });
+  expect(ratio).toBeGreaterThanOrEqual(4.5);
 });

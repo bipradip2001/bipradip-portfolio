@@ -17,10 +17,10 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
         <span>{profile.name}, <span class="scribble-wrap">Bengaluru<Scribble kind="loop2" color="red" /></span>, India</span>
       </p>
       <h1 class="display hero__title">
-        <span class="line"><span class="line__inner">Brand</span></span>{" "}
-        <span class="line"><span class="line__inner"><span class="hl">Marketing</span></span></span>{" "}
-        <span class="line"><span class="line__inner">&amp; Content</span></span>{" "}
-        <span class="line"><span class="line__inner dim">Specialist</span></span>
+        <span class="line"><span class="line__inner line__inner--rel">Brand<span class="hero__bubble" aria-hidden="true">(that's me!)</span></span></span>{" "}
+        <span class="line"><span class="line__inner"><span class="sel"><i class="sel__h sel__h--l" aria-hidden="true"></i>Marketing<i class="sel__h sel__h--r" aria-hidden="true"></i></span></span></span>{" "}
+        <span class="line"><span class="line__inner"><span class="scribble-wrap">&amp; Content<Scribble kind="underline" color="red" /></span></span></span>{" "}
+        <span class="line"><span class="line__inner dim"><span class="scribble-wrap">Specialist<Scribble kind="loops" color="red" /></span></span></span>
       </h1>
       <div class="hero__foot">
         <p class="hero__tagline" data-reveal>{tagStart}{profile.tagline.endsWith(tagEnd) && <span class="hl-o">{tagEnd}</span>}</p>
@@ -29,12 +29,12 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
         </a>
       </div>
     </div>
-    <figure class="hero__poster" data-reveal>
-      <Tape tone="yellow" angle={-8} class="hero__tape1" />
-      <Tape tone="orange" angle={12} class="hero__tape2" />
+    <figure class="hero__poster">
+      <Tape tone="yellow" angle={-8} class="hero__tape1" glue={3} />
+      <Tape tone="orange" angle={12} class="hero__tape2" glue={2} delay={0.5} />
       <Media key={profile.portrait} alt={posterAlt} priority sizes="(max-width: 900px) 300px, 34vw" />
-      <p class="hero__note hand" aria-hidden="true">that's me!</p>
-      <Scribble kind="arrow" color="ink" class="hero__note-arrow" />
+      <p class="hero__scrawl hand" aria-hidden="true"><span>500+ creatives,</span> <span>not a typo</span></p>
+      <Scribble kind="arrow" color="red" class="hero__scrawl-arrow" />
     </figure>
   </div>
   <Ribbon items={marquee} />
@@ -46,7 +46,9 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
   .hero__eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.5rem; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.8rem); color: var(--ink); }
   .hero__handle { flex: none; width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--ink); }
   .hero__title { font-size: clamp(3rem, 1rem + 6.6vw, 8.2rem); }
-  .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  .line { display: block; overflow: hidden; padding-bottom: .06em; position: relative; }
+  /* once the lines have risen (or with no motion at all), let the marks spill outside them */
+  :global(html:not(.motion)) .line, :global(.hero.is-revealed) .line { overflow: visible; }
   .line__inner { display: inline-block; }
   .hero__foot { display: flex; gap: 2rem; align-items: center; justify-content: space-between; margin-top: 2.25rem; flex-wrap: wrap; }
   .hero__tagline { max-width: 32ch; color: var(--ink); font-size: 1.1rem; margin: 0; }
@@ -55,19 +57,35 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
   .hero__arrow { display: inline-block; animation: nudge 1.8s var(--ease-in-out) infinite; }
   @keyframes nudge { 50% { transform: translateY(4px); } }
 
-  .hero__poster { position: relative; margin: 0; justify-self: center; width: min(100%, 420px); rotate: 3deg; }
+  .hero__poster { position: relative; margin: 0; justify-self: center; width: min(100%, 420px); rotate: -4deg; }
   .hero__poster :global(.media) { display: block; border-radius: 3px; overflow: hidden; box-shadow: 0 18px 40px rgba(21,21,21,.22), 0 2px 6px rgba(21,21,21,.12); }
   .hero__poster :global(img) { width: 100%; height: auto; display: block; }
   .hero__poster :global(.hero__tape1) { top: -12px; left: 18%; }
   .hero__poster :global(.hero__tape2) { top: -8px; right: -14px; }
-  .hero__note { position: absolute; left: -9.5rem; bottom: 22%; margin: 0; font-size: 2rem; font-weight: 700; rotate: -8deg; color: var(--ink); }
-  .hero__poster :global(.hero__note-arrow) { position: absolute; left: -5.2rem; bottom: 12%; rotate: -6deg; }
+  .hero__scrawl { position: absolute; left: -10.5rem; bottom: 24%; margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.05; rotate: -6deg; color: #c4381f; }
+  .hero__scrawl span { display: block; }
+  .hero__poster :global(.hero__scrawl-arrow) { position: absolute; left: -5.4rem; bottom: 12%; rotate: -6deg; }
+
+  /* selection box with handles, like text picked in a design tool */
+  .sel { position: relative; display: inline-block; color: #24507f; padding: 0 .05em;
+    background-image: linear-gradient(#b9d3f7, #b9d3f7); }
+  .sel__h { position: absolute; top: -.02em; bottom: -.04em; width: 3px; background: #1f6fe0; opacity: 0; transition: opacity .3s .7s; }
+  .sel__h::after { content: ""; position: absolute; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #1f6fe0; }
+  .sel__h--l { left: -.06em; } .sel__h--l::after { top: -10px; }
+  .sel__h--r { right: -.06em; } .sel__h--r::after { bottom: -10px; }
+  :global(.sel.is-in) .sel__h { opacity: 1; }
+  .line__inner--rel { position: relative; }
+  .hero__bubble { position: absolute; left: calc(100% + 1rem); top: .9em; z-index: 3; white-space: nowrap; font-family: var(--font-body); font-weight: 600; font-size: clamp(.8rem, .6rem + .4vw, 1rem); letter-spacing: .02em; text-transform: uppercase;
+    background: #fff; color: var(--ink); padding: .55em 1em; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .hero__bubble::after { content: ""; position: absolute; left: 22px; bottom: -8px; border: 8px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  :global(html.motion) .hero__bubble { transform: scale(0); transform-origin: 20% 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+  :global(html.motion .hero.is-revealed) .hero__bubble { transform: scale(1); transition-delay: 1.1s; }
 
   @media (max-width: 900px) {
     .hero { padding-top: 5.5rem; }
     .hero__grid { grid-template-columns: 1fr; padding-inline: var(--pad); }
     .hero__poster { order: -1; width: min(72vw, 300px); }
-    .hero__note, .hero__poster :global(.hero__note-arrow) { display: none; }
+    .hero__scrawl, .hero__poster :global(.hero__scrawl-arrow) { display: none; }
   }
   :global(html.motion) .line__inner { transform: translateY(110%); }
   :global(html.motion) [data-reveal] { opacity: 0; transform: translateY(24px); }
