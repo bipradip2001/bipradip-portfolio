@@ -32,15 +32,15 @@ import TornEdge from './TornEdge.astro';
       <TornEdge position="top" fill="paper" />
       <input type="hidden" name="form-name" value="contact" />
       <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
-      <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
-      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+      <label class="field"><span>Name</span><input name="name" autocomplete="name" maxlength="100" required /></label>
+      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required /></label>
       <label class="field"><span>Budget</span>
         <select name="budget" required>
           <option value="" disabled selected>Choose a range</option>
           {budgets.map((b) => <option value={b}>{b}</option>)}
         </select>
       </label>
-      <label class="field field--wide"><span>Project</span><textarea name="message" rows="5" required></textarea></label>
+      <label class="field field--wide"><span>Project</span><textarea name="message" rows="5" maxlength="4000" required></textarea></label>
       <div class="form__foot">
         <button type="submit" class="form__submit" data-magnetic><span>Send it</span> →</button>
         <p class="form__status" role="status" aria-live="polite" tabindex="-1"></p>

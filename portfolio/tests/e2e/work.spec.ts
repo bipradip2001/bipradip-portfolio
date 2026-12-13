@@ -158,3 +158,11 @@ test('KSFIC and FirstClub pages say what I did', async ({ page }) => {
   await expect(page.locator('.project__did')).toContainText('stakeholder meetings');
   await expect(page.locator('.project__did')).toContainText('editing every video');
 });
+
+test('a vertical solo film fits inside one screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/work/hunkal-stays/');
+  const box = await page.locator('.project__videos .media').first().boundingBox();
+  expect(box!.height).toBeLessThanOrEqual(900);
+  expect(box!.width).toBeGreaterThan(300);
+});
