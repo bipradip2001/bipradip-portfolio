@@ -87,12 +87,17 @@ export function initPencil(): void {
   addEventListener('resize', () => size(parts().canvas));
   addEventListener('scroll', () => { if (strokes.length) kick(); }, { passive: true });
   // dragging to doodle must not select text (inputs keep their normal behaviour)
-  document.addEventListener('selectstart', (e) => {
-    const t = e.target as Element | null;
-    if (pressing && !(t instanceof Element && t.closest('input, textarea, [contenteditable]'))) e.preventDefault();
-  });
+  // ...but a press that starts on text still selects it, so visitors can copy words
+  document.addEventListener('selectstart', (e) => { if (pressing && !onText) e.preventDefault(); });
   let pressing = false;
-  addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') { pressing = true; cur = null; } });
+  let onText = false;
+  addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    pressing = true;
+    cur = null;
+    const t = e.target as Element | null;
+    onText = !!t?.closest?.('p, h1, h2, h3, h4, li, a, span, label, input, textarea, [contenteditable]') && !t?.closest?.('button, .frame, .photo, .reel');
+  });
   addEventListener('pointerup', () => { pressing = false; cur = null; });
 
   addEventListener('pointermove', (e) => {

@@ -34,7 +34,7 @@ import Scribble from './Scribble.astro';
       <label class="field field--wide"><span>Project</span><textarea name="message" rows="5" required></textarea></label>
       <div class="form__foot">
         <button type="submit" class="form__submit" data-magnetic><span>Send it</span> →</button>
-        <p class="form__status" role="status" aria-live="polite"></p>
+        <p class="form__status" role="status" aria-live="polite" tabindex="-1"></p>
       </div>
       <svg class="form__plane" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
         <path d="M4 30 L60 6 L38 58 L29 37 Z" fill="#fffdf8" stroke="#151515" stroke-width="2" stroke-linejoin="round" />
@@ -74,6 +74,7 @@ import Scribble from './Scribble.astro';
   .form__submit:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   .form__submit[disabled] { opacity: .6; cursor: progress; }
   .form__status { margin: 0; font-size: .95rem; }
+  .form__status:focus { outline: none; }
   .form__status.is-ok { color: #1d7a35; }
   .form__status.is-error { color: #b3261e; }
   .footer { display: flex; justify-content: space-between; padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--muted-2); font-size: .85rem; max-width: var(--maxw); margin: 0 auto; }

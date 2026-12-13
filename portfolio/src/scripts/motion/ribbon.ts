@@ -42,6 +42,11 @@ export function initRibbon(): () => void {
 
   let before = 0;
   let unit = 0;
+  let off = 0;
+  const place = () => {
+    t1.setAttribute('startOffset', String(off));
+    t2.setAttribute('startOffset', String(off - before));
+  };
   const layout = () => {
     const shape = phone.matches ? WAVE : LOOP;
     svg.setAttribute('viewBox', shape.box);
@@ -54,25 +59,26 @@ export function initRibbon(): () => void {
       over.removeAttribute('d');
       before = 0;
     }
-    // width of one phrase, so the drift can wrap seamlessly
-    const probe = document.createElementNS(SVG, 'text');
-    probe.setAttribute('visibility', 'hidden');
-    probe.textContent = phrase;
-    t1.parentElement!.after(probe);
-    probe.setAttribute('class', 'ribbon__probe');
-    unit = probe.getComputedTextLength() || 900;
-    probe.remove();
+    // the true repeat length of one phrase: SVG drops a trailing space when a phrase is measured alone,
+    // so measure two phrases against one (each with a closing mark) and take the difference
+    const measure = (str: string) => {
+      const probe = document.createElementNS(SVG, 'text');
+      probe.setAttribute('visibility', 'hidden');
+      probe.setAttribute('class', 'ribbon__probe');
+      probe.textContent = str;
+      t1.parentElement!.after(probe);
+      const l = probe.getComputedTextLength();
+      probe.remove();
+      return l;
+    };
+    unit = measure(phrase + phrase + 'X') - measure(phrase + 'X') || 900;
+    svg.dataset.unit = String(unit);
+    place();
   };
   layout();
   document.fonts?.ready.then(layout);
   phone.addEventListener('change', layout);
 
-  let off = 0;
-  const place = () => {
-    t1.setAttribute('startOffset', String(off));
-    t2.setAttribute('startOffset', String(off - before));
-  };
-  place();
   if (reducedMotion()) return () => phone.removeEventListener('change', layout);
 
   let boost = 0;
@@ -80,7 +86,15 @@ export function initRibbon(): () => void {
   let raf = 0;
   const onScroll = () => { boost = Math.min(boost + 6, 30); };
   addEventListener('scroll', onScroll, { passive: true });
+  // only drift while the ribbon is on screen
+  let visible = true;
+  const io = new IntersectionObserver(([en]) => {
+    visible = en.isIntersecting;
+    if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  });
+  io.observe(svg);
   const tick = (now: number) => {
+    if (!visible) { raf = 0; return; }
     const dt = Math.min(48, now - last);
     last = now;
     boost *= 0.94;
@@ -92,6 +106,7 @@ export function initRibbon(): () => void {
   raf = requestAnimationFrame(tick);
   return () => {
     cancelAnimationFrame(raf);
+    io.disconnect();
     removeEventListener('scroll', onScroll);
     phone.removeEventListener('change', layout);
   };

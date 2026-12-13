@@ -41,9 +41,10 @@ import Contact from '../components/Contact.astro';
       initContact();
       if (location.hash.length > 1) requestAnimationFrame(() => scrollToSection(location.hash.slice(1), true));
       const stopRibbon = initRibbon();
-      document.addEventListener('astro:before-swap', () => { off(); stopRibbon(); }, { once: true });
+      let stopHero = () => {};
+      document.addEventListener('astro:before-swap', () => { off(); stopRibbon(); stopHero(); }, { once: true });
       await initLoader();
-      revealHero();
+      stopHero = revealHero();
     });
   </script>
 </Base>

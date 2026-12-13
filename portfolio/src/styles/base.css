@@ -27,12 +27,12 @@ button { font: inherit; color: inherit; }
 .paper-margin { display: none; }
 /* Only where the page has a real gutter, so the red line and holes never sit under text or media. */
 @media (min-width: 1400px) {
-  .paper-margin { display: block; position: fixed; top: 0; bottom: 0; left: 0; width: 56px; pointer-events: none; z-index: 1; }
-  .paper-margin::after { content: ""; position: absolute; top: 0; bottom: 0; left: 46px; width: 2px; background: var(--margin); opacity: .75; }
-  .paper-margin::before { content: ""; position: absolute; left: 13px; top: 0; bottom: 0; width: 16px;
+  .paper-margin { display: block; position: fixed; top: 0; bottom: 0; left: 0; width: 46px; pointer-events: none; z-index: 1; }
+  .paper-margin::after { content: ""; position: absolute; top: 0; bottom: 0; left: 36px; width: 2px; background: var(--margin); opacity: .75; }
+  .paper-margin::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 16px;
     background: radial-gradient(circle at 8px 8px, #1b1b1d 6px, rgba(0,0,0,.25) 7px, transparent 8px) 0 40px / 16px 96px repeat-y; }
   /* graphite scroll-progress line, drawn down beside the red margin */
-  .margin-progress { position: absolute; top: 0; bottom: 0; left: 51px; width: 1.5px; background: var(--pencil); opacity: .7; transform-origin: 50% 0; transform: scaleY(0); }
+  .margin-progress { position: absolute; top: 0; bottom: 0; left: 41px; width: 1.5px; background: var(--pencil); opacity: .7; transform-origin: 50% 0; transform: scaleY(0); }
 }
 /* handwriting + marker */
 .hand { font-family: var(--font-hand); font-weight: 500; color: var(--ink); letter-spacing: 0; text-transform: none; }
@@ -106,14 +106,14 @@ html.motion :is(.hl, .hl-o, .sel) { transition: background-size .8s cubic-bezier
 html.motion :is(.hl, .hl-o, .sel):not(.is-in) { background-size: 0% 100%; }
 
 /* Text links: a wavy red pen line draws under them on hover or keyboard focus. */
-:is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back) { position: relative; }
-:is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back)::after {
+:is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back, .footer a) { position: relative; }
+:is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back, .footer a)::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: -.45em; height: .5em; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 8'%3E%3Cpath d='M0 4 Q5 0 10 4 T20 4' fill='none' stroke='%23e2553a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 50% / 1.1em 100%;
   clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.65, 0, .35, 1);
 }
-:is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back):is(:hover, :focus-visible)::after { clip-path: inset(0); }
-@media (prefers-reduced-motion: reduce) { :is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back)::after { transition: none; } }
+:is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back, .footer a):is(:hover, :focus-visible)::after { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) { :is(.contact__link, .copy-email, .drive-link, .nav ul a, .project__back, .footer a)::after { transition: none; } }
 
 /* margin doodles: pencil sketches in the corner of a section */
 .doodle { position: absolute; right: var(--pad); top: clamp(3rem, 8vh, 6rem); width: clamp(48px, 5vw, 72px); height: auto; aspect-ratio: 1; overflow: visible; rotate: -8deg; }
@@ -127,7 +127,7 @@ html.motion :is(.hl, .hl-o, .sel):not(.is-in) { background-size: 0% 100%; }
 .sticky::before { content: ""; position: absolute; top: -8px; left: 50%; translate: -50% 0; width: 60px; height: 18px; background: rgba(255,255,255,.55); }
 .sticky:hover { animation: sticky-flutter .9s ease-in-out; }
 @keyframes sticky-flutter { 20% { transform: rotate(4deg) skewX(-2deg); } 45% { transform: rotate(-3deg); } 70% { transform: rotate(2deg); } }
-@media (max-width: 899px) { .sticky { display: none; } }
+@media (max-width: 899px), (hover: none), (pointer: coarse) { .sticky { display: none; } }
 @media (prefers-reduced-motion: reduce) { .sticky:hover { animation: none; } }
 .sticky--proof { right: var(--pad); top: 1.2rem; }
 .sticky--photos { right: var(--pad); top: clamp(3rem, 8vh, 5.5rem); }

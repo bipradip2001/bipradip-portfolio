@@ -31,6 +31,8 @@ export function initContact(): void {
       form.classList.add('is-sent');
       status.classList.add('is-ok');
       status.textContent = "Thanks, I'll reply within a day or two.";
+      // the button folds away with the form, so keep keyboard focus on the confirmation
+      status.focus();
     } else {
       status.classList.add('is-error');
       const email = document.querySelector<HTMLElement>('.copy-email')?.dataset.email ?? '';
