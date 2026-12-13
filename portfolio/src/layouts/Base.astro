@@ -6,7 +6,7 @@ import '@fontsource/caveat/700.css';
 import '@fontsource/permanent-marker';
 import '../styles/tokens.css';
 import '../styles/base.css';
-import '../styles/cursor.css';
+import '../styles/pencil.css';
 import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Lightbox from '../components/Lightbox.astro';
@@ -46,11 +46,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Nav />
     <Lightbox />
     <main id="main"><slot /></main>
-    <div class="paper-margin" aria-hidden="true" transition:persist></div>
+    <div class="paper-margin" aria-hidden="true" transition:persist><span class="margin-progress"></span></div>
     <div class="transition-wipe" aria-hidden="true" transition:persist></div>
     <script>
       import { initSmooth } from '../scripts/motion/smooth';
-      import { initCursor } from '../scripts/motion/cursor';
+      import { initPencil, initMarginProgress } from '../scripts/motion/pencil';
       import { initTransitions } from '../scripts/motion/transitions';
       import { isTouch } from '../scripts/motion/env';
       import { initVideos } from '../scripts/videos';
@@ -68,8 +68,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         ScrollTrigger.getAll().forEach((t) => t.kill());
       });
       document.addEventListener('astro:page-load', () => {
-        if (!isTouch()) document.documentElement.classList.add('has-cursor');
-        initCursor();
+        initPencil();
+        initMarginProgress();
         initSmooth();
         initVideos();
         initLightbox();

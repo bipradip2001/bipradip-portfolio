@@ -28,7 +28,7 @@ import TornEdge from './TornEdge.astro';
 </section>
 <style is:global>
   /* the one dark spread: a green cutting mat across the full width */
-  .mat { max-width: none; margin-block: 3rem; color: var(--paper); background-color: var(--mat);
+  .mat { max-width: none; margin-block: 3rem; z-index: 2; color: var(--paper); background-color: var(--mat);
     padding-inline: max(var(--pad), calc((100vw - var(--maxw)) / 2 + var(--pad)));
     background-image:
       linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px),

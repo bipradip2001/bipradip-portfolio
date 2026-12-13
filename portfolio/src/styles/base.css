@@ -25,13 +25,15 @@ button { font: inherit; color: inherit; }
 
 /* notebook furniture: red margin line + binder holes (desktop) */
 .paper-margin { display: none; }
-@media (min-width: 900px) {
+/* Only where the page has a real gutter, so the red line and holes never sit under text or media. */
+@media (min-width: 1400px) {
   .paper-margin { display: block; position: fixed; top: 0; bottom: 0; left: 0; width: 56px; pointer-events: none; z-index: 1; }
   .paper-margin::after { content: ""; position: absolute; top: 0; bottom: 0; left: 46px; width: 2px; background: var(--margin); opacity: .75; }
   .paper-margin::before { content: ""; position: absolute; left: 13px; top: 0; bottom: 0; width: 16px;
     background: radial-gradient(circle at 8px 8px, #1b1b1d 6px, rgba(0,0,0,.25) 7px, transparent 8px) 0 40px / 16px 96px repeat-y; }
+  /* graphite scroll-progress line, drawn down beside the red margin */
+  .margin-progress { position: absolute; top: 0; bottom: 0; left: 51px; width: 1.5px; background: var(--pencil); opacity: .7; transform-origin: 50% 0; transform: scaleY(0); }
 }
-
 /* handwriting + marker */
 .hand { font-family: var(--font-hand); font-weight: 500; color: var(--ink); letter-spacing: 0; text-transform: none; }
 .marker-font { font-family: var(--font-marker); font-weight: 400; }

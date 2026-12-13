@@ -1,24 +1,5 @@
 import { test, expect } from '@playwright/test';
 
-test('desktop: custom cursor shows View label over [data-cursor=View]', async ({ page }) => {
-  await page.goto('/');
-  await page.mouse.move(400, 400);
-  await expect(page.locator('.cursor')).toHaveClass(/is-on/);
-  await expect(page.locator('.cursor__ring')).toBeVisible();
-  const target = page.locator('[data-cursor="View"]').first();
-  await target.scrollIntoViewIfNeeded();
-  await target.hover();
-  await expect(page.locator('.cursor__label')).toHaveText('View');
-});
-
-test.describe('touch', () => {
-  test.use({ hasTouch: true, isMobile: true, viewport: { width: 375, height: 812 } });
-  test('no custom cursor on touch devices', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('.cursor')).toHaveCount(0);
-  });
-});
-
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('no smooth-scroll hijack', async ({ page }) => {
@@ -85,16 +66,3 @@ test('a click right after a page swap still navigates', async ({ page }) => {
   expect(await wipeOut(page)).toBe(true);
 });
 
-test('desktop: cursor turns light over the green cutting mat', async ({ page, isMobile }) => {
-  test.skip(!!isMobile, 'desktop only');
-  await page.goto('/');
-  await expect(page.locator('.loader')).toBeHidden({ timeout: 2500 });
-  const title = page.locator('#motion-title');
-  await title.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(600);
-  const box = (await title.boundingBox())!;
-  await page.mouse.move(box.x + 5, box.y + box.height / 2);
-  await page.mouse.move(box.x + 8, box.y + box.height / 2 + 2);
-  await expect(page.locator('.cursor')).toHaveClass(/on-dark/);
-  expect(await page.locator('.cursor__dot').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(246, 243, 234)');
-});

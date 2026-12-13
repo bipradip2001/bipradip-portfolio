@@ -1,0 +1,16 @@
+/* Pencil cursor (fine pointers only). The canvas and pencil never take clicks. */
+canvas.ink { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9400; }
+svg.pencil { position: fixed; left: 0; top: 0; width: 40px; height: 40px; pointer-events: none; z-index: 9500; transform: translate(-100px, -100px); transition: opacity .2s; }
+.pencil__label { position: fixed; left: 0; top: 0; z-index: 9500; pointer-events: none; font-family: var(--font-hand); font-weight: 700; font-size: 1.35rem; color: var(--ink); background: var(--marker); padding: 0 .45rem; border-radius: 3px; rotate: -4deg; opacity: 0; transition: opacity .2s; }
+.pencil__label.is-on { opacity: 1; }
+html:has(dialog[open]) svg.pencil, html:has(dialog[open]) .pencil__label, html:has(dialog[open]) canvas.ink { opacity: 0; }
+@media (hover: hover) and (pointer: fine) {
+  html.has-pencil, html.has-pencil a, html.has-pencil button, html.has-pencil [data-cursor] { cursor: none; }
+  html.has-pencil input, html.has-pencil textarea, html.has-pencil select { cursor: text; }
+}
+/* the photo viewer keeps the normal pointer */
+html.has-pencil dialog, html.has-pencil dialog * { cursor: auto; }
+html.has-pencil dialog button { cursor: pointer; }
+
+.transition-wipe { position: fixed; inset: 0; z-index: 9800; pointer-events: none; transform: translateY(100%);
+  background: linear-gradient(180deg, var(--accent) 0 12%, var(--bg) 12%); }
