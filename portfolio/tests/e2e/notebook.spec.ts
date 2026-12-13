@@ -105,7 +105,7 @@ test.describe('reduced motion highlights', () => {
 test('links get a red pen underline on hover', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const link = page.locator('.contact__link', { hasText: 'LinkedIn' });
+  const link = page.locator('.footer a', { hasText: 'Back to top' });
   await link.scrollIntoViewIfNeeded();
   const clip = () => link.evaluate((e) => getComputedStyle(e, '::after').clipPath);
   expect(await clip()).not.toBe('inset(0px)');

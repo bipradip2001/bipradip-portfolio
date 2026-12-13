@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { routeForm } from './form-route';
 
 // Fixes from the final round-2 review.
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => sessionStorage.setItem('seenLoader', '1')); });
@@ -122,7 +123,7 @@ test('the footer link gets the pen underline too', async ({ page }) => {
 for (const rm of ['no-preference', 'reduce'] as const) {
   test(`after sending, focus moves to the confirmation (${rm})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: rm });
-    await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+    await routeForm(page, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
     await page.goto('/');
     await page.locator('#contact form').scrollIntoViewIfNeeded();
     await page.fill('input[name=name]', 'Asha');

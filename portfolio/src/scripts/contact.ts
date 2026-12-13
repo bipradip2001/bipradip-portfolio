@@ -1,10 +1,11 @@
 import { gsap } from 'gsap';
 import { isTouch, reducedMotion } from './motion/env';
 
-/** POSTs the form as JSON-accepting FormData. Never throws. */
+/** POSTs the form the way Netlify Forms expects (urlencoded, to the page it lives on). Never throws. */
 export async function submitContact(form: HTMLFormElement): Promise<'ok' | 'error'> {
   try {
-    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+    const res = await fetch(form.getAttribute('action') || '/', { method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } });
     return res.ok ? 'ok' : 'error';
   } catch {
     return 'error';

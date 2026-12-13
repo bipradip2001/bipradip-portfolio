@@ -52,21 +52,18 @@ export function initBoard(): () => void {
     triggers.push(ScrollTrigger.create({
       trigger: board, start: 'top 70%', once: true,
       onEnter: () => {
-        // posters land on the board, then a hand threads the string out from under the card to each one in turn
-        // and pushes its pin in
+        // posters land on the board, then a hand runs a thread out from under the card to each one in turn
         tl = gsap.timeline();
         tl.fromTo(prints, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.04, clearProps: 'transform' })
           .add(() => { strings = layStrings(board, svg); });
-        prints.forEach((print, i) => {
-          tl!.to(strings[i], { strokeDashoffset: 0, duration: 0.38, ease: 'power1.inOut' })
-            .fromTo(print.querySelector('.pin'), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power3.in' });
+        prints.forEach((_, i) => {
+          tl!.to(strings[i], { strokeDashoffset: 0, duration: 0.42, ease: 'power1.inOut' }, i ? '-=0.12' : '>');
         });
         tl.fromTo(notes, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)', stagger: 0.1 });
       },
     }));
   } else {
     gsap.set(prints, { opacity: 0, y: 30 });
-    gsap.set('.board .pin', { opacity: 1 });
     triggers.push(...ScrollTrigger.batch(prints, { start: 'top 92%', once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.08 }) }));
   }
   return () => { removeEventListener('resize', onResize); tl?.kill(); triggers.forEach((t) => t.kill()); };

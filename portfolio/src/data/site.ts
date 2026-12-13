@@ -28,6 +28,8 @@ export const profile = {
     "I build brand identity systems and content strategies that make brands recognizable, then use paid channels to scale what's already working. From guidelines to shoot to final creative, I own the whole process.",
   email: 'bipradipm2001@gmail.com',
   linkedin: 'https://linkedin.com/in/bipradip',
+  // opens a WhatsApp chat with a friendly first line already typed
+  whatsapp: 'https://wa.me/919732355504?text=' + encodeURIComponent("Hi Bipradip, I saw your portfolio and I'd like to talk about a project."),
   portrait: 'portrait/good-ads-matter',
   years: 3,
 };

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { routeForm } from './form-route';
 import { budgets } from '../../src/data/site';
 
 test.beforeEach(async ({ page }) => {
@@ -44,7 +45,7 @@ const fill = async (page: any) => {
 };
 
 test('submit success shows thanks and resets form', async ({ page }) => {
-  await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+  await routeForm(page, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
   await page.goto('/');
   await fill(page);
   await page.click('#contact button[type="submit"]');
@@ -57,7 +58,7 @@ for (const [label, handler] of [
   ['offline', (r: any) => r.abort()],
 ] as const) {
   test(`submit ${label} shows error and keeps text`, async ({ page }) => {
-    await page.route('https://formspree.io/**', handler);
+    await routeForm(page, handler);
     await page.goto('/');
     await fill(page);
     await page.click('#contact button[type="submit"]');
@@ -69,7 +70,7 @@ for (const [label, handler] of [
 
 test('empty submit is blocked by required fields', async ({ page }) => {
   let hit = false;
-  await page.route('https://formspree.io/**', (r) => { hit = true; r.fulfill({ status: 200, body: '{}' }); });
+  await routeForm(page, (r) => { hit = true; r.fulfill({ status: 200, body: '{}' }); });
   await page.goto('/');
   await page.click('#contact button[type="submit"]');
   await page.waitForTimeout(300);
@@ -179,7 +180,7 @@ const fillForm = async (page) => {
 };
 
 test('a sent message folds into a paper plane and says sent!', async ({ page }) => {
-  await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+  await routeForm(page, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
   await page.goto('/');
   await page.locator('#contact form').scrollIntoViewIfNeeded();
   await fillForm(page);
@@ -191,7 +192,7 @@ test('a sent message folds into a paper plane and says sent!', async ({ page }) 
 });
 
 test('a failed send keeps the form, no plane', async ({ page }) => {
-  await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 500, body: '{}' }));
+  await routeForm(page, (r) => r.fulfill({ status: 500, body: '{}' }));
   await page.goto('/');
   await page.locator('#contact form').scrollIntoViewIfNeeded();
   await fillForm(page);
@@ -199,4 +200,32 @@ test('a failed send keeps the form, no plane', async ({ page }) => {
   await expect(page.locator('.form__status')).toHaveClass(/is-error/);
   await expect(page.locator('#contact form')).not.toHaveClass(/is-sent/);
   await expect(page.locator('textarea[name=message]')).toBeVisible();
+});
+
+test('contact has WhatsApp and LinkedIn buttons with their app icons', async ({ page }) => {
+  await page.goto('/');
+  const wa = page.locator('#contact a.social--wa');
+  await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/919732355504\?text=/);
+  await expect(wa.locator('svg.social__icon')).toHaveCount(1);
+  const li = page.locator('#contact a.social--li');
+  await expect(li).toHaveAttribute('href', 'https://linkedin.com/in/bipradip');
+  await expect(li.locator('svg.social__icon')).toHaveCount(1);
+  const [a, b] = await Promise.all([wa.boundingBox(), li.boundingBox()]);
+  expect(Math.abs(a!.y - b!.y)).toBeLessThan(4);
+});
+
+test('the contact form is set up for Netlify Forms and posts the fields urlencoded', async ({ page }) => {
+  let body = '';
+  await routeForm(page, (r) => { body = r.request().postData() ?? ''; return r.fulfill({ status: 200, body: 'ok' }); });
+  await page.goto('/');
+  const form = page.locator('#contact form');
+  await expect(form).toHaveAttribute('data-netlify', 'true');
+  await expect(form).toHaveAttribute('name', 'contact');
+  await fill(page);
+  await page.click('#contact button[type="submit"]');
+  await expect(page.locator('#contact .form__status')).toContainText('Thanks');
+  const q = new URLSearchParams(body);
+  expect(q.get('form-name')).toBe('contact');
+  expect(q.get('name')).toBe('Asha Rao');
+  expect(q.get('bot-field')).toBe('');
 });

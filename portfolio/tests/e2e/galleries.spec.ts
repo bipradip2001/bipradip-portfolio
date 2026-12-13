@@ -259,13 +259,13 @@ test('long-form row: wide clips that preview on hover', async ({ page }) => {
   await expect.poll(() => first.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
 });
 
-// ---- round 5: real push pins on the posters only, phone mockup swapped out ----
-test('poster board: one push pin per poster and none on the case card', async ({ page }) => {
+// ---- round 6: threads only, no pins; phone mockup swapped out ----
+test('poster board: threads only, no pins anywhere', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  for (const pr of await page.locator('#design .print').all()) await expect(pr.locator('.pin .pin__art')).toHaveCount(1);
-  expect(await page.locator('#design .cpin').evaluateAll((els) => els.every((e) => getComputedStyle(e).visibility === 'hidden'))).toBe(true);
-  const w = await page.locator('#design .pin__art').first().evaluate((e) => e.getBoundingClientRect().width);
-  expect(w).toBeGreaterThan(30);
+  const shown = await page.locator('#design .pin, #design .cpin').evaluateAll((els) => els.filter((e) => getComputedStyle(e).visibility !== 'hidden').length);
+  expect(shown).toBe(0);
+  await expect(page.locator('#design svg use, #design .pin__art')).toHaveCount(0);
+  await expect(page.locator('#design .board__strings path')).toHaveCount(8);
   await expect(page.locator('#design img[src*="firstclub"]')).toHaveCount(0);
 });
