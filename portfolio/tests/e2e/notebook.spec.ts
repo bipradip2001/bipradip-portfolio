@@ -126,3 +126,39 @@ test('first stat gets a thin red double-loop circle', async ({ page }) => {
   await expect(loop).toHaveCount(1);
   expect(await loop.locator('path').evaluate((p) => getComputedStyle(p).stroke)).toBe('rgb(226, 85, 58)');
 });
+
+// ---- round 2: stat tallies, readable featured work ----
+test('each stat gets five tally marks that draw in after counting', async ({ page }) => {
+  await page.goto('/');
+  const stats = page.locator('#proof .stat');
+  const n = await stats.count();
+  for (let i = 0; i < n; i++) {
+    const t = stats.nth(i).locator('.tally');
+    await expect(t).toHaveAttribute('aria-hidden', 'true');
+    await expect(t.locator('path')).toHaveCount(5);
+  }
+  await page.locator('#proof').scrollIntoViewIfNeeded();
+  await expect.poll(() => page.locator('#proof .stat').first().locator('.tally path').last()
+    .evaluate((p) => getComputedStyle(p).strokeDashoffset), { timeout: 5000 }).toBe('0px');
+});
+
+const ratio = (el: Element) => {
+  const lum = (c: string) => {
+    const [r, g, b] = c.match(/\d+(\.\d+)?/g)!.slice(0, 3).map(Number).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const fg = lum(getComputedStyle(el).color), bg = lum(getComputedStyle(document.body).backgroundColor);
+  return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+};
+
+test('featured tags and studio credit read clearly', async ({ page }) => {
+  await page.goto('/');
+  const tags = await page.locator('.spread__tags li').evaluateAll((els, f) => els.map((e) => ({
+    r: new Function('return ' + f)()(e), b: parseFloat(getComputedStyle(e).borderTopWidth),
+  })), ratio.toString());
+  for (const t of tags) { expect(t.r).toBeGreaterThanOrEqual(7); expect(t.b).toBeGreaterThanOrEqual(1.5); }
+  const credits = await page.locator('.spread__credit').evaluateAll((els, f) => els.map((e) => ({
+    r: new Function('return ' + f)()(e), italic: getComputedStyle(e).fontStyle === 'italic',
+  })), ratio.toString());
+  for (const c of credits) { expect(c.r).toBeGreaterThanOrEqual(7); expect(c.italic).toBe(false); }
+});

@@ -12,6 +12,9 @@ import Scribble from './Scribble.astro';
           {i === 0 && <Scribble kind="loop2" color="red" />}
           {i === 1 && <Scribble kind="underline" color="ink" />}
         </span>
+        <svg class="tally" viewBox="0 0 64 34" aria-hidden="true" focusable="false">
+          {['M8 4 L7 30', 'M19 5 L18 31', 'M30 3 L30 30', 'M41 5 L40 31', 'M2 26 L50 8'].map((d, k) => <path d={d} pathLength="1" style={`--k:${k}`} />)}
+        </svg>
         <span class="stat__label">{s.label}</span>
       </li>
     ))}
@@ -25,6 +28,11 @@ import Scribble from './Scribble.astro';
   .stat__value { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 1rem + 4vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .stat:first-child .stat__value { color: var(--accent-ink); }
   .stat__wrap { align-self: flex-start; }
+  .tally { width: 52px; height: 28px; overflow: visible; margin-top: -.25rem; }
+  .tally path { fill: none; stroke: var(--pencil); stroke-width: 2.2; stroke-linecap: round; }
+  .tally path:last-child { stroke: #e2553a; }
+  :global(html.motion) .tally path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .22s ease-out calc(var(--k) * .14s); }
+  :global(html.motion) .tally.is-on path { stroke-dashoffset: 0; }
   .stat__label { color: var(--pencil); font-family: var(--font-hand); font-size: 1.35rem; line-height: 1.15; max-width: 16ch; }
   @media (max-width: 900px) {
     .stats__list { grid-template-columns: repeat(2, 1fr); }

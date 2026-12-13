@@ -14,7 +14,12 @@ export function initStats(): void {
     el.textContent = formatStat(s, 0);
     ScrollTrigger.create({
       trigger: el, start: 'top 90%', once: true,
-      onEnter: () => gsap.to(o, { t: 1, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = formatStat(s, o.t); } }),
+      onEnter: () => gsap.to(o, {
+        t: 1, duration: 1.6, ease: 'power3.out',
+        onUpdate: () => { el.textContent = formatStat(s, o.t); },
+        // once the number lands, tick it off with a tally in pen
+        onComplete: () => el.closest('.stat')?.querySelector('.tally')?.classList.add('is-on'),
+      }),
     });
   });
 }
