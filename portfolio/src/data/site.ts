@@ -17,7 +17,7 @@ export type Project = {
   results?: { value: string; label: string }[];
 };
 export type Role = { title: string; company: string; place?: string; dates: string; bullets: string[] };
-export type Tool = { name: string; use: string; logo: string };
+export type Tool = { name: string; use: string; logo: string; group: (typeof toolGroups)[number] };
 
 export const profile = {
   name: 'Bipradip Mandal',
@@ -188,16 +188,28 @@ export const roles: Role[] = [
   },
 ];
 
+export const toolGroups = ['Design', 'Video & audio', 'AI', 'Marketing', 'Team'] as const;
 export const tools: Tool[] = [
-  { name: 'Photoshop', use: 'Photo editing', logo: '/logos/photoshop.svg' },
-  { name: 'Lightroom', use: 'Colour grading', logo: '/logos/lightroom.svg' },
-  { name: 'Premiere Pro', use: 'Video editing', logo: '/logos/premiere-pro.svg' },
-  { name: 'Illustrator', use: 'Logo design', logo: '/logos/illustrator.svg' },
-  { name: 'InDesign', use: 'Catalogue design', logo: '/logos/indesign.svg' },
-  { name: 'Figma', use: 'UI & layouts', logo: '/logos/figma.svg' },
-  { name: 'Claude Code', use: 'Agentic AI', logo: '/logos/claude.svg' },
-  { name: 'Midjourney', use: 'AI imagery', logo: '/logos/midjourney.svg' },
-  { name: 'Firefly', use: 'Generative fill', logo: '/logos/firefly.svg' },
+  { group: 'Design', name: 'Photoshop', use: 'Photo editing', logo: '/logos/photoshop.svg' },
+  { group: 'Design', name: 'Illustrator', use: 'Logo design', logo: '/logos/illustrator.svg' },
+  { group: 'Design', name: 'InDesign', use: 'Catalogue design', logo: '/logos/indesign.svg' },
+  { group: 'Design', name: 'Figma', use: 'UI & layouts', logo: '/logos/figma.svg' },
+  { group: 'Design', name: 'Canva', use: 'Quick social creatives', logo: '/logos/canva.svg' },
+  { group: 'Design', name: 'Lightroom', use: 'Colour grading', logo: '/logos/lightroom.svg' },
+  { group: 'Video & audio', name: 'Premiere Pro', use: 'Video editing', logo: '/logos/premiere-pro.svg' },
+  { group: 'Video & audio', name: 'Audition', use: 'Audio editing and sound production', logo: '/logos/audition.svg' },
+  { group: 'Video & audio', name: 'Frame.io', use: 'Video review and production collaboration', logo: '/logos/frame-io.svg' },
+  { group: 'AI', name: 'Firefly', use: 'Generative fill', logo: '/logos/firefly.svg' },
+  { group: 'AI', name: 'Midjourney', use: 'AI imagery', logo: '/logos/midjourney.svg' },
+  { group: 'AI', name: 'Higgsfield', use: 'AI video generation', logo: '/logos/higgsfield.svg' },
+  { group: 'AI', name: 'Claude Code', use: 'Agentic AI', logo: '/logos/claude.svg' },
+  { group: 'Marketing', name: 'HubSpot', use: 'CRM, marketing automation and customer journeys', logo: '/logos/hubspot.svg' },
+  { group: 'Marketing', name: 'Sprout Social', use: 'Social media management and analytics', logo: '/logos/sprout-social.svg' },
+  { group: 'Marketing', name: 'Brandwatch', use: 'Social listening, consumer insights and brand monitoring', logo: '/logos/brandwatch.svg' },
+  { group: 'Marketing', name: 'Semrush', use: 'SEO, competitor research and keyword planning', logo: '/logos/semrush.svg' },
+  { group: 'Marketing', name: 'Mailchimp', use: 'Email marketing and campaign automation', logo: '/logos/mailchimp.svg' },
+  { group: 'Team', name: 'Miro', use: 'Creative brainstorming and campaign mapping', logo: '/logos/miro.svg' },
+  { group: 'Team', name: 'Slack', use: 'Agency team communication', logo: '/logos/slack.svg' },
 ];
 
 export const budgets = ['<₹10,000', '₹10,000 – ₹30,000', '₹30,000 – ₹80,000', '₹80,000 – ₹1,00,000'];

@@ -27,7 +27,7 @@ test('timeline line grows with scroll', async ({ page }) => {
 test('tools include Premiere Pro', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#tools')).toContainText('Premiere Pro');
-  await expect(page.locator('#tools .tool')).toHaveCount(9);
+  await expect(page.locator('#tools .tool')).toHaveCount(20);
 });
 
 test('budget options are exact', async ({ page }) => {
@@ -113,9 +113,10 @@ test('nav link to #experience from home scrolls past pinned track', async ({ pag
 test('tools show real logos', async ({ page }) => {
   await page.goto('/');
   const imgs = page.locator('#tools .tool img');
-  await expect(imgs).toHaveCount(9);
+  await expect(imgs).toHaveCount(20);
   await page.locator('#tools').scrollIntoViewIfNeeded();
-  for (let i = 0; i < 9; i++) {
+  await imgs.evaluateAll((els: HTMLImageElement[]) => els.forEach((im) => { im.loading = 'eager'; }));
+  for (let i = 0; i < 20; i++) {
     await expect.poll(() => imgs.nth(i).evaluate((im: HTMLImageElement) => im.complete && im.naturalWidth > 0)).toBe(true);
     await expect(imgs.nth(i)).toHaveAttribute('alt', '');
   }
@@ -126,4 +127,20 @@ test('contact sits on a torn page', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#contact .torn-edge').first()).toBeAttached();
   expect(await page.locator('#contact .form').evaluate((f) => getComputedStyle(f).backgroundColor)).toBe('rgb(255, 253, 248)');
+});
+
+test('tools come in five labelled groups', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#tools .tools__group h3')).toHaveText(['Design', 'Video & audio', 'AI', 'Marketing', 'Team']);
+});
+
+test('a tool sticker peels at the corner on hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const tool = page.locator('#tools .tool').first();
+  await tool.scrollIntoViewIfNeeded();
+  const corner = tool.locator('.tool__corner');
+  const before = await corner.evaluate((e) => getComputedStyle(e).transform);
+  await tool.hover();
+  await expect.poll(() => corner.evaluate((e) => getComputedStyle(e).transform)).not.toBe(before);
 });

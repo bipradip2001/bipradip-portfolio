@@ -1,0 +1,6 @@
+<!-- Canva badge recreated in brand colours (no official mark in Simple Icons) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-hidden="true">
+  <defs><linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00C4CC"/><stop offset=".55" stop-color="#6A47F5"/><stop offset="1" stop-color="#7D2AE8"/></linearGradient></defs>
+  <circle cx="32" cy="32" r="31" fill="url(#g)"/>
+  <text x="31" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="34" fill="#fff">C</text>
+</svg>

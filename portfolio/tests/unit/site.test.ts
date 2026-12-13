@@ -74,8 +74,20 @@ describe('copy rules', () => {
 
 import { existsSync } from 'node:fs';
 describe('tools', () => {
+  it('20 tools, each in a known group', () => {
+    expect(siteAll.tools).toHaveLength(20);
+    expect(siteAll.toolGroups).toEqual(['Design', 'Video & audio', 'AI', 'Marketing', 'Team']);
+    for (const t of siteAll.tools) expect(siteAll.toolGroups, t.name).toContain(t.group);
+    const by = (g: string) => siteAll.tools.filter((t) => t.group === g).map((t) => t.name);
+    expect(by('Design')).toEqual(['Photoshop', 'Illustrator', 'InDesign', 'Figma', 'Canva', 'Lightroom']);
+    expect(by('Video & audio')).toEqual(['Premiere Pro', 'Audition', 'Frame.io']);
+    expect(by('AI')).toEqual(['Firefly', 'Midjourney', 'Higgsfield', 'Claude Code']);
+    expect(by('Marketing')).toEqual(['HubSpot', 'Sprout Social', 'Brandwatch', 'Semrush', 'Mailchimp']);
+    expect(by('Team')).toEqual(['Miro', 'Slack']);
+    expect(siteAll.tools.find((t) => t.name === 'Canva')!.use).toBe('Quick social creatives');
+    expect(siteAll.tools.find((t) => t.name === 'Brandwatch')!.use).toBe('Social listening, consumer insights and brand monitoring');
+  });
   it('every tool has a logo file', () => {
-    expect(siteAll.tools).toHaveLength(9);
     for (const t of siteAll.tools) {
       expect(t.logo).toMatch(/^\/logos\/[a-z-]+\.svg$/);
       expect(existsSync('public' + t.logo), t.logo).toBe(true);

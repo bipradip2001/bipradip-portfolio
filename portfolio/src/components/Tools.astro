@@ -1,28 +1,45 @@
 ---
-import { tools } from '../data/site';
+import { tools, toolGroups } from '../data/site';
 ---
 <section id="tools" class="section tools" aria-labelledby="tools-title">
   <header class="sec-head">
     <p class="eyebrow">07 / toolkit</p>
     <h2 id="tools-title" class="display sec-title">Tools <span class="dim">I use</span></h2>
   </header>
-  <ul class="tools__grid">
-    {tools.map((t, i) => (
-      <li class="tool" style={`--d:${(i % 4) * 0.7}s;--tilt:${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg`}>
-        <img class="tool__logo" src={t.logo} alt="" width="44" height="44" loading="lazy" decoding="async" />
-        <span class="tool__name">{t.name}</span>
-        <span class="tool__use">{t.use}</span>
-      </li>
+  <div class="tools__groups">
+    {toolGroups.map((g) => (
+      <div class="tools__group">
+        <h3 class="tools__label hand">{g}</h3>
+        <ul class="tools__grid">
+          {tools.filter((t) => t.group === g).map((t, i) => (
+            <li class="tool" style={`--d:${(i % 4) * 0.7}s;--tilt:${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg`}>
+              <img class="tool__logo" src={t.logo} alt="" width="40" height="40" loading="lazy" decoding="async" />
+              <span class="tool__name">{t.name}</span>
+              <span class="tool__use">{t.use}</span>
+              <span class="tool__corner" aria-hidden="true"></span>
+            </li>
+          ))}
+        </ul>
+      </div>
     ))}
-  </ul>
+  </div>
 </section>
 <style is:global>
-  .tools__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 44vw), 1fr)); gap: 1.2rem; }
-  .tool { border: 1.5px solid var(--ink); border-radius: 12px; padding: 1.3rem; display: grid; gap: .25rem; background: var(--paper-2); box-shadow: var(--shadow-ink); rotate: var(--tilt, 0deg); transition: rotate .4s var(--ease-out), transform .4s var(--ease-out); }
-  .tool:hover { rotate: 0deg; transform: translateY(-4px); }
-  .tool__logo { width: 44px; height: 44px; object-fit: contain; margin-bottom: .7rem; animation: float 5s var(--ease-in-out) var(--d) infinite; }
-  .tool__name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; }
-  .tool__use { color: var(--pencil); font-family: var(--font-hand); font-size: 1.3rem; line-height: 1.1; }
+  .tools__groups { display: grid; gap: clamp(1.8rem, 4vw, 2.6rem); }
+  .tools__label { margin: 0 0 .7rem; font-size: 1.7rem; font-weight: 700; color: var(--accent-ink); }
+  .tools__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 44vw), 1fr)); gap: 1rem; }
+  /* each tool is a vinyl sticker: white edge, a corner that peels up on hover */
+  .tool { position: relative; border: 3px solid #fff; outline: 1.5px solid var(--ink); border-radius: 14px; padding: 1.05rem 1.1rem 1.15rem; display: grid; gap: .2rem; align-content: start;
+    background: var(--paper-2); box-shadow: 2px 3px 0 rgba(21,21,21,.85); rotate: var(--tilt, 0deg); transition: rotate .4s var(--ease-out), transform .4s var(--ease-out);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0px), calc(100% - 0px) 100%, 0 100%); }
+  .tool:hover { rotate: 0deg; transform: translateY(-4px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
+  .tool__corner { position: absolute; right: -3px; bottom: -3px; width: 26px; height: 26px; pointer-events: none;
+    background: linear-gradient(135deg, #e9e4d6 0 50%, transparent 50%); border-top-left-radius: 4px; box-shadow: -2px -2px 3px rgba(21,21,21,.18);
+    transform-origin: 100% 100%; transform: scale(0); transition: transform .35s var(--ease-out); }
+  .tool:hover .tool__corner { transform: scale(1); }
+  .tool__logo { width: 40px; height: 40px; object-fit: contain; margin-bottom: .55rem; animation: float 5s var(--ease-in-out) var(--d) infinite; }
+  .tool__name { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
+  .tool__use { color: var(--pencil); font-family: var(--font-hand); font-size: 1.25rem; line-height: 1.1; }
   @keyframes float { 50% { transform: translateY(-5px); } }
   @media (prefers-reduced-motion: reduce) { .tool__logo { animation: none; } }
 </style>
