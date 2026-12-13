@@ -1,5 +1,6 @@
 ---
 import { roles, profile } from '../data/site';
+import { markNumbers } from '../lib/markNumbers';
 ---
 <section id="experience" class="section timeline" aria-labelledby="exp-title">
   <header class="sec-head">
@@ -17,7 +18,17 @@ import { roles, profile } from '../data/site';
             <h3 class="role__title"><span class="hl">{r.title}</span></h3>
             <p class="role__company">{r.company}{r.place && <span> · {r.place}</span>}</p>
           </div>
-          <ul class="role__bullets">{r.bullets.map((b) => <li>{b}</li>)}</ul>
+          <ul class="role__bullets">
+            {r.bullets.map((b, k) => (
+              <li style={`--k:${k}`}>
+                <svg class="check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path class="check__box" d="M4 5.5 C 9 4.6, 15 4.8, 19.6 5.2 C 19.9 10, 19.7 15, 19.2 19.4 C 14 19.8, 9 19.6, 4.6 19.1 C 4.2 14, 4.1 9.5, 4 5.5 Z" />
+                  <path class="check__tick" pathLength="1" d="M6.5 12.5 L10.5 16.5 L21.5 2.5" />
+                </svg>
+                {markNumbers(b).map((p) => (p.num ? <span class="hl">{p.t}</span> : p.t))}
+              </li>
+            ))}
+          </ul>
         </li>
       ))}
     </ol>
@@ -37,8 +48,14 @@ import { roles, profile } from '../data/site';
   .role__dates { font-family: var(--font-hand); color: var(--accent-ink); font-size: 1.6rem; font-weight: 700; }
   .role__title { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 1rem + 1.8vw, 2.6rem); line-height: 1.05; letter-spacing: -0.02em; margin: .5rem 0; text-transform: uppercase; }
   .role__company { color: var(--muted-2); margin: 0; }
-  .role__bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: .8rem; color: var(--ink); line-height: 32px; }
-  .role__bullets li { padding-left: 1.4rem; position: relative; }
-  .role__bullets li::before { content: '→'; position: absolute; left: 0; color: var(--muted); }
+  .role__bullets { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; color: var(--ink); line-height: 32px; }
+  .role__bullets li { padding-left: 2.3rem; position: relative; font-family: var(--font-hand); font-size: 1.5rem; font-weight: 500; }
+  .role__bullets .hl { font-weight: 700; }
+  /* a hand-drawn box, ticked in red pen */
+  .check { position: absolute; left: 0; top: 4px; width: 26px; height: 26px; overflow: visible; }
+  .check__box { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .check__tick { fill: none; stroke: #e2553a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  html.motion .check__tick { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .35s ease-out calc(.25s + var(--k) * .18s); }
+  html.motion .role.is-ticked .check__tick { stroke-dashoffset: 0; }
   @media (max-width: 767px) { .role { grid-template-columns: minmax(0, 1fr); } .role__title { overflow-wrap: anywhere; } }
 </style>

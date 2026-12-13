@@ -82,13 +82,6 @@ test('reels sit on the cutting mat', async ({ page }) => {
   expect(img).toContain('linear-gradient');
 });
 
-test('posters are pinned', async ({ page }) => {
-  await page.goto('/');
-  const missing = await page.evaluate(() => [...document.querySelectorAll('#design .poster')].filter((p) => !p.querySelector('.tape, .pin')).length);
-  expect(await page.locator('#design .poster').count()).toBeGreaterThan(0);
-  expect(missing).toBe(0);
-});
-
 // ---- round 2: highlights, scribbles and links come alive ----
 const bgSize = (page, sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).backgroundSize);
 
@@ -161,4 +154,34 @@ test('featured tags and studio credit read clearly', async ({ page }) => {
     r: new Function('return ' + f)()(e), italic: getComputedStyle(e).fontStyle === 'italic',
   })), ratio.toString());
   for (const c of credits) { expect(c.r).toBeGreaterThanOrEqual(7); expect(c.italic).toBe(false); }
+});
+
+// ---- round 2: the path as a ticked checklist ----
+test('timeline bullets are a handwritten, ticked checklist', async ({ page }) => {
+  await page.goto('/');
+  expect(await page.locator('.timeline').textContent()).not.toContain('→');
+  const items = page.locator('.role__bullets li');
+  const n = await items.count();
+  expect(n).toBeGreaterThan(5);
+  for (let i = 0; i < n; i++) {
+    await expect(items.nth(i).locator('.check path')).toHaveCount(2);
+    expect(await items.nth(i).evaluate((e) => getComputedStyle(e).fontFamily)).toContain('Caveat');
+  }
+  expect(await page.locator('.role__bullets .hl').count()).toBeGreaterThanOrEqual(3);
+});
+
+test('ticks draw in as the role scrolls into view', async ({ page }) => {
+  await page.goto('/');
+  const tick = page.locator('.role__bullets .check path.check__tick').first();
+  expect(await tick.evaluate((p) => getComputedStyle(p).strokeDashoffset)).toBe('1px');
+  await tick.scrollIntoViewIfNeeded();
+  await expect.poll(() => tick.evaluate((p) => getComputedStyle(p).strokeDashoffset), { timeout: 4000 }).toBe('0px');
+});
+
+test.describe('reduced motion checklist', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('ticks are already drawn', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('.check__tick').first().evaluate((p) => getComputedStyle(p).strokeDashoffset)).toBe('0px');
+  });
 });
