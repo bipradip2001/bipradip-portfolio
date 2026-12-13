@@ -1,35 +1,56 @@
 ---
+// Posters set inline in one big sentence, each in a thin black frame.
 import Media from './Media.astro';
 import { posters, driveFolders } from '../data/site';
 import DriveLink from './DriveLink.astro';
 import { lightboxFor } from '../lib/lightboxData';
-import Tape from './Tape.astro';
 const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, ' ');
+// frame heights in em of the sentence text, so they sit on the line like oversized letters
+const heights = [1.6, 1.15, 2.2, 1.6, 1.15, 1.6, 2.2, 1.15, 1.6, 1.15, 2.2, 1.6];
+// which posters follow each word
+const sentence: [string, number[]][] = [['Posters', [0, 1]], ['that', [2]], ['stop', [3, 4, 5]], ['the', [6, 7]], ['scroll.', [8, 9, 10, 11]]];
 ---
 <section id="design" class="section posters" aria-labelledby="design-title">
   <header class="sec-head">
     <p class="eyebrow">04 / graphic design</p>
-    <h2 id="design-title" class="display sec-title">Poster <span class="dim">Wall</span></h2>
     <p class="sec-sub">Event key art, social campaigns and brand creatives.</p>
   </header>
-  <div class="posters__grid">
-    {posters.map((k, i) => (
-      <button type="button" class="poster" style={`--i:${i};--tilt:${[-2, 1.5, -1, 2][i % 4]}deg`} data-cursor="Open" data-lightbox={lightboxFor(k, `Poster: ${label(k)}`)}>
-        {i % 2 ? <Tape tone={i % 4 === 1 ? 'clear' : 'yellow'} angle={-4} class="poster__tape" /> : <span class="pin" aria-hidden="true"></span>}
-        <span class="poster__inner"><Media key={k} alt={`Poster: ${label(k)}`} sizes="(max-width: 768px) 50vw, 25vw" /></span>
-      </button>
+  <h2 id="design-title" class="display wall__h">Posters that stop the scroll.</h2>
+  <div class="wall">
+    {sentence.map(([word, idx]) => (
+      <>
+        <span class="wall__word display" aria-hidden="true">{word}</span>{' '}
+        {idx.map((i) => (
+          <>
+            <button type="button" class="frame" style={`--h:${heights[i]};--i:${i}`} data-cursor="Open"
+              data-lightbox={lightboxFor(posters[i], `Poster: ${label(posters[i])}`)}>
+              <Media key={posters[i]} alt={`Poster: ${label(posters[i])}`} sizes="(max-width: 768px) 33vw, 16vw" />
+            </button>{' '}
+          </>
+        ))}
+      </>
     ))}
   </div>
   <DriveLink href={driveFolders.design} label="See all designs" />
 </section>
 <style is:global>
-  .posters__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(.8rem, 1.6vw, 1.5rem); perspective: 1200px; }
-  .poster { all: unset; cursor: pointer; display: block; position: relative; rotate: var(--tilt, 0deg); }
-  .poster .poster__tape { top: -12px; left: 50%; translate: -50% 0; }
-  .pin { position: absolute; z-index: 3; top: -7px; left: 50%; translate: -50% 0; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffb27a, var(--accent) 45%, #a8400c); box-shadow: 2px 4px 4px rgba(21,21,21,.35); }
-  .poster:nth-child(4n + 2), .poster:nth-child(4n + 4) { margin-top: clamp(1.5rem, 4vw, 4rem); }
-  .poster:focus-visible .poster__inner { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .poster__inner { display: block; padding: 7px; background: var(--paper-2); border-radius: 3px; overflow: hidden; transform-style: preserve-3d; box-shadow: 0 14px 30px rgba(21,21,21,.2), 0 1px 3px rgba(21,21,21,.1); will-change: transform; }
-  .poster .media { aspect-ratio: 4 / 5; }
-  @media (max-width: 767px) { .posters__grid { grid-template-columns: repeat(2, 1fr); } .poster:nth-child(4n + 4) { margin-top: 0; } .poster:nth-child(2n) { margin-top: 2rem; } }
+  .wall { font-size: clamp(2.6rem, 1rem + 6vw, 7.5rem); line-height: 1.25; text-align: left; margin: 1.5rem 0 2.5rem; }
+  .wall__word { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: -0.03em; vertical-align: middle; }
+  .frame { all: unset; cursor: pointer; box-sizing: border-box; display: inline-block; vertical-align: middle; height: calc(var(--h) * 1em); margin: .08em .06em;
+    padding: .045em; background: #fff; border: 2px solid var(--ink); position: relative;
+    transition: transform .35s cubic-bezier(.3, 1.5, .5, 1), box-shadow .35s; }
+  .frame .media { height: 100%; width: auto; aspect-ratio: var(--ar); }
+  .frame .media img { display: block; }
+  .frame:hover, .frame:focus-visible { transform: rotate(-3deg) scale(1.12); z-index: 2; box-shadow: 0 18px 34px rgba(21,21,21,.25); }
+  .frame:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  @media (min-width: 768px) {
+    .wall__h { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (max-width: 767px) {
+    .wall__h { font-size: clamp(2.2rem, 10vw, 3.2rem); margin: .5rem 0 1.25rem; }
+    .wall { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; font-size: 1rem; }
+    .wall__word { display: none; }
+    .frame { height: auto; width: 100%; margin: 0; padding: 4px; }
+    .frame .media { width: 100%; height: auto; }
+  }
 </style>

@@ -108,10 +108,10 @@ export const projects: Project[] = [
 ];
 
 export const photos: string[] = [
-  'photo/01-dining', 'photo/06-bridal', 'photo/02-staircase', 'photo/09-diamond-set',
-  'photo/03-lounge', 'photo/07-heirloom', 'photo/04-spiral', 'photo/10-ring',
-  'photo/05-pendant', 'photo/08-necklace-green', 'photo/11-gold-rings', 'photo/12-love-drunk',
-  'photo/13-pizza',
+  // ordered so the three masonry columns end level at desktop width
+  'photo/01-dining', 'photo/12-love-drunk', 'photo/09-diamond-set', 'photo/10-ring', 'photo/08-necklace-green',
+  'photo/13-pizza', 'photo/02-staircase', 'photo/07-heirloom', 'photo/05-pendant',
+  'photo/03-lounge', 'photo/04-spiral', 'photo/11-gold-rings', 'photo/06-bridal',
 ];
 
 export const posters: string[] = [

@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 test('gallery counts', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#photography .photo')).toHaveCount(13);
-  await expect(page.locator('#design .poster')).toHaveCount(12);
+  await expect(page.locator('#design .frame')).toHaveCount(12);
   await expect(page.locator('#motion .reel')).toHaveCount(reels.length);
 });
 
@@ -27,17 +27,49 @@ test('desktop: hovering a reel plays it', async ({ page }) => {
   await expect.poll(() => reel.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
 });
 
-test('desktop: poster tilts toward cursor', async ({ page }) => {
+test('desktop: a framed poster lifts and tilts on hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const poster = page.locator('#design .poster').first();
-  await poster.scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-  const before = await poster.locator('.poster__inner').evaluate((e) => getComputedStyle(e).transform);
-  const box = (await poster.boundingBox())!;
-  await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.1);
-  await page.waitForTimeout(500);
-  const after = await poster.locator('.poster__inner').evaluate((e) => getComputedStyle(e).transform);
-  expect(after).not.toBe(before);
+  const frame = page.locator('#design .frame').first();
+  await frame.scrollIntoViewIfNeeded();
+  await expect.poll(() => frame.evaluate((e) => getComputedStyle(e).transform), { timeout: 4000 }).toBe('none');
+  await frame.hover();
+  await expect.poll(() => frame.evaluate((e) => getComputedStyle(e).transform)).not.toBe('none');
+});
+
+test('poster sentence: words in order with frames set inline', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('#design .wall__word')).toHaveText(['Posters', 'that', 'stop', 'the', 'scroll.']);
+  await expect(page.locator('#design h2')).toHaveText('Posters that stop the scroll.');
+  await page.locator('#design .wall').scrollIntoViewIfNeeded();
+  const inline = await page.evaluate(() => {
+    const words = [...document.querySelectorAll('#design .wall__word')].map((w) => w.getBoundingClientRect());
+    return [...document.querySelectorAll<HTMLElement>('#design .frame')].filter((f) => {
+      const top = f.offsetTop + f.offsetHeight / 2 + (f.offsetParent as HTMLElement).getBoundingClientRect().top;
+      return words.some((w) => top > w.top && top < w.bottom);
+    }).length;
+  });
+  expect(inline).toBeGreaterThanOrEqual(4);
+});
+
+test('a framed poster opens the lightbox', async ({ page }) => {
+  await page.goto('/');
+  const frame = page.locator('#design .frame').nth(3);
+  await frame.scrollIntoViewIfNeeded();
+  await frame.click();
+  await expect(page.locator('dialog.lightbox')).toHaveAttribute('open', '');
+});
+
+test.describe('poster grid on phones', () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+  test('frames sit in three columns under the heading', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('#design h2')).toBeVisible();
+    const lefts = await page.locator('#design .frame').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().left))).size);
+    expect(lefts).toBe(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
 });
 
 test('lightbox: opens with focus inside, Esc closes and returns focus', async ({ page }) => {
@@ -65,15 +97,11 @@ test('lightbox opens a photo too', async ({ page }) => {
 
 test.describe('touch', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
-  test('reel in view plays without hover; no tilt', async ({ page }) => {
+  test('reel in view plays without hover', async ({ page }) => {
     await page.goto('/');
     const reel = page.locator('#motion .reel').first();
     await reel.scrollIntoViewIfNeeded();
     await expect.poll(() => reel.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
-    const poster = page.locator('#design .poster').first();
-    await poster.scrollIntoViewIfNeeded();
-    const t = await poster.locator('.poster__inner').evaluate((e) => getComputedStyle(e).transform);
-    expect(t === 'none' || t === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true);
   });
 });
 
@@ -142,6 +170,19 @@ test.describe('photo masonry desktop', () => {
     const g = await columnGaps(page);
     expect(g.cols).toBe(3);
     expect(g.worst).toBeLessThanOrEqual(24);
+  });
+  test('photo columns end level', async ({ page }) => {
+    await page.goto('/');
+    const spread = await page.evaluate(() => {
+      const ends = new Map<number, number>();
+      document.querySelectorAll<HTMLElement>('.photo').forEach((e) => {
+        const k = Math.round(e.offsetLeft / 10) * 10;
+        ends.set(k, Math.max(ends.get(k) ?? 0, e.offsetTop + e.offsetHeight));
+      });
+      const v = [...ends.values()];
+      return Math.max(...v) - Math.min(...v);
+    });
+    expect(spread).toBeLessThanOrEqual(60);
   });
 });
 

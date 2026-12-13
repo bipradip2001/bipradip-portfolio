@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { reducedMotion, isTouch } from './env';
+import { reducedMotion } from './env';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -13,24 +13,19 @@ export function initGalleries(): void {
   });
 
   // Staggered reveals
-  for (const sel of ['.poster', '.reel', '.photo']) {
+  for (const sel of ['.reel', '.photo']) {
     const els = gsap.utils.toArray<HTMLElement>(sel);
     gsap.set(els, { opacity: 0, y: 50 });
     ScrollTrigger.batch(els, { start: 'top 92%', once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.08, overwrite: true }) });
   }
 
-  // Poster tilt toward cursor (desktop only)
-  if (isTouch()) return;
-  document.querySelectorAll<HTMLElement>('.poster').forEach((p) => {
-    const inner = p.querySelector<HTMLElement>('.poster__inner')!;
-    const rx = gsap.quickTo(inner, 'rotationX', { duration: 0.5, ease: 'power3.out' });
-    const ry = gsap.quickTo(inner, 'rotationY', { duration: 0.5, ease: 'power3.out' });
-    p.addEventListener('mousemove', (e) => {
-      const r = p.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      ry(x * 16); rx(-y * 16); // ≤ 8° each way
+  // Framed posters pop into the sentence one after another
+  const frames = gsap.utils.toArray<HTMLElement>('.wall .frame');
+  if (frames.length) {
+    gsap.set(frames, { scale: 0, rotate: -12 });
+    ScrollTrigger.create({
+      trigger: '.wall', start: 'top 80%', once: true,
+      onEnter: () => gsap.to(frames, { scale: 1, rotate: 0, duration: 0.6, ease: 'back.out(1.8)', stagger: 0.08, clearProps: 'transform' }),
     });
-    p.addEventListener('mouseleave', () => { rx(0); ry(0); });
-  });
+  }
 }
