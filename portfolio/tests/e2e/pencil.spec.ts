@@ -2,7 +2,6 @@ import { test, expect, type Page } from '@playwright/test';
 
 const ready = async (page: Page, url = '/') => {
   await page.goto(url);
-  await expect(page.locator('.loader')).toBeHidden({ timeout: 2500 });
 };
 const inked = (page: Page) => page.evaluate(() => {
   const c = document.querySelector<HTMLCanvasElement>('canvas.ink');

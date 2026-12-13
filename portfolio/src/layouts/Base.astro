@@ -32,10 +32,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       (function () {
-        var d = document.documentElement, rm = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = false;
-        try { seen = !!sessionStorage.getItem('seenLoader'); } catch (e) {}
+        var d = document.documentElement, rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!rm) d.classList.add('motion');
-        if (!rm && !seen && location.pathname === '/') d.dataset.loader = 'on';
       })();
     </script>
     <ClientRouter fallback="swap" />
