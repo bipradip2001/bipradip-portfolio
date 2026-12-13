@@ -20,7 +20,7 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
         <span class="line"><span class="line__inner line__inner--rel">Brand<span class="hero__bubble" aria-hidden="true"></span></span></span>{" "}
         <span class="line"><span class="line__inner"><span class="sel"><i class="sel__h sel__h--l" aria-hidden="true"></i>Marketing<i class="sel__h sel__h--r" aria-hidden="true"></i></span></span></span>{" "}
         <span class="line"><span class="line__inner"><span class="scribble-wrap">&amp; Content<Scribble kind="underline" color="red" /></span></span></span>{" "}
-        <span class="line"><span class="line__inner dim"><span class="scribble-wrap">Specialist<Scribble kind="loops" color="red" /></span></span></span>
+        <span class="line"><span class="line__inner dim">Specialist</span></span>
       </h1>
       <div class="hero__foot">
         <p class="hero__tagline" data-reveal>{tagStart}{profile.tagline.endsWith(tagEnd) && <span class="hl-o">{tagEnd}</span>}</p>
@@ -31,18 +31,24 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
     </div>
     <figure class="hero__poster">
       <Tape tone="yellow" angle={-8} class="hero__tape1" glue={3} />
-      <Tape tone="orange" angle={12} class="hero__tape2" glue={2} delay={0.5} />
+      <span class="peel" aria-hidden="true"><span class="peel__stuck"></span><span class="peel__shadow"></span><span class="peel__loose"></span></span>
       <Media key={profile.portrait} alt={posterAlt} priority sizes="(max-width: 900px) 300px, 34vw" />
       <p class="hero__scrawl hand" aria-hidden="true"><span>500+ creatives,</span> <span>not a typo</span></p>
       <Scribble kind="arrow" color="red" class="hero__scrawl-arrow" />
+      <!-- doodles that keep moving around the photo -->
+      <svg class="hero__orbit" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M30 120 C 10 40, 150 0, 175 70 S 120 190, 60 160" fill="none" stroke="#151515" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round" /></svg>
+      <svg class="hero__plane" viewBox="0 0 40 30" aria-hidden="true" focusable="false"><path d="M2 14 L38 2 L22 28 L17 18 Z M17 18 L38 2" fill="#fff" stroke="#151515" stroke-width="1.8" stroke-linejoin="round" /></svg>
+      <svg class="hero__star" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 3 L24 16 L37 17 L26 25 L30 38 L20 30 L9 38 L13 25 L3 17 L16 16 Z" fill="#ffd84a" stroke="#151515" stroke-width="2" stroke-linejoin="round" /></svg>
+      <span class="hero__sparks" aria-hidden="true"><i></i><i></i><i></i></span>
     </figure>
   </div>
   <Ribbon items={marquee} />
 </section>
 
 <style>
-  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: clamp(2rem, 6vh, 4rem); padding-top: 6.5rem; }
-  .hero__grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 6rem); align-items: center; padding-inline: calc(var(--pad) + 2.5rem) var(--pad); max-width: var(--maxw); margin: 0 auto; width: 100%; }
+  .hero { min-height: 100svh; overflow-x: clip; display: flex; flex-direction: column; gap: clamp(2rem, 5vh, 3.5rem); padding-top: 7.5rem; }
+  /* the copy and the photo sit centred in the space above the ribbon, with room to breathe */
+  .hero__grid { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(3rem, 8vw, 9rem); align-items: center; padding-block: clamp(1rem, 4vh, 3rem); padding-inline: calc(var(--pad) + 2.5rem) var(--pad); max-width: var(--maxw); margin: 0 auto; width: 100%; }
   .hero__eyebrow { display: flex; align-items: center; gap: .7rem; margin: 0 0 1.5rem; font-size: clamp(1.35rem, 1.1rem + .8vw, 1.8rem); color: var(--ink); }
   .hero__handle { flex: none; width: 12px; height: 12px; background: var(--accent); border: 2px solid var(--ink); }
   .hero__title { font-size: clamp(3rem, 1rem + 6.6vw, 8.2rem); }
@@ -57,11 +63,46 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
   .hero__arrow { display: inline-block; animation: nudge 1.8s var(--ease-in-out) infinite; }
   @keyframes nudge { 50% { transform: translateY(4px); } }
 
-  .hero__poster { position: relative; margin: 0; justify-self: center; width: min(100%, 420px); rotate: -4deg; }
+  .hero__poster { position: relative; margin: 0; justify-self: center; width: min(100%, 400px); rotate: -4deg; }
   .hero__poster :global(.media) { display: block; border-radius: 3px; overflow: hidden; box-shadow: 0 18px 40px rgba(21,21,21,.22), 0 2px 6px rgba(21,21,21,.12); }
   .hero__poster :global(img) { width: 100%; height: auto; display: block; }
   .hero__poster :global(.hero__tape1) { top: -12px; left: 18%; }
-  .hero__poster :global(.hero__tape2) { top: -8px; right: -14px; }
+  /* a tape with too little glue: one half holds, the loose half lifts off the corner and flaps back down */
+  .peel { position: absolute; z-index: 3; top: -6px; right: -30px; width: 104px; height: 28px; rotate: 34deg; perspective: 260px; pointer-events: none; }
+  .peel__stuck, .peel__loose { position: absolute; top: 0; height: 100%; width: 50%; background: rgba(255,106,26,.66); }
+  .peel__stuck { left: 0; box-shadow: 0 1px 2px rgba(0,0,0,.14); clip-path: polygon(0 8%, 6% 0, 4% 22%, 0 35%, 5% 52%, 0 70%, 6% 88%, 2% 100%, 100% 100%, 100% 0); }
+  .peel__loose { left: 50%; transform-origin: 0 50%; clip-path: polygon(0 0, 96% 6%, 100% 26%, 94% 44%, 100% 62%, 95% 80%, 100% 100%, 0 100%);
+    background: linear-gradient(90deg, rgba(255,106,26,.66), rgba(240,120,50,.8)); }
+  .peel__shadow { position: absolute; left: 50%; top: 4px; width: 50%; height: 100%; background: rgba(21,21,21,.18); filter: blur(4px); transform-origin: 0 50%; opacity: 0; }
+  :global(html.motion) .peel__loose { animation: peel 5.5s cubic-bezier(.45,0,.3,1) 2.4s infinite; }
+  :global(html.motion) .peel__shadow { animation: peel-shadow 5.5s cubic-bezier(.45,0,.3,1) 2.4s infinite; }
+  @keyframes peel {
+    0%, 12% { transform: rotateY(0deg); }
+    30% { transform: rotateY(-72deg) rotateZ(-8deg); }
+    40% { transform: rotateY(-55deg) rotateZ(-4deg); }
+    48% { transform: rotateY(-75deg) rotateZ(-9deg); }
+    70% { transform: rotateY(-64deg) rotateZ(-6deg); }
+    84%, 100% { transform: rotateY(0deg); }
+  }
+  @keyframes peel-shadow { 0%, 12%, 84%, 100% { opacity: 0; transform: translateX(0); } 30%, 70% { opacity: 1; transform: translateX(6px) scaleX(.8); } }
+  :global(html:not(.motion)) .peel__loose { transform: rotateY(-50deg); }
+  :global(html:not(.motion)) .peel__shadow { opacity: 1; transform: translateX(6px) scaleX(.8); }
+
+  .hero__orbit { position: absolute; width: 190px; top: -70px; right: -110px; opacity: .55; pointer-events: none; }
+  .hero__plane { position: absolute; width: 34px; top: 0; left: 0; pointer-events: none; z-index: 3;
+    offset-path: path("M330 50 C 310 -30, 450 -70, 475 0 S 420 120, 360 90"); offset-rotate: auto; offset-distance: 0%; }
+  :global(html.motion) .hero__plane { animation: fly 7s ease-in-out infinite; }
+  :global(html:not(.motion)) .hero__plane { offset-distance: 40%; }
+  @keyframes fly { 0% { offset-distance: 0%; } 50% { offset-distance: 100%; } 100% { offset-distance: 0%; } }
+  .hero__star { position: absolute; width: 46px; left: -30px; top: -28px; z-index: 3; rotate: -12deg; pointer-events: none; }
+  :global(html.motion) .hero__star { animation: twirl 6s ease-in-out infinite; }
+  @keyframes twirl { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(40deg) scale(1.15); } }
+  .hero__sparks { position: absolute; right: -36px; bottom: -22px; width: 60px; height: 60px; pointer-events: none; }
+  .hero__sparks i { position: absolute; width: 4px; height: 16px; background: var(--ink); border-radius: 2px; left: 28px; top: 22px; transform-origin: 50% 0; }
+  .hero__sparks i:nth-child(1) { rotate: 160deg; } .hero__sparks i:nth-child(2) { rotate: 210deg; } .hero__sparks i:nth-child(3) { rotate: 260deg; }
+  :global(html.motion) .hero__sparks i { animation: spark 1.8s ease-in-out infinite; }
+  .hero__sparks i:nth-child(2) { animation-delay: .15s !important; } .hero__sparks i:nth-child(3) { animation-delay: .3s !important; }
+  @keyframes spark { 0%, 100% { scale: 1 .4; opacity: .3; } 45% { scale: 1 1.15; opacity: 1; } }
   .hero__scrawl { position: absolute; left: -10.5rem; bottom: 24%; margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.05; rotate: -6deg; color: #c4381f; }
   .hero__scrawl span { display: block; }
   .hero__poster :global(.hero__scrawl-arrow) { position: absolute; left: -5.4rem; bottom: 12%; rotate: -6deg; }
@@ -87,7 +128,8 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
     .hero { padding-top: 5.5rem; }
     .hero__grid { grid-template-columns: 1fr; padding-inline: var(--pad); }
     .hero__poster { order: -1; width: min(72vw, 300px); }
-    .hero__scrawl, .hero__poster :global(.hero__scrawl-arrow) { display: none; }
+    .hero__scrawl, .hero__poster :global(.hero__scrawl-arrow), .hero__orbit, .hero__plane { display: none; }
+    .peel { right: -18px; width: 80px; }
   }
   :global(html.motion) .line__inner { transform: translateY(110%); }
   :global(html.motion) [data-reveal] { opacity: 0; transform: translateY(24px); }

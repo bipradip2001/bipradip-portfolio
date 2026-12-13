@@ -1,7 +1,7 @@
 import { isTouch } from './env';
 
-// The cursor is a little pencil. Moving it draws a light graphite line, holding the button presses
-// harder, and every stroke fades away shortly after the pointer stops. The canvas never takes clicks.
+// The cursor is a little pencil. Like a drawing app, it only leaves a mark while the button is held
+// down and dragged; every stroke fades away a couple of seconds after drawing stops. The canvas never takes clicks.
 
 type Stroke = { pts: [number, number][]; heavy: boolean; t: number };
 
@@ -112,10 +112,13 @@ export function initPencil(): void {
     label.classList.toggle('is-on', !!text && !inDialog);
     if (inDialog) return;
 
+    // no button, no mark: just moving the pencil around draws nothing
+    const down = (e.buttons & 1) === 1;
+    if (!down || (pressing && onText)) { cur = null; return; }
     const now = performance.now();
     lastMove = now;
-    const heavy = pressing || (e.buttons & 1) === 1;
-    if (!cur || now - cur.t > NEW_STROKE_GAP || cur.heavy !== heavy) {
+    const heavy = true;
+    if (!cur || now - cur.t > NEW_STROKE_GAP) {
       cur = { pts: [], heavy, t: now };
       strokes.push(cur);
     }

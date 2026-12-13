@@ -134,29 +134,41 @@ test('tools come in five labelled groups', async ({ page }) => {
   await expect(page.locator('#tools .tools__group h3')).toHaveText(['Design', 'Video & audio', 'AI', 'Marketing', 'Team']);
 });
 
-test('a tool sticker peels at the corner on hover', async ({ page }) => {
+test('tools are paper cards: no dark edges, they lift on hover', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const tool = page.locator('#tools .tool').first();
   await tool.scrollIntoViewIfNeeded();
-  const corner = tool.locator('.tool__corner');
-  const before = await corner.evaluate((e) => getComputedStyle(e).transform);
+  const st = await tool.evaluate((e) => { const c = getComputedStyle(e); return { outline: c.outlineStyle, border: c.borderTopWidth, shadow: c.boxShadow, bg: c.backgroundImage }; });
+  expect(st.outline).toBe('none');
+  expect(st.border).toBe('0px');
+  expect(st.shadow).not.toMatch(/rgba\(21, 21, 21, 0\.8/);
+  expect(st.bg).toContain('feTurbulence');
   await tool.hover();
-  await expect.poll(() => corner.evaluate((e) => getComputedStyle(e).transform)).not.toBe(before);
+  await expect.poll(() => tool.evaluate((e) => getComputedStyle(e).transform)).not.toBe('none');
 });
 
 // ---- round 2: contact ----
-test("let's talk sits right beside the form, pointing in", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+for (const w of [1024, 1280, 1440, 375]) {
+  test(`let's talk is fully visible above the form's corner at ${w}`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.goto('/');
+    await page.locator('#contact form').scrollIntoViewIfNeeded();
+    const note = page.locator('.contact__note');
+    await expect(note).toBeVisible();
+    const n = (await note.boundingBox())!;
+    const form = (await page.locator('#contact form').boundingBox())!;
+    expect(n.x).toBeGreaterThanOrEqual(form.x - 30);
+    expect(n.y + n.height * 0.55).toBeLessThanOrEqual(form.y);
+    // nothing sits on top of the words
+    const top = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('.contact__note, form, .contact__grid > div') ?.className.baseVal ?? document.elementFromPoint(x, y)?.className, [n.x + n.width * 0.3, n.y + n.height * 0.45]);
+    expect(String(top)).not.toMatch(/form|field/);
+  });
+}
+
+test("let's talk writes itself on a loop", async ({ page }) => {
   await page.goto('/');
-  await page.locator('#contact form').scrollIntoViewIfNeeded();
-  const note = (await page.locator('.contact__note').boundingBox())!;
-  const form = (await page.locator('#contact form').boundingBox())!;
-  expect(form.x - (note.x + note.width)).toBeLessThanOrEqual(60);
-  expect(note.x + note.width).toBeLessThanOrEqual(form.x + 40);
-  const mid = note.y + note.height / 2;
-  expect(mid).toBeGreaterThanOrEqual(form.y);
-  expect(mid).toBeLessThanOrEqual(form.y + form.height / 2);
+  await expect.poll(() => page.locator('.talk__t').evaluate((e) => { const a = getComputedStyle(e); return [a.animationName, a.animationIterationCount]; })).toEqual(['talk-write', 'infinite']);
 });
 
 const fillForm = async (page) => {

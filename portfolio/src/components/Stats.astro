@@ -11,7 +11,7 @@ import Scribble from './Scribble.astro';
       <li class="stat" style={`--i:${i}`}>
         <span class="scribble-wrap stat__wrap">
           <span class="stat__value" data-stat={JSON.stringify(s)}>{`${s.prefix ?? ''}${s.decimals ? s.value.toFixed(s.decimals) : s.value}${s.suffix}`}</span>
-          {i === 0 && <Scribble kind="loop2" color="red" />}
+          {i === 0 && <span class="stat__swipe" aria-hidden="true"></span>}
           {i === 1 && <Scribble kind="underline" color="ink" />}
         </span>
         <svg class="tally" viewBox="0 0 64 34" aria-hidden="true" focusable="false">
@@ -23,13 +23,17 @@ import Scribble from './Scribble.astro';
   </ul>
 </section>
 <style>
-  .stats__list { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1.5px dashed var(--line); }
+  .stats__list { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px dashed var(--line); }
   .stat { padding: 2rem 1.25rem 0 0; border-right: 1.5px dashed var(--line); display: flex; flex-direction: column; gap: .75rem; }
   .stat:not(:first-child) { padding-left: 1.25rem; }
   .stat:last-child { border-right: 0; }
   .stat__value { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.5rem, 1rem + 4vw, 5.5rem); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
   .stat:first-child .stat__value { color: var(--accent-ink); }
-  .stat__wrap { align-self: flex-start; }
+  .stat__wrap { align-self: flex-start; position: relative; }
+  /* a fat marker swipe behind the lead number */
+  .stat__swipe { position: absolute; left: -.15em; right: -.2em; bottom: .02em; height: .42em; z-index: -1; background: #ffd84a; border-radius: .2em .5em .3em .6em; rotate: -2deg; transform-origin: left; }
+  :global(html.motion) .stat__swipe { transform: scaleX(0); transition: transform .7s cubic-bezier(.6,0,.2,1) .3s; }
+  :global(html.motion) .stat__wrap:has(.tally.is-on) .stat__swipe, :global(html.motion) .stat:has(.tally.is-on) .stat__swipe { transform: scaleX(1); }
   .tally { width: 52px; height: 28px; overflow: visible; margin-top: -.25rem; }
   .tally path { fill: none; stroke: var(--pencil); stroke-width: 2.2; stroke-linecap: round; }
   .tally path:last-child { stroke: #e2553a; }

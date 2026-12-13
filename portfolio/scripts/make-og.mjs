@@ -15,7 +15,7 @@ const svg = `<svg width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg">
   <rect x="72" y="398" width="430" height="22" fill="#ffd84a"/>
   <text x="76" y="418" font-family="Helvetica, Arial" font-weight="700" font-size="34" fill="#151515">BRAND MARKETING &amp; CONTENT</text>
   <text x="76" y="462" font-family="Helvetica, Arial" font-weight="700" font-size="34" fill="#8a857c">SPECIALIST</text>
-  <text x="76" y="560" font-family="Helvetica, Arial" font-size="22" fill="#6b6761">11.6x ROAS · 500+ creatives · 40+ brands</text>
+  <text x="76" y="560" font-family="Helvetica, Arial" font-size="22" fill="#6b6761">375% engagement · 500+ creatives · 40+ brands</text>
   <rect x="${W - pw - 60}" y="28" width="${pw}" height="540" fill="#000" opacity=".12" transform="translate(6 8)"/>
 </svg>`;
 const tape = Buffer.from(`<svg width="110" height="30" xmlns="http://www.w3.org/2000/svg"><rect width="110" height="30" fill="#ffd84a" opacity=".8"/></svg>`);

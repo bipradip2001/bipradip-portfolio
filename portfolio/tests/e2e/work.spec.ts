@@ -85,7 +85,7 @@ test('KSFIC page shows exact line and results', async ({ page }) => {
   await page.goto('/work/ksfic');
   await expect(page).toHaveTitle(/^KSFIC \| Bipradip Mandal/);
   await expect(page.locator('.project__line')).toHaveText('KSFIC, a Karnataka state government body. Meta + Google Ads.');
-  await expect(page.locator('.result__value')).toHaveText(['30–40%', '11.6x']);
+  await expect(page.locator('.result__value')).toHaveText(['30–40%', '10–15K']);
 });
 
 test('Ramaiah page has 4 videos and no metrics', async ({ page }) => {

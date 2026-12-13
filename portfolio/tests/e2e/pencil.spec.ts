@@ -11,12 +11,12 @@ const inked = (page: Page) => page.evaluate(() => {
   let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
   return n;
 });
-const scribble = (page: Page, cx = 600, cy = 400) => page.evaluate(([x, y]) => {
+const scribble = (page: Page, cx = 600, cy = 400, buttons = 1) => page.evaluate(([x, y, b]) => {
   for (let i = 0; i <= 60; i++) {
     const a = (i / 60) * Math.PI * 2;
-    window.dispatchEvent(new PointerEvent('pointermove', { clientX: x + Math.cos(a) * 160, clientY: y + Math.sin(a) * 50, pointerType: 'mouse' }));
+    window.dispatchEvent(new PointerEvent('pointermove', { clientX: x + Math.cos(a) * 160, clientY: y + Math.sin(a) * 50, pointerType: 'mouse', buttons: b }));
   }
-}, [cx, cy]);
+}, [cx, cy, buttons]);
 
 test('pencil replaces the orange cursor', async ({ page }) => {
   await ready(page);
@@ -32,6 +32,23 @@ test('pencil shows a handwritten label over photos', async ({ page }) => {
   await photo.scrollIntoViewIfNeeded();
   await photo.hover();
   await expect(page.locator('.pencil__label')).toHaveText('open');
+});
+
+test('just moving the pencil leaves no mark', async ({ page }) => {
+  await ready(page);
+  await scribble(page, 600, 400, 0);
+  await page.waitForTimeout(300);
+  expect(await inked(page)).toBe(0);
+});
+
+test('holding the button and dragging draws, with a real mouse too', async ({ page }) => {
+  await ready(page);
+  await page.mouse.move(700, 120);
+  await page.mouse.down();
+  for (let i = 0; i <= 20; i++) await page.mouse.move(700 + i * 12, 120 + Math.sin(i / 2) * 30);
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  expect(await inked(page)).toBeGreaterThan(200);
 });
 
 test('drawing appears then fades', async ({ page }) => {

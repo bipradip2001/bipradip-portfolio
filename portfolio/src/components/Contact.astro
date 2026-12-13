@@ -3,7 +3,6 @@ import Doodle from './Doodle.astro';
 import { profile, budgets } from '../data/site';
 import { FORMSPREE_ENDPOINT } from '../config';
 import TornEdge from './TornEdge.astro';
-import Scribble from './Scribble.astro';
 ---
 <section id="contact" class="section contact" aria-labelledby="contact-title">
   <Doodle kind="megaphone" />
@@ -20,7 +19,11 @@ import Scribble from './Scribble.astro';
       <p class="contact__loc">{profile.location}</p>
     </div>
     <div class="contact__formwrap">
-    <p class="contact__note hand" aria-hidden="true">let's talk <Scribble kind="arrow" color="ink" class="contact__arrow" /></p>
+    <svg class="contact__note" viewBox="0 0 280 110" aria-hidden="true" focusable="false">
+      <text class="talk__t" x="8" y="52">let's talk</text>
+      <path class="talk__arrow" pathLength="1" d="M196 36 C 236 30, 262 56, 246 96" />
+      <path class="talk__head" pathLength="1" d="M232 84 L246 99 L258 84" />
+    </svg>
     <form class="form" action={FORMSPREE_ENDPOINT} method="POST" novalidate={false}>
       <TornEdge position="top" fill="paper" />
       <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
@@ -79,11 +82,24 @@ import Scribble from './Scribble.astro';
   .form__status.is-error { color: #b3261e; }
   .footer { display: flex; justify-content: space-between; padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--muted-2); font-size: .85rem; max-width: var(--maxw); margin: 0 auto; }
   .footer a:hover { color: var(--accent-ink); }
-  /* "let's talk" hangs off the form's left edge, its arrow pointing into the page */
-  .contact__formwrap { position: relative; }
-  .contact__note { position: absolute; right: calc(100% + 3.2rem); top: 2.2rem; margin: 0; white-space: nowrap; font-size: 2.1rem; font-weight: 700; rotate: -6deg; }
-  .contact__arrow { position: absolute; left: calc(100% + .2rem); top: .4rem; rotate: 62deg; }
-  @media (max-width: 767px) { .contact__grid, .form { grid-template-columns: 1fr; } .contact__note { display: none; } }
+  /* "let's talk" sits above the form's corner, writes itself out, the arrow swoops down into the form, then it all starts over */
+  .contact__formwrap { position: relative; margin-top: 4.5rem; }
+  .contact__note { position: absolute; z-index: 3; left: -.5rem; bottom: calc(100% - 1.6rem); width: 250px; height: auto; overflow: visible; rotate: -5deg; pointer-events: none; }
+  .talk__t { font-family: var(--font-hand); font-weight: 700; font-size: 50px; fill: var(--ink); stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 420; stroke-dashoffset: 0; }
+  .talk__arrow, .talk__head { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  html.motion .talk__t { animation: talk-write 6s ease-in-out infinite; }
+  html.motion .talk__arrow { animation: talk-arrow 6s ease-in-out infinite; }
+  html.motion .talk__head { animation: talk-head 6s ease-in-out infinite; }
+  @keyframes talk-write {
+    0% { stroke-dashoffset: 420; fill-opacity: 0; opacity: 1; }
+    32% { stroke-dashoffset: 0; fill-opacity: 0; }
+    42% { fill-opacity: 1; }
+    86% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 1; }
+    96%, 100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 0; }
+  }
+  @keyframes talk-arrow { 0%, 36% { stroke-dashoffset: 1; opacity: 1; } 50%, 86% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes talk-head { 0%, 50% { stroke-dashoffset: 1; opacity: 1; } 56%, 86% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @media (max-width: 767px) { .contact__grid, .form { grid-template-columns: 1fr; } .contact__note { width: 190px; } }
 
   /* a sent message folds away into a paper plane; "sent!" is left behind */
   .form__plane, .form__sent { position: absolute; pointer-events: none; opacity: 0; margin: 0; }

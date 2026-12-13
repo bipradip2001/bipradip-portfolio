@@ -4,9 +4,9 @@ import * as site from '../../src/data/site';
 describe('site content', () => {
   it('stats match resume', () => {
     expect(site.stats.map((s) => [s.value, s.suffix])).toEqual([
-      [11.6, 'x'], [375, '%'], [150, '+'], [500, '+'], [40, '+'],
+      [375, '%'], [150, '+'], [500, '+'], [40, '+'],
     ]);
-    expect(site.stats[0].label).toMatch(/ROAS/);
+    expect(JSON.stringify(site)).not.toMatch(/ROAS|11\.6/);
   });
 
   it('roles match resume', () => {
@@ -22,7 +22,7 @@ describe('site content', () => {
     expect(site.projects.filter((p) => p.results).map((p) => p.slug)).toEqual(['ksfic']);
     expect(site.projects[0].results).toEqual([
       { value: '30–40%', label: 'more digital reach' },
-      { value: '11.6x', label: 'ROAS' },
+      { value: '10–15K', label: 'website visitors a month, on the site I built' },
     ]);
     for (const p of site.projects) expect(p.credit).toBe('at Sukha Dukha Media');
   });
@@ -106,6 +106,9 @@ describe('round 2 media', () => {
   });
   it('long-form clips are 16:9', () => {
     expect(site.longform.length).toBeGreaterThanOrEqual(3);
+    // one cut per film: no source shows up twice
+    const base = site.longform.map((r) => r.loop.replace(/-\d+$/, ''));
+    expect(new Set(base).size).toBe(base.length);
     for (const r of site.longform) expect(Math.abs(m[r.loop].w / m[r.loop].h - 16 / 9), r.loop).toBeLessThan(0.02);
   });
   it('Typography preview is not blank', async () => {

@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('stats count up to the resume values', async ({ page }) => {
   await page.goto('/');
   await page.locator('#proof').scrollIntoViewIfNeeded();
-  await expect(page.locator('#proof .stat__value')).toHaveText(['11.6x', '375%', '150+', '500+', '40+'], { timeout: 4000 });
+  await expect(page.locator('#proof .stat__value')).toHaveText(['375%', '150+', '500+', '40+'], { timeout: 4000 });
 });
 
 test('loader shows on first visit and is gone within 2.5s', async ({ page }) => {
@@ -87,7 +87,7 @@ test.describe('reduced motion', () => {
     await expect(page.locator('.loader')).toBeHidden({ timeout: 200 });
     const op = await page.locator('h1 .line__inner').first().evaluate((e) => getComputedStyle(e).transform);
     expect(op === 'none' || op === 'matrix(1, 0, 0, 1, 0, 0)').toBe(true);
-    await expect(page.locator('#proof .stat__value').first()).toHaveText('11.6x');
+    await expect(page.locator('#proof .stat__value').first()).toHaveText('375%');
   });
 });
 
@@ -112,7 +112,7 @@ test('poster is shown whole', async ({ page }) => {
 });
 
 // ---- round 2: still poster, gluey tape, reference highlights ----
-test('hero poster is tilted and stays still; only the tape moves', async ({ page }) => {
+test('hero poster is tilted and stays still; only the tape and doodles move', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const poster = page.locator('figure.hero__poster');
@@ -122,14 +122,18 @@ test('hero poster is tilted and stays still; only the tape moves', async ({ page
   expect(Math.abs(rot)).toBeLessThanOrEqual(5);
   const moving = await poster.evaluate((e) => e.getAnimations({ subtree: true })
     .map((a) => (a as CSSAnimation).effect?.target as Element)
-    .filter((t) => t && !t.closest('.tape')).length);
+    .filter((t) => t && !t.closest('.tape, .peel, .hero__plane, .hero__star, .hero__sparks')).length);
   expect(moving).toBe(0);
 });
 
 test('tape glues on with beads of glue', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.hero__poster .tape')).toHaveCount(2);
-  await expect(page.locator('.hero__poster .tape .glue')).toHaveCount(5);
+  await expect(page.locator('.hero__poster .tape')).toHaveCount(1);
+  await expect(page.locator('.hero__poster .tape .glue')).toHaveCount(3);
+  // the second tape has too little glue: its loose half keeps lifting off the corner
+  const loose = page.locator('.hero__poster .peel__loose');
+  await expect(loose).toHaveCount(1);
+  expect(await loose.evaluate((e) => [getComputedStyle(e).animationName, getComputedStyle(e).animationIterationCount])).toEqual(['peel', 'infinite']);
 });
 
 test('reference highlights in the hero', async ({ page }) => {
@@ -137,7 +141,7 @@ test('reference highlights in the hero', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.hero__title .sel')).toHaveText('Marketing');
   expect(await page.locator('.hero__bubble').evaluate((e) => getComputedStyle(e, '::before').content)).toContain("(that's me!)");
-  await expect(page.locator('.hero__title .scribble--loops')).toHaveCount(1);
+  await expect(page.locator('.hero__title .scribble--loops')).toHaveCount(0);
   await expect(page.locator('.hero__title .scribble--underline.scribble--red')).toHaveCount(1);
   await expect(page.locator('.hero__scrawl')).toHaveText('500+ creatives, not a typo');
   await expect(page.locator('.hero__note')).toHaveCount(0);

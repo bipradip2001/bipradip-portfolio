@@ -14,11 +14,11 @@ import { tools, toolGroups } from '../data/site';
         <h3 class="tools__label hand">{g}</h3>
         <ul class="tools__grid">
           {tools.filter((t) => t.group === g).map((t, i) => (
-            <li class="tool" style={`--d:${(i % 4) * 0.7}s;--tilt:${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg`}>
+            <li class="tool" style={`--d:${(i % 4) * 0.7}s;--tilt:${[-1.5, 1, -0.5, 1.5, -1][i % 5]}deg;--tape:${[-4, 3, -2][i % 3]}deg`}>
               <img class="tool__logo" src={t.logo} alt="" width="40" height="40" loading="lazy" decoding="async" />
               <span class="tool__name">{t.name}</span>
               <span class="tool__use">{t.use}</span>
-              <span class="tool__corner" aria-hidden="true"></span>
+              <span class="tool__tape" aria-hidden="true"></span>
             </li>
           ))}
         </ul>
@@ -29,16 +29,21 @@ import { tools, toolGroups } from '../data/site';
 <style is:global>
   .tools__groups { display: grid; gap: clamp(1.8rem, 4vw, 2.6rem); }
   .tools__label { margin: 0 0 .7rem; font-size: 1.7rem; font-weight: 700; color: var(--accent-ink); }
-  .tools__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 44vw), 1fr)); gap: 1rem; }
-  /* each tool is a vinyl sticker: white edge, a corner that peels up on hover */
-  .tool { position: relative; border: 3px solid #fff; outline: 1.5px solid var(--ink); border-radius: 14px; padding: 1.05rem 1.1rem 1.15rem; display: grid; gap: .2rem; align-content: start;
-    background: var(--paper-2); box-shadow: 2px 3px 0 rgba(21,21,21,.85); rotate: var(--tilt, 0deg); transition: rotate .4s var(--ease-out), transform .4s var(--ease-out);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0px), calc(100% - 0px) 100%, 0 100%); }
-  .tool:hover { rotate: 0deg; transform: translateY(-4px); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%); }
-  .tool__corner { position: absolute; right: -3px; bottom: -3px; width: 26px; height: 26px; pointer-events: none;
-    background: linear-gradient(135deg, #e9e4d6 0 50%, transparent 50%); border-top-left-radius: 4px; box-shadow: -2px -2px 3px rgba(21,21,21,.18);
-    transform-origin: 100% 100%; transform: scale(0); transition: transform .35s var(--ease-out); }
-  .tool:hover .tool__corner { transform: scale(1); }
+  .tools__grid { list-style: none; margin: 0; padding: .6rem 0 0; isolation: isolate; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(180px, 44vw), 1fr)); gap: 1rem; }
+  /* each tool is a scrap of real paper: grainy, fibrous, a soft shadow and corners that lift off the page */
+  .tool { position: relative; padding: 1.05rem 1.1rem 1.15rem; display: grid; gap: .2rem; align-content: start; border-radius: 2px;
+    background-color: #fcf9f1;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .46 0 0 0 0 .38 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E"),
+      linear-gradient(160deg, rgba(255,255,255,.7), rgba(234,226,208,.35));
+    box-shadow: 0 1px 1px rgba(60,50,30,.12), 0 4px 10px -2px rgba(60,50,30,.16), 0 14px 16px -12px rgba(60,50,30,.3); rotate: var(--tilt, 0deg); transition: rotate .4s var(--ease-out), transform .4s var(--ease-out), box-shadow .4s; }
+  .tool:hover { rotate: 0deg; transform: translateY(-5px); box-shadow: 0 1px 1px rgba(60,50,30,.1), 0 12px 22px rgba(60,50,30,.14); }
+  /* a strip of clear tape holds every other card */
+  .tool__tape { position: absolute; top: -9px; left: 50%; width: 58px; height: 18px; margin-left: -29px; rotate: var(--tape, -3deg); pointer-events: none;
+    background: rgba(255,255,255,.55); box-shadow: 0 1px 2px rgba(0,0,0,.12); backdrop-filter: blur(.5px);
+    clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 100%, 2% 96%, 0 60%, 4% 35%); }
+  .tool:nth-child(even) .tool__tape { display: none; }
   .tool__logo { width: 40px; height: 40px; object-fit: contain; margin-bottom: .55rem; animation: float 5s var(--ease-in-out) var(--d) infinite; }
   .tool__name { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; }
   .tool__use { color: var(--pencil); font-family: var(--font-hand); font-size: 1.25rem; line-height: 1.1; }

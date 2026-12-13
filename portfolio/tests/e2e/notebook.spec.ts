@@ -113,11 +113,13 @@ test('links get a red pen underline on hover', async ({ page }) => {
   await expect.poll(clip).toBe('inset(0px)');
 });
 
-test('first stat gets a thin red double-loop circle', async ({ page }) => {
+test('first stat gets a yellow marker swipe, not a circle', async ({ page }) => {
   await page.goto('/');
-  const loop = page.locator('#proof .scribble--loop2').first();
-  await expect(loop).toHaveCount(1);
-  expect(await loop.locator('path').evaluate((p) => getComputedStyle(p).stroke)).toBe('rgb(226, 85, 58)');
+  await expect(page.locator('#proof .scribble--loop2')).toHaveCount(0);
+  const swipe = page.locator('#proof .stat').first().locator('.stat__swipe');
+  await expect(swipe).toHaveCount(1);
+  await page.locator('#proof').scrollIntoViewIfNeeded();
+  await expect.poll(() => swipe.evaluate((e) => getComputedStyle(e).transform), { timeout: 5000 }).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
 });
 
 // ---- round 2: stat tallies, readable featured work ----

@@ -11,7 +11,7 @@ test('hero marks replay when the hero scrolls back into view', async ({ page }) 
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const sel = page.locator('.hero .sel');
-  const loop = page.locator('.hero .scribble--loops path');
+  const loop = page.locator('.hero .scribble--underline path');
   await expect(sel).toHaveClass(/is-in/, { timeout: 4000 });
   await expect.poll(() => loop.evaluate((p) => getComputedStyle(p).strokeDashoffset), { timeout: 4000 }).toBe('0px');
   await page.evaluate(() => window.scrollTo(0, 3000));
@@ -103,7 +103,7 @@ for (const w of [1400, 1440]) {
       const mr = m.getBoundingClientRect().left + Math.max(
         document.querySelector('.margin-progress')!.getBoundingClientRect().right - m.getBoundingClientRect().left,
         parseFloat(getComputedStyle(m, '::after').left) + parseFloat(getComputedStyle(m, '::after').width));
-      const lefts = [...document.querySelectorAll('.photo, .frame, .tool')].map((e) => e.getBoundingClientRect().left);
+      const lefts = [...document.querySelectorAll('.photo, .print, .tool')].map((e) => e.getBoundingClientRect().left);
       return { right: mr, left: Math.min(...lefts) };
     });
     expect(r.right + 3).toBeLessThanOrEqual(r.left);

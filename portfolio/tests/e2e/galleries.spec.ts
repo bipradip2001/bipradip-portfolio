@@ -8,7 +8,7 @@ test.beforeEach(async ({ page }) => {
 test('gallery counts', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#photography .photo')).toHaveCount(13);
-  await expect(page.locator('#design .frame')).toHaveCount(12);
+  await expect(page.locator('#design .print')).toHaveCount(12);
   await expect(page.locator('#motion .reels__grid .reel')).toHaveCount(reels.length);
   expect(reels.length).toBe(18);
 });
@@ -28,47 +28,62 @@ test('desktop: hovering a reel plays it', async ({ page }) => {
   await expect.poll(() => reel.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
 });
 
-test('desktop: a framed poster lifts and tilts on hover', async ({ page }) => {
+test('poster board: twelve pinned prints, no black frames', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const frame = page.locator('#design .frame').first();
-  await frame.scrollIntoViewIfNeeded();
-  await expect.poll(() => frame.evaluate((e) => getComputedStyle(e).transform), { timeout: 4000 }).toBe('none');
-  await frame.hover();
-  await expect.poll(() => frame.evaluate((e) => getComputedStyle(e).transform)).not.toBe('none');
-});
-
-test('poster sentence: words in order with frames set inline', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/');
-  await expect(page.locator('#design .wall__word')).toHaveText(['Posters', 'that', 'stop', 'the', 'scroll.']);
+  await expect(page.locator('#design .print')).toHaveCount(12);
+  await expect(page.locator('#design .pin:not(.pin--case)')).toHaveCount(12);
   await expect(page.locator('#design h2')).toHaveText('Posters that stop the scroll.');
-  await page.locator('#design .wall').scrollIntoViewIfNeeded();
-  const inline = await page.evaluate(() => {
-    const words = [...document.querySelectorAll('#design .wall__word')].map((w) => w.getBoundingClientRect());
-    return [...document.querySelectorAll<HTMLElement>('#design .frame')].filter((f) => {
-      const top = f.offsetTop + f.offsetHeight / 2 + (f.offsetParent as HTMLElement).getBoundingClientRect().top;
-      return words.some((w) => top > w.top && top < w.bottom);
-    }).length;
-  });
-  expect(inline).toBeGreaterThanOrEqual(4);
+  await expect(page.locator('#design h2')).toBeVisible();
+  const borders = await page.locator('#design .print').evaluateAll((els) => els.map((e) => getComputedStyle(e).borderTopWidth));
+  expect(new Set(borders)).toEqual(new Set(['0px']));
 });
 
-test('a framed poster opens the lightbox', async ({ page }) => {
+test('poster board: red strings run from the case pin to every poster as you scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const frame = page.locator('#design .frame').nth(3);
-  await frame.scrollIntoViewIfNeeded();
-  await frame.click();
+  const strings = page.locator('#design .board__strings path');
+  await expect(strings).toHaveCount(12);
+  const off = () => strings.evaluateAll((ps) => ps.map((p) => parseFloat(getComputedStyle(p).strokeDashoffset)));
+  expect(Math.min(...(await off()))).toBeGreaterThan(0.9);
+  await page.locator('#design .board').scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 500);
+  await expect.poll(async () => Math.max(...(await off())), { timeout: 5000 }).toBeLessThan(0.05);
+  // each string ends on its poster's pin
+  const ends = await page.evaluate(() => {
+    const b = document.querySelector('.board')!.getBoundingClientRect();
+    const svg = document.querySelector<SVGSVGElement>('.board__strings')!;
+    const s = b.width / svg.viewBox.baseVal.width;
+    const pins = [...document.querySelectorAll('.board .pin:not(.pin--case)')].map((p) => p.getBoundingClientRect());
+    return [...svg.querySelectorAll('path')].map((p, i) => {
+      const e = p.getPointAtLength(p.getTotalLength());
+      return Math.hypot(e.x * s + b.left - (pins[i].left + pins[i].width / 2), e.y * s + b.top - (pins[i].top + pins[i].height / 2));
+    });
+  });
+  for (const d of ends) expect(d).toBeLessThan(3);
+});
+
+test('a pinned poster swings on hover and opens the lightbox', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const print = page.locator('#design .print').nth(3);
+  await print.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1600);
+  const before = await print.evaluate((e) => getComputedStyle(e).rotate);
+  await print.hover();
+  await expect.poll(() => print.evaluate((e) => getComputedStyle(e).rotate)).not.toBe(before);
+  await print.click();
   await expect(page.locator('dialog.lightbox')).toHaveAttribute('open', '');
 });
 
-test.describe('poster grid on phones', () => {
+test.describe('poster board on phones', () => {
   test.use({ viewport: { width: 375, height: 812 } });
-  test('frames sit in three columns under the heading', async ({ page }) => {
+  test('prints sit in two pinned columns under the case card', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#design h2')).toBeVisible();
-    const lefts = await page.locator('#design .frame').evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().left))).size);
-    expect(lefts).toBe(3);
+    await expect(page.locator('#design .board__strings')).toBeHidden();
+    const lefts = await page.locator('#design .print').evaluateAll((els) => new Set(els.map((e) => (e as HTMLElement).offsetLeft)).size);
+    expect(lefts).toBe(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 });

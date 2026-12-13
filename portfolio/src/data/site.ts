@@ -35,7 +35,6 @@ export const profile = {
 export const marquee = ['Brand Identity', 'Content', 'Paid Media', 'Photography', 'Production'];
 
 export const stats: Stat[] = [
-  { value: 11.6, decimals: 1, suffix: 'x', label: 'ROAS on paid campaigns' },
   { value: 375, suffix: '%', label: 'Social engagement growth' },
   { value: 150, suffix: '+', label: 'Campaigns, brief to delivery' },
   { value: 500, suffix: '+', label: 'Brand creatives produced' },
@@ -50,14 +49,14 @@ export const projects: Project[] = [
     title: 'KSFIC',
     line: 'KSFIC, a Karnataka state government body. Meta + Google Ads.',
     credit,
-    tags: ['Paid Media', 'Product Photography', 'Video'],
+    tags: ['Website', 'Paid Media', 'Product Photography', 'Video'],
     cover: 'ksfic/cover',
     loop: 'reel/ksfic-power-show',
     gallery: ['ksfic/05', 'ksfic/01', 'ksfic/03', 'ksfic/02', 'ksfic/04', 'ksfic/06', 'ksfic/07'],
     videos: [{ title: 'KSFIC Website Power Show', loop: 'reel/ksfic-power-show' }],
     results: [
       { value: '30–40%', label: 'more digital reach' },
-      { value: '11.6x', label: 'ROAS' },
+      { value: '10–15K', label: 'website visitors a month, on the site I built' },
     ],
   },
   {
@@ -146,9 +145,7 @@ export const longform: Video[] = [
   { title: 'Care', loop: 'reel/care' },
   { title: 'Club House', loop: 'reel/club-house' },
   { title: 'KSFIC Website Power Show', loop: 'reel/ksfic-power-show' },
-  { title: 'Care, later', loop: 'reel/care-2' },
   { title: '3D Motion Graphics', loop: 'reel/motion-3d' },
-  { title: 'Club House, later', loop: 'reel/club-house-2' },
 ];
 
 export const roles: Role[] = [
@@ -162,7 +159,7 @@ export const roles: Role[] = [
       'Led pre-production, videography and editing for 40+ brands across social, video and BTL.',
       'Produced 500+ brand creatives with a consistent visual identity across clients.',
       'Grew social engagement 375% through content strategy and creative direction.',
-      'Ran Meta and Google Ads for KSFIC, a Karnataka state government body: reach up 30–40%, 11.6x ROAS.',
+      'Ran Meta and Google Ads for KSFIC, a Karnataka state government body: reach up 30–40%. Built their website, which now draws 10–15K visitors a month.',
     ],
   },
   {
