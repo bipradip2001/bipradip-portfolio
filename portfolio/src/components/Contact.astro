@@ -16,8 +16,9 @@ import Scribble from './Scribble.astro';
       </button>
       <a class="contact__link" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
       <p class="contact__loc">{profile.location}</p>
-      <p class="contact__note hand" aria-hidden="true">let's talk <Scribble kind="arrow" color="ink" class="contact__arrow" /></p>
     </div>
+    <div class="contact__formwrap">
+    <p class="contact__note hand" aria-hidden="true">let's talk <Scribble kind="arrow" color="ink" class="contact__arrow" /></p>
     <form class="form" action={FORMSPREE_ENDPOINT} method="POST" novalidate={false}>
       <TornEdge position="top" fill="paper" />
       <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
@@ -33,7 +34,13 @@ import Scribble from './Scribble.astro';
         <button type="submit" class="form__submit" data-magnetic><span>Send it</span> →</button>
         <p class="form__status" role="status" aria-live="polite"></p>
       </div>
+      <svg class="form__plane" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M4 30 L60 6 L38 58 L29 37 Z" fill="#fffdf8" stroke="#151515" stroke-width="2" stroke-linejoin="round" />
+        <path d="M29 37 L60 6 M29 37 L26 50 L34 44" fill="none" stroke="#151515" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+      <p class="form__sent hand" aria-hidden="true">sent!</p>
     </form>
+    </div>
   </div>
 </section>
 <footer class="footer">
@@ -69,7 +76,29 @@ import Scribble from './Scribble.astro';
   .form__status.is-error { color: #b3261e; }
   .footer { display: flex; justify-content: space-between; padding: 2rem var(--pad); border-top: 1px solid var(--line); color: var(--muted-2); font-size: .85rem; max-width: var(--maxw); margin: 0 auto; }
   .footer a:hover { color: var(--accent-ink); }
-  .contact__note { position: relative; margin: 1rem 0 0; font-size: 2rem; font-weight: 700; rotate: -6deg; width: fit-content; }
-  .contact__arrow { position: absolute; left: 100%; top: -.2rem; rotate: 10deg; }
+  /* "let's talk" hangs off the form's left edge, its arrow pointing into the page */
+  .contact__formwrap { position: relative; }
+  .contact__note { position: absolute; right: calc(100% + 3.2rem); top: 2.2rem; margin: 0; white-space: nowrap; font-size: 2.1rem; font-weight: 700; rotate: -6deg; }
+  .contact__arrow { position: absolute; left: calc(100% + .2rem); top: .4rem; rotate: 62deg; }
   @media (max-width: 767px) { .contact__grid, .form { grid-template-columns: 1fr; } .contact__note { display: none; } }
+
+  /* a sent message folds away into a paper plane; "sent!" is left behind */
+  .form__plane, .form__sent { position: absolute; pointer-events: none; opacity: 0; margin: 0; }
+  .form__plane { left: 50%; top: 42%; width: 84px; height: 84px; margin: -42px 0 0 -42px; }
+  .form__sent { left: 50%; top: 40%; translate: -50% -50%; font-size: clamp(3rem, 2rem + 3vw, 5rem); font-weight: 700; color: #c4381f; rotate: -6deg; }
+  .form.is-sent .field, .form.is-sent .form__submit { animation: form-fold .45s ease-in forwards; }
+  .form.is-sent .form__plane { animation: plane-fly 1.25s .35s cubic-bezier(.45, 0, .75, .3) forwards; }
+  .form.is-sent .form__sent { animation: sent-in .5s 1.35s ease-out forwards; }
+  @keyframes form-fold { to { opacity: 0; transform: scale(.85) rotate(-2deg); visibility: hidden; } }
+  @keyframes plane-fly {
+    0% { opacity: 1; transform: scale(.3) rotate(10deg); }
+    25% { opacity: 1; transform: scale(1) rotate(0deg); }
+    100% { opacity: 1; transform: translate(70vw, -80vh) rotate(-18deg) scale(.7); }
+  }
+  @keyframes sent-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .form.is-sent .field, .form.is-sent .form__submit { animation: none; visibility: hidden; }
+    .form.is-sent .form__plane { animation: none; }
+    .form.is-sent .form__sent { animation: none; opacity: 1; }
+  }
 </style>

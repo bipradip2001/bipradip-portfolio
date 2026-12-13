@@ -28,6 +28,7 @@ export function initContact(): void {
     btn.disabled = false;
     if (r === 'ok') {
       form.reset();
+      form.classList.add('is-sent');
       status.classList.add('is-ok');
       status.textContent = "Thanks, I'll reply within a day or two.";
     } else {

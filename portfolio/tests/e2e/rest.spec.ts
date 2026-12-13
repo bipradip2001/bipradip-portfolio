@@ -144,3 +144,47 @@ test('a tool sticker peels at the corner on hover', async ({ page }) => {
   await tool.hover();
   await expect.poll(() => corner.evaluate((e) => getComputedStyle(e).transform)).not.toBe(before);
 });
+
+// ---- round 2: contact ----
+test("let's talk sits right beside the form, pointing in", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.locator('#contact form').scrollIntoViewIfNeeded();
+  const note = (await page.locator('.contact__note').boundingBox())!;
+  const form = (await page.locator('#contact form').boundingBox())!;
+  expect(form.x - (note.x + note.width)).toBeLessThanOrEqual(60);
+  expect(note.x + note.width).toBeLessThanOrEqual(form.x + 40);
+  const mid = note.y + note.height / 2;
+  expect(mid).toBeGreaterThanOrEqual(form.y);
+  expect(mid).toBeLessThanOrEqual(form.y + form.height / 2);
+});
+
+const fillForm = async (page) => {
+  await page.fill('input[name=name]', 'Asha');
+  await page.fill('input[name=email]', 'asha@example.com');
+  await page.selectOption('select[name=budget]', { index: 1 });
+  await page.fill('textarea[name=message]', 'A launch campaign.');
+};
+
+test('a sent message folds into a paper plane and says sent!', async ({ page }) => {
+  await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
+  await page.goto('/');
+  await page.locator('#contact form').scrollIntoViewIfNeeded();
+  await fillForm(page);
+  await page.click('.form__submit');
+  await expect(page.locator('#contact form')).toHaveClass(/is-sent/);
+  await expect(page.locator('.form__sent')).toBeVisible({ timeout: 3000 });
+  await expect(page.locator('.form__sent')).toHaveText('sent!');
+  await expect(page.locator('.form__status')).toContainText("Thanks");
+});
+
+test('a failed send keeps the form, no plane', async ({ page }) => {
+  await page.route('https://formspree.io/**', (r) => r.fulfill({ status: 500, body: '{}' }));
+  await page.goto('/');
+  await page.locator('#contact form').scrollIntoViewIfNeeded();
+  await fillForm(page);
+  await page.click('.form__submit');
+  await expect(page.locator('.form__status')).toHaveClass(/is-error/);
+  await expect(page.locator('#contact form')).not.toHaveClass(/is-sent/);
+  await expect(page.locator('textarea[name=message]')).toBeVisible();
+});
