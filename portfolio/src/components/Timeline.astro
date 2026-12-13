@@ -1,8 +1,10 @@
 ---
+import Doodle from './Doodle.astro';
 import { roles, profile } from '../data/site';
 import { markNumbers } from '../lib/markNumbers';
 ---
 <section id="experience" class="section timeline" aria-labelledby="exp-title">
+  <Doodle kind="bulb" />
   <header class="sec-head">
     <p class="eyebrow">06 / experience · {profile.years} years</p>
     <h2 id="exp-title" class="display sec-title">The <span class="dim">Path</span></h2>

@@ -1,0 +1,6 @@
+---
+// A yellow sticky note with a playful pointer. Hidden on small screens.
+interface Props { text: string; tilt?: number; class?: string }
+const { text, tilt = 3, class: cls } = Astro.props;
+---
+<p class:list={['sticky', 'hand', cls]} style={`--tilt:${tilt}deg`} aria-hidden="true">{text}</p>

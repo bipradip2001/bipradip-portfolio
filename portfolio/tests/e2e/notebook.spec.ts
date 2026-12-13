@@ -185,3 +185,32 @@ test.describe('reduced motion checklist', () => {
     expect(await page.locator('.check__tick').first().evaluate((p) => getComputedStyle(p).strokeDashoffset)).toBe('0px');
   });
 });
+
+// ---- round 2: margin doodles and sticky notes ----
+test('doodles are sparse and purely decorative', async ({ page }) => {
+  await page.goto('/');
+  const per = await page.evaluate(() => [...document.querySelectorAll('main section')].map((s) => s.querySelectorAll('.doodle').length));
+  expect(Math.max(...per)).toBeLessThanOrEqual(1);
+  expect(per.filter((n) => n === 1).length).toBeGreaterThanOrEqual(3);
+  for (const d of await page.locator('.doodle').all()) await expect(d).toHaveAttribute('aria-hidden', 'true');
+});
+
+test('sticky notes hold only playful pointers and cover nothing', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const allowed = ['psst: you can draw with the pencil', 'click any photo to see it big', 'hover a reel to preview it'];
+  const notes = page.locator('.sticky');
+  const n = await notes.count();
+  expect(n).toBeGreaterThanOrEqual(2);
+  expect(n).toBeLessThanOrEqual(3);
+  for (const t of await notes.allTextContents()) expect(allowed).toContain(t.trim());
+  const hits = await page.evaluate(() => {
+    const over = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+    // headings are full-width blocks: compare against the words themselves
+    const text = (e: Element) => { const r = document.createRange(); r.selectNodeContents(e); return [...r.getClientRects()]; };
+    const things = [...[...document.querySelectorAll('main img, main video')].map((e) => e.getBoundingClientRect()),
+      ...[...document.querySelectorAll('main h2')].flatMap(text)].filter((r) => r.width > 2);
+    return [...document.querySelectorAll('.sticky')].filter((s) => things.some((t) => over(s.getBoundingClientRect(), t))).length;
+  });
+  expect(hits).toBe(0);
+});

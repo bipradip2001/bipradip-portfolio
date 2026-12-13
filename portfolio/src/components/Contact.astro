@@ -1,10 +1,12 @@
 ---
+import Doodle from './Doodle.astro';
 import { profile, budgets } from '../data/site';
 import { FORMSPREE_ENDPOINT } from '../config';
 import TornEdge from './TornEdge.astro';
 import Scribble from './Scribble.astro';
 ---
 <section id="contact" class="section contact" aria-labelledby="contact-title">
+  <Doodle kind="megaphone" />
   <p class="eyebrow">08 / contact</p>
   <h2 id="contact-title" class="display contact__title">Let's make <span class="dim">something</span> loud.</h2>
   <div class="contact__grid">

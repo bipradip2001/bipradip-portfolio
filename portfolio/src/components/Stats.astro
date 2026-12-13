@@ -1,9 +1,11 @@
 ---
+import Sticky from './Sticky.astro';
 import { stats } from '../data/site';
 import Scribble from './Scribble.astro';
 ---
 <section id="proof" class="section stats" aria-label="Results at a glance">
   <p class="eyebrow">proof, not adjectives</p>
+  <Sticky text="psst: you can draw with the pencil" tilt={4} class="sticky--proof" />
   <ul class="stats__list">
     {stats.map((s, i) => (
       <li class="stat" style={`--i:${i}`}>

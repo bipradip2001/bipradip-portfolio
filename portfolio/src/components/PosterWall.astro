@@ -1,4 +1,5 @@
 ---
+import Doodle from './Doodle.astro';
 // Posters set inline in one big sentence, each in a thin black frame.
 import Media from './Media.astro';
 import { posters, driveFolders } from '../data/site';
@@ -11,6 +12,7 @@ const heights = [1.6, 1.15, 2.2, 1.6, 1.15, 1.6, 2.2, 1.15, 1.6, 1.15, 2.2, 1.6]
 const sentence: [string, number[]][] = [['Posters', [0, 1]], ['that', [2]], ['stop', [3, 4, 5]], ['the', [6, 7]], ['scroll.', [8, 9, 10, 11]]];
 ---
 <section id="design" class="section posters" aria-labelledby="design-title">
+  <Doodle kind="star" />
   <header class="sec-head">
     <p class="eyebrow">04 / graphic design</p>
     <p class="sec-sub">Event key art, social campaigns and brand creatives.</p>
