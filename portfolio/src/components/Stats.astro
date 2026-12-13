@@ -9,7 +9,7 @@ import Scribble from './Scribble.astro';
       <li class="stat" style={`--i:${i}`}>
         <span class="scribble-wrap stat__wrap">
           <span class="stat__value" data-stat={JSON.stringify(s)}>{`${s.prefix ?? ''}${s.decimals ? s.value.toFixed(s.decimals) : s.value}${s.suffix}`}</span>
-          {i === 0 && <Scribble kind="circle" />}
+          {i === 0 && <Scribble kind="loop2" color="red" />}
           {i === 1 && <Scribble kind="underline" color="ink" />}
         </span>
         <span class="stat__label">{s.label}</span>

@@ -51,6 +51,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <script>
       import { initSmooth } from '../scripts/motion/smooth';
       import { initPencil, initMarginProgress } from '../scripts/motion/pencil';
+      import { initHighlights } from '../scripts/motion/highlights';
       import { initTransitions } from '../scripts/motion/transitions';
       import { isTouch } from '../scripts/motion/env';
       import { initVideos } from '../scripts/videos';
@@ -70,6 +71,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       document.addEventListener('astro:page-load', () => {
         initPencil();
         initMarginProgress();
+        initHighlights();
         initSmooth();
         initVideos();
         initLightbox();

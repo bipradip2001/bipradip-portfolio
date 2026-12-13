@@ -88,3 +88,41 @@ test('posters are pinned', async ({ page }) => {
   expect(await page.locator('#design .poster').count()).toBeGreaterThan(0);
   expect(missing).toBe(0);
 });
+
+// ---- round 2: highlights, scribbles and links come alive ----
+const bgSize = (page, sel: string) => page.locator(sel).first().evaluate((e) => getComputedStyle(e).backgroundSize);
+
+test('highlights sweep in when scrolled into view', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const sel = '#experience .hl';
+  expect(await bgSize(page, sel)).toMatch(/^0%/);
+  await page.locator(sel).first().scrollIntoViewIfNeeded();
+  await expect.poll(() => bgSize(page, sel), { timeout: 3000 }).toMatch(/^100%/);
+});
+
+test.describe('reduced motion highlights', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('highlights are complete straight away', async ({ page }) => {
+    await page.goto('/');
+    expect(await bgSize(page, '#experience .hl')).toMatch(/^100%/);
+  });
+});
+
+test('links get a red pen underline on hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const link = page.locator('.contact__link', { hasText: 'LinkedIn' });
+  await link.scrollIntoViewIfNeeded();
+  const clip = () => link.evaluate((e) => getComputedStyle(e, '::after').clipPath);
+  expect(await clip()).not.toBe('inset(0px)');
+  await link.hover();
+  await expect.poll(clip).toBe('inset(0px)');
+});
+
+test('first stat gets a thin red double-loop circle', async ({ page }) => {
+  await page.goto('/');
+  const loop = page.locator('#proof .scribble--loop2').first();
+  await expect(loop).toHaveCount(1);
+  expect(await loop.locator('path').evaluate((p) => getComputedStyle(p).stroke)).toBe('rgb(226, 85, 58)');
+});
