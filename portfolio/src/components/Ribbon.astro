@@ -1,0 +1,27 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<div class="ribbon-wrap">
+  <p class="visually-hidden">{items.join(', ')}</p>
+  <svg class="ribbon" viewBox="0 0 1180 300" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="ribbon-sh" x="-5%" y="-20%" width="110%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="3" flood-opacity=".16" /></filter>
+    </defs>
+    <g filter="url(#ribbon-sh)">
+      <path id="ribbon-full" class="ribbon__band" />
+      <text dy="9"><textPath class="ribbon__t1" href="#ribbon-full" data-phrase={items.map((i) => `${i}  ✦  `).join('')}></textPath></text>
+    </g>
+    <g class="ribbon__over" filter="url(#ribbon-sh)">
+      <path id="ribbon-over" class="ribbon__band" />
+      <text dy="9"><textPath class="ribbon__t2" href="#ribbon-over"></textPath></text>
+    </g>
+  </svg>
+</div>
+<style>
+  .ribbon-wrap { position: relative; margin-block: 1rem 2rem; overflow: hidden; }
+  .ribbon { display: block; width: 100%; height: auto; overflow: visible; user-select: none; }
+  .ribbon__band { fill: none; stroke: var(--marker, #ffd84a); stroke-width: 52; stroke-linecap: butt; }
+  .ribbon text, .ribbon :global(.ribbon__probe) { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; fill: var(--ink); }
+  @media (max-width: 767px) { .ribbon__over { display: none; } }
+</style>

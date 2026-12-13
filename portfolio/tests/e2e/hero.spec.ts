@@ -18,9 +18,60 @@ test('loader skipped on reload in the same session', async ({ page }) => {
   await expect(page.locator('.loader')).toBeHidden({ timeout: 300 });
 });
 
-test('marquee lists disciplines', async ({ page }) => {
+test('ribbon replaces the marquee and lists disciplines', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.marquee').first()).toContainText('Paid Media');
+  await expect(page.locator('.marquee')).toHaveCount(0);
+  await expect(page.locator('svg.ribbon')).toHaveCount(1);
+  await expect(page.locator('.ribbon-wrap .visually-hidden')).toContainText('Paid Media');
+  expect(await page.locator('.ribbon__t1').textContent()).toMatch(/PAID MEDIA|Paid Media/);
+});
+
+const offsets = (page) => page.evaluate(() => [
+  parseFloat(document.querySelector('.ribbon__t1')!.getAttribute('startOffset') || '0'),
+  parseFloat(document.querySelector('.ribbon__t2')?.getAttribute('startOffset') || 'NaN'),
+]);
+
+test('ribbon drifts and the over-crossing text stays in step', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.waitForTimeout(400);
+  const [a1, a2] = await offsets(page);
+  await page.waitForTimeout(500);
+  const [b1, b2] = await offsets(page);
+  expect(b1).not.toBe(a1);
+  expect(Math.abs((a1 - a2) - (b1 - b2))).toBeLessThan(0.5);
+});
+
+test('phone ribbon is a wave with no loop and no sideways scroll', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await expect(page.locator('.ribbon__over')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('resizing across the phone breakpoint keeps one sane ribbon', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.setViewportSize({ width: 600, height: 900 });
+  await page.waitForTimeout(300);
+  await expect(page.locator('.ribbon__over')).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForTimeout(300);
+  await expect(page.locator('.ribbon__over')).toBeVisible();
+  await expect(page.locator('svg.ribbon')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test.describe('reduced motion ribbon', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('ribbon holds still', async ({ page }) => {
+    await page.goto('/');
+    await page.waitForTimeout(300);
+    const [a] = await offsets(page);
+    await page.waitForTimeout(500);
+    const [b] = await offsets(page);
+    expect(b).toBe(a);
+  });
 });
 
 test('hero shows portrait and tagline', async ({ page }) => {

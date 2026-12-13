@@ -31,6 +31,7 @@ import Contact from '../components/Contact.astro';
     import { scrollToSection } from '../scripts/motion/smooth';
     import { initTimeline } from '../scripts/motion/timeline';
     import { initContact } from '../scripts/contact';
+    import { initRibbon } from '../scripts/motion/ribbon';
     document.addEventListener('astro:page-load', async () => {
       if (location.pathname !== '/') return;
       initStats();
@@ -39,7 +40,8 @@ import Contact from '../components/Contact.astro';
       initTimeline();
       initContact();
       if (location.hash.length > 1) requestAnimationFrame(() => scrollToSection(location.hash.slice(1), true));
-      document.addEventListener('astro:before-swap', off, { once: true });
+      const stopRibbon = initRibbon();
+      document.addEventListener('astro:before-swap', () => { off(); stopRibbon(); }, { once: true });
       await initLoader();
       revealHero();
     });
