@@ -136,7 +136,7 @@ test('reference highlights in the hero', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('.hero__title .sel')).toHaveText('Marketing');
-  await expect(page.locator('.hero__bubble')).toHaveText("(that's me!)");
+  expect(await page.locator('.hero__bubble').evaluate((e) => getComputedStyle(e, '::before').content)).toContain("(that's me!)");
   await expect(page.locator('.hero__title .scribble--loops')).toHaveCount(1);
   await expect(page.locator('.hero__title .scribble--underline.scribble--red')).toHaveCount(1);
   await expect(page.locator('.hero__scrawl')).toHaveText('500+ creatives, not a typo');

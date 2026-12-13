@@ -4,6 +4,7 @@ test('home has title and h1', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/^Bipradip Mandal/);
   await expect(page.locator('h1')).toContainText('Brand Marketing');
+  await expect(page.locator('h1')).not.toContainText("that's me");
 });
 
 test('nav anchors exist', async ({ page }) => {

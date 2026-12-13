@@ -11,11 +11,11 @@ test.beforeEach(async ({ page }) => {
   await page.waitForTimeout(1500);
 });
 
-test('custom cursor still exists and follows the mouse after navigation', async ({ page }) => {
+test('pencil still exists and follows the mouse after navigation', async ({ page }) => {
   await page.mouse.move(400, 400);
   await page.mouse.move(420, 420);
-  await expect(page.locator('.cursor')).toHaveCount(1);
-  await expect(page.locator('.cursor')).toHaveClass(/is-on/);
+  await expect(page.locator('svg.pencil')).toHaveCount(1);
+  await expect.poll(() => page.locator('svg.pencil').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41)).toBe(420);
 });
 
 test('motion class survives navigation and hero reveals', async ({ page }) => {
