@@ -40,6 +40,8 @@ export function initCursor(): void {
     label.textContent = text;
     el.classList.toggle('has-label', !!text);
     el.classList.toggle('is-hover', !!t && !text);
+    // ink cursor vanishes on the dark cutting mat; switch to paper colours there
+    el.classList.toggle('on-dark', !!(e.target as Element | null)?.closest?.('.mat'));
   }, { passive: true });
   document.addEventListener('pointerleave', () => parts?.el.classList.remove('is-on'));
 }

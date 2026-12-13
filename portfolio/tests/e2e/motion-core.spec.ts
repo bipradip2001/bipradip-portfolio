@@ -70,3 +70,31 @@ test('double-clicking Work does not leave the wipe stuck', async ({ page }) => {
   expect(await wipeOut(page)).toBe(true);
   await expect(page.locator('#work')).toBeInViewport();
 });
+
+test('a click right after a page swap still navigates', async ({ page }) => {
+  await page.goto('/work/ksfic/');
+  await page.evaluate(() => {
+    document.addEventListener('astro:after-swap', () => {
+      if (location.pathname !== '/') return;
+      setTimeout(() => (document.querySelector('a[href="/work/hunkal-stays"]') as HTMLAnchorElement)?.click(), 0);
+    }, { once: true });
+  });
+  await page.locator('.nav__logo').click();
+  await expect(page).toHaveURL(/\/work\/hunkal-stays\/?$/, { timeout: 8000 });
+  await page.waitForTimeout(1500);
+  expect(await wipeOut(page)).toBe(true);
+});
+
+test('desktop: cursor turns light over the green cutting mat', async ({ page, isMobile }) => {
+  test.skip(!!isMobile, 'desktop only');
+  await page.goto('/');
+  await expect(page.locator('.loader')).toBeHidden({ timeout: 2500 });
+  const title = page.locator('#motion-title');
+  await title.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  const box = (await title.boundingBox())!;
+  await page.mouse.move(box.x + 5, box.y + box.height / 2);
+  await page.mouse.move(box.x + 8, box.y + box.height / 2 + 2);
+  await expect(page.locator('.cursor')).toHaveClass(/on-dark/);
+  expect(await page.locator('.cursor__dot').evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgb(246, 243, 234)');
+});

@@ -15,3 +15,7 @@
 
 .transition-wipe { position: fixed; inset: 0; z-index: 9800; pointer-events: none; transform: translateY(100%);
   background: linear-gradient(180deg, var(--accent) 0 12%, var(--bg) 12%); }
+/* over the dark cutting mat (Reels): paper-coloured cursor so it stays visible */
+.cursor.on-dark .cursor__dot { background: var(--paper); }
+.cursor.on-dark .cursor__ring { border-color: rgba(246, 243, 234, .7); }
+.cursor.on-dark.has-label .cursor__ring, .cursor.on-dark.is-hover .cursor__ring { border-color: var(--accent); }
