@@ -124,3 +124,37 @@ test('home KSFIC numbers are small and handwritten', async ({ page }) => {
   expect(await s.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Caveat/);
   expect(await s.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeLessThan(30);
 });
+
+// ---- round 7 ----
+test('project photos stay inside the page and never cover the next-project link', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/work/hunkal-stays');
+  const r = await page.evaluate(() => {
+    const g = document.querySelector('.project__ggrid')!.getBoundingClientRect();
+    const next = document.querySelector('.project__next')!.getBoundingClientRect();
+    const items = [...document.querySelectorAll('.pg, .pg .media')].map((e) => e.getBoundingClientRect());
+    return { tooWide: items.filter((i) => i.right > g.right + 12).length, lowest: Math.max(...items.map((i) => i.bottom)), next: next.top, sideways: document.documentElement.scrollWidth > innerWidth + 1 };
+  });
+  expect(r.tooWide).toBe(0);
+  expect(r.lowest).toBeLessThanOrEqual(r.next);
+  expect(r.sideways).toBe(false);
+});
+
+test('a project with one film shows it big', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/work/ksfic');
+  const w = await page.locator('.project__videos .pv').first().evaluate((e) => e.getBoundingClientRect().width);
+  expect(w).toBeGreaterThan(900);
+});
+
+test('KSFIC and FirstClub pages say what I did', async ({ page }) => {
+  await page.goto('/work/ksfic');
+  const k = page.locator('.project__did .did__item');
+  await expect(k).toHaveCount(6);
+  await expect(page.locator('.project__did')).toContainText('go-to-market');
+  await expect(page.locator('.project__did')).toContainText('lakhs in sales every month');
+  await expect(page.locator('.project__did')).toContainText('leads');
+  await page.goto('/work/firstclub');
+  await expect(page.locator('.project__did')).toContainText('stakeholder meetings');
+  await expect(page.locator('.project__did')).toContainText('editing every video');
+});

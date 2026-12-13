@@ -208,7 +208,7 @@ test('contact has WhatsApp and LinkedIn buttons with their app icons', async ({ 
   await expect(wa).toHaveAttribute('href', /^https:\/\/wa\.me\/919732355504\?text=/);
   await expect(wa.locator('svg.social__icon')).toHaveCount(1);
   const li = page.locator('#contact a.social--li');
-  await expect(li).toHaveAttribute('href', 'https://linkedin.com/in/bipradip');
+  await expect(li).toHaveAttribute('href', 'https://www.linkedin.com/in/bipradip-mandal/');
   await expect(li.locator('svg.social__icon')).toHaveCount(1);
   const [a, b] = await Promise.all([wa.boundingBox(), li.boundingBox()]);
   expect(Math.abs(a!.y - b!.y)).toBeLessThan(4);

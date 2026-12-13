@@ -1,6 +1,6 @@
 # Bipradip Mandal — Portfolio
 
-Live: https://bipradip-115.netlify.app
+Live: https://bipradip-001.netlify.app
 
 Astro static site in `portfolio/`. Every push to `main` on GitHub is built and published by Netlify automatically (settings in `netlify.toml`).
 

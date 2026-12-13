@@ -42,7 +42,7 @@ describe('site content', () => {
 
   it('profile contact details', () => {
     expect(site.profile.email).toBe('bipradipm2001@gmail.com');
-    expect(site.profile.linkedin).toBe('https://linkedin.com/in/bipradip');
+    expect(site.profile.linkedin).toBe('https://www.linkedin.com/in/bipradip-mandal/');
     expect(site.profile.name).toBe('Bipradip Mandal');
   });
 });
