@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 
 test('gallery counts', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#photography .photo')).toHaveCount(12);
+  await expect(page.locator('#photography .photo')).toHaveCount(13);
   await expect(page.locator('#design .poster')).toHaveCount(12);
   await expect(page.locator('#motion .reel')).toHaveCount(reels.length);
 });

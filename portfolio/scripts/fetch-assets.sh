@@ -82,5 +82,15 @@ clip product-3 1klnTbV6vnjPdqYsaOtW4W73fltVI3Baw
 clip product-4 1i96jxU6DyYjvgJszkLAKxLGYYT_P57lB
 clip motion-2d 1A58JMWpeTdldCnrEqaSjjFhQZ8I9v8WQ
 clip motion-3d 1k9szVYhkhRWjb1fNga4Vp4Y3YhhXBPga
-clip typography 1A50GRDRZaRPHXXHnIA_7XsIdDtK6N9o6
+clip typography 1A50GRDRZaRPHXXHnIA_7XsIdDtK6N9o6 0.5
+
+# Round 2: one more photo, more vertical reels, second cuts of the long 1920x1080 films
+img photo 13-pizza.jpg 1EgKcTdRa_jm8mRo3lZlB248_P1hf7rY0
+clip travel-agency 1F-6XTDHrOnNebMz5e8AdFL2GkOxmNurB
+clip logo-mockup 1EoHF4vCOlMUzQeq-HDnllpk55m26NRde
+clip product-5 1nPu7kPmJsLNYqGLlTGrg53wLlL-VdCqG
+clip product-motion 1-MhUNNr07YMAbW-5t2l4W4Kyh8a7z6KK
+clip yoga-3 1E8snISjqGWYEuPsNwuHEBa8syHLstokq
+clip care-2 1DCuEKxzWRgmJnfvin1X18mEN_NeZQoRQ 0.65
+clip club-house-2 1xw1rhHglDSi284_Gw8-5b3BpDrl-TDO0 0.6
 echo done

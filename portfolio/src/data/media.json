@@ -251,6 +251,15 @@
     "w": 1500,
     "h": 2000
   },
+  "photo/13-pizza": {
+    "type": "image",
+    "webp": "/media/photo/13-pizza.webp",
+    "avif": "/media/photo/13-pizza.avif",
+    "webpSm": "/media/photo/13-pizza-sm.webp",
+    "avifSm": "/media/photo/13-pizza-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
   "portrait/bipradip": {
     "type": "image",
     "webp": "/media/portrait/bipradip.webp",
@@ -377,11 +386,27 @@
     "w": 1600,
     "h": 2000
   },
+  "reel/care-2": {
+    "type": "video",
+    "mp4": "/media/reel/care-2.mp4",
+    "webm": "/media/reel/care-2.webm",
+    "poster": "/media/reel/care-2.webp",
+    "w": 1280,
+    "h": 720
+  },
   "reel/care": {
     "type": "video",
     "mp4": "/media/reel/care.mp4",
     "webm": "/media/reel/care.webm",
     "poster": "/media/reel/care.webp",
+    "w": 1280,
+    "h": 720
+  },
+  "reel/club-house-2": {
+    "type": "video",
+    "mp4": "/media/reel/club-house-2.mp4",
+    "webm": "/media/reel/club-house-2.webm",
+    "poster": "/media/reel/club-house-2.webp",
     "w": 1280,
     "h": 720
   },
@@ -465,6 +490,14 @@
     "w": 1280,
     "h": 720
   },
+  "reel/logo-mockup": {
+    "type": "video",
+    "mp4": "/media/reel/logo-mockup.mp4",
+    "webm": "/media/reel/logo-mockup.webm",
+    "poster": "/media/reel/logo-mockup.webp",
+    "w": 720,
+    "h": 1280
+  },
   "reel/motion-2d": {
     "type": "video",
     "mp4": "/media/reel/motion-2d.mp4",
@@ -513,6 +546,22 @@
     "w": 720,
     "h": 1280
   },
+  "reel/product-5": {
+    "type": "video",
+    "mp4": "/media/reel/product-5.mp4",
+    "webm": "/media/reel/product-5.webm",
+    "poster": "/media/reel/product-5.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/product-motion": {
+    "type": "video",
+    "mp4": "/media/reel/product-motion.mp4",
+    "webm": "/media/reel/product-motion.webm",
+    "poster": "/media/reel/product-motion.webp",
+    "w": 720,
+    "h": 1280
+  },
   "reel/ramaiah-commerce": {
     "type": "video",
     "mp4": "/media/reel/ramaiah-commerce.mp4",
@@ -545,11 +594,27 @@
     "w": 720,
     "h": 1280
   },
+  "reel/travel-agency": {
+    "type": "video",
+    "mp4": "/media/reel/travel-agency.mp4",
+    "webm": "/media/reel/travel-agency.webm",
+    "poster": "/media/reel/travel-agency.webp",
+    "w": 720,
+    "h": 1280
+  },
   "reel/typography": {
     "type": "video",
     "mp4": "/media/reel/typography.mp4",
     "webm": "/media/reel/typography.webm",
     "poster": "/media/reel/typography.webp",
+    "w": 720,
+    "h": 1280
+  },
+  "reel/yoga-3": {
+    "type": "video",
+    "mp4": "/media/reel/yoga-3.mp4",
+    "webm": "/media/reel/yoga-3.webm",
+    "poster": "/media/reel/yoga-3.webp",
     "w": 720,
     "h": 1280
   },

@@ -111,6 +111,7 @@ export const photos: string[] = [
   'photo/01-dining', 'photo/06-bridal', 'photo/02-staircase', 'photo/09-diamond-set',
   'photo/03-lounge', 'photo/07-heirloom', 'photo/04-spiral', 'photo/10-ring',
   'photo/05-pendant', 'photo/08-necklace-green', 'photo/11-gold-rings', 'photo/12-love-drunk',
+  'photo/13-pizza',
 ];
 
 export const posters: string[] = [
@@ -120,17 +121,33 @@ export const posters: string[] = [
 ];
 
 export const reels: Video[] = [
-  { title: 'Care', loop: 'reel/care' },
-  { title: 'Club House', loop: 'reel/club-house' },
   { title: 'Grocery Swap', loop: 'reel/grocery-swap' },
   { title: 'Yoga', loop: 'reel/yoga' },
   { title: 'Product Reel', loop: 'reel/product-1' },
+  { title: 'Travel Agency Ad', loop: 'reel/travel-agency' },
   { title: 'Product Reel', loop: 'reel/product-2' },
+  { title: 'FirstClub', loop: 'reel/firstclub-1' },
   { title: 'Product Reel', loop: 'reel/product-3' },
-  { title: 'Product Reel', loop: 'reel/product-4' },
   { title: '2D Motion Graphics', loop: 'reel/motion-2d' },
-  { title: '3D Motion Graphics', loop: 'reel/motion-3d' },
+  { title: 'Hunkal Stays', loop: 'reel/hunkal-stays' },
+  { title: 'Product Reel', loop: 'reel/product-4' },
+  { title: 'Product Motion Graphics', loop: 'reel/product-motion' },
+  { title: 'Ramaiah Commerce Ad', loop: 'reel/ramaiah-commerce' },
+  { title: 'Yoga', loop: 'reel/yoga-3' },
+  { title: 'Product Reel', loop: 'reel/product-5' },
+  { title: 'FirstClub', loop: 'reel/firstclub-2' },
+  { title: 'Logo Mockup', loop: 'reel/logo-mockup' },
   { title: 'Typography', loop: 'reel/typography' },
+];
+
+/** Wide 16:9 cuts from the longer 1920x1080 films. */
+export const longform: Video[] = [
+  { title: 'Care', loop: 'reel/care' },
+  { title: 'Club House', loop: 'reel/club-house' },
+  { title: 'KSFIC Website Power Show', loop: 'reel/ksfic-power-show' },
+  { title: 'Care, later', loop: 'reel/care-2' },
+  { title: '3D Motion Graphics', loop: 'reel/motion-3d' },
+  { title: 'Club House, later', loop: 'reel/club-house-2' },
 ];
 
 export const roles: Role[] = [

@@ -60,7 +60,7 @@ describe('media keys', () => {
     expect(refs.filter((r) => !keys.has(r))).toEqual([]);
   });
   it('gallery sizes', () => {
-    expect(site.photos).toHaveLength(12);
+    expect(site.photos).toHaveLength(13);
     expect(site.posters).toHaveLength(12);
   });
 });
@@ -80,5 +80,25 @@ describe('tools', () => {
       expect(t.logo).toMatch(/^\/logos\/[a-z-]+\.svg$/);
       expect(existsSync('public' + t.logo), t.logo).toBe(true);
     }
+  });
+});
+
+import mediaJson from '../../src/data/media.json';
+import sharp from 'sharp';
+describe('round 2 media', () => {
+  const m = mediaJson as Record<string, { w: number; h: number; poster?: string }>;
+  it('13 photos', () => expect(site.photos).toHaveLength(13));
+  it('17 vertical reels, all 9:16', () => {
+    expect(site.reels).toHaveLength(17);
+    for (const r of site.reels) expect(m[r.loop].h, r.loop).toBeGreaterThan(m[r.loop].w);
+  });
+  it('long-form clips are 16:9', () => {
+    expect(site.longform.length).toBeGreaterThanOrEqual(3);
+    for (const r of site.longform) expect(Math.abs(m[r.loop].w / m[r.loop].h - 16 / 9), r.loop).toBeLessThan(0.02);
+  });
+  it('Typography preview is not blank', async () => {
+    const { channels } = await sharp('public' + m['reel/typography'].poster).stats();
+    // a near-blank frame is almost flat: little variation between pixels
+    expect(channels[0].stdev).toBeGreaterThan(20);
   });
 });
