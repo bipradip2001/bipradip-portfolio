@@ -88,8 +88,8 @@ import sharp from 'sharp';
 describe('round 2 media', () => {
   const m = mediaJson as Record<string, { w: number; h: number; poster?: string }>;
   it('13 photos', () => expect(site.photos).toHaveLength(13));
-  it('17 vertical reels, all 9:16', () => {
-    expect(site.reels).toHaveLength(17);
+  it('18 vertical reels, all 9:16', () => {
+    expect(site.reels).toHaveLength(18);
     for (const r of site.reels) expect(m[r.loop].h, r.loop).toBeGreaterThan(m[r.loop].w);
   });
   it('long-form clips are 16:9', () => {

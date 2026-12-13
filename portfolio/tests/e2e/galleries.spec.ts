@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { reels } from '../../src/data/site';
+import { reels, longform } from '../../src/data/site';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => sessionStorage.setItem('seenLoader', '1'));
@@ -9,7 +9,8 @@ test('gallery counts', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#photography .photo')).toHaveCount(13);
   await expect(page.locator('#design .frame')).toHaveCount(12);
-  await expect(page.locator('#motion .reel')).toHaveCount(reels.length);
+  await expect(page.locator('#motion .reels__grid .reel')).toHaveCount(reels.length);
+  expect(reels.length).toBe(18);
 });
 
 test('every content image has non-empty alt', async ({ page }) => {
@@ -194,4 +195,18 @@ test.describe('photo masonry phone', () => {
     expect(g.cols).toBe(2);
     expect(g.worst).toBeLessThanOrEqual(24);
   });
+});
+
+test('long-form row: wide clips that preview on hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const wide = page.locator('#motion .longform .reel');
+  await expect(wide).toHaveCount(longform.length);
+  const ratios = await wide.locator('.media').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width / e.getBoundingClientRect().height));
+  for (const r of ratios) expect(Math.abs(r - 16 / 9)).toBeLessThan(16 / 9 * 0.02);
+  await expect(page.locator('#motion .longform__title')).toHaveText('long-form, cut short');
+  const first = wide.first();
+  await first.scrollIntoViewIfNeeded();
+  await first.hover();
+  await expect.poll(() => first.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
 });

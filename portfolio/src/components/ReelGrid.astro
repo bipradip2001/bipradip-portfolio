@@ -1,6 +1,6 @@
 ---
 import Media from './Media.astro';
-import { reels, driveFolders } from '../data/site';
+import { reels, longform, driveFolders } from '../data/site';
 import DriveLink from './DriveLink.astro';
 import { lightboxFor } from '../lib/lightboxData';
 import TornEdge from './TornEdge.astro';
@@ -23,6 +23,18 @@ import TornEdge from './TornEdge.astro';
       </button>
     ))}
   </div>
+  <div class="longform">
+    <h3 class="longform__title hand">long-form, cut short</h3>
+    <div class="longform__row">
+      {longform.map((r) => (
+        <button type="button" class="reel reel--wide" data-cursor="Play" data-hover-host data-lightbox={lightboxFor(r.loop, r.title, r.full)}>
+          <Media key={r.loop} alt={`${r.title}: video preview`} play="hover" sizes="(max-width: 768px) 80vw, 30vw" />
+          <span class="reel__title">{r.title}</span>
+          <span class="reel__play" aria-hidden="true">▶</span>
+        </button>
+      ))}
+    </div>
+  </div>
   <DriveLink href={driveFolders.production} label="See all videos" />
   <TornEdge position="bottom" fill="paper" />
 </section>
@@ -44,6 +56,11 @@ import TornEdge from './TornEdge.astro';
   .reels__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 44vw), 1fr)); gap: clamp(.8rem, 1.4vw, 1.2rem); }
   .reel { all: unset; cursor: pointer; position: relative; padding: 8px; background: var(--paper-2); border-radius: 4px; display: block; box-shadow: 0 12px 28px rgba(0,0,0,.35); }
   .reel .media { aspect-ratio: 9 / 16; border-radius: 2px; }
+  .longform { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+  .longform__title { margin: 0 0 1rem; font-size: clamp(1.8rem, 1.2rem + 1.5vw, 2.6rem); font-weight: 700; color: var(--marker); rotate: -1.5deg; }
+  .longform__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.8rem, 1.4vw, 1.2rem); }
+  .reel--wide .media { aspect-ratio: 16 / 9; }
+  @media (max-width: 767px) { .longform__row { grid-template-columns: 1fr; } }
   .reel:focus-visible { outline: 2px solid var(--marker); outline-offset: 4px; }
   .reel__title { display: block; padding: .5rem .2rem .1rem; font-family: var(--font-hand); font-weight: 700; font-size: 1.25rem; line-height: 1.1; color: var(--ink); }
   .reel__play { position: absolute; top: 1.1rem; right: 1.1rem; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--ink); border: 2px solid var(--ink); font-size: .7rem; transition: transform .4s var(--ease-out); }

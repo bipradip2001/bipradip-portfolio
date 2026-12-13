@@ -137,6 +137,7 @@ export const reels: Video[] = [
   { title: 'Product Reel', loop: 'reel/product-5' },
   { title: 'FirstClub', loop: 'reel/firstclub-2' },
   { title: 'Logo Mockup', loop: 'reel/logo-mockup' },
+  { title: 'FirstClub', loop: 'reel/firstclub-3' },
   { title: 'Typography', loop: 'reel/typography' },
 ];
 
