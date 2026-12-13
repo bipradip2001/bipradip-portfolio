@@ -60,8 +60,8 @@ describe('media keys', () => {
     expect(refs.filter((r) => !keys.has(r))).toEqual([]);
   });
   it('gallery sizes', () => {
-    expect(site.photos).toHaveLength(13);
-    expect(site.posters).toHaveLength(12);
+    expect(site.photos).toHaveLength(14);
+    expect(site.posters).toHaveLength(8);
   });
 });
 
@@ -99,7 +99,7 @@ import mediaJson from '../../src/data/media.json';
 import sharp from 'sharp';
 describe('round 2 media', () => {
   const m = mediaJson as Record<string, { w: number; h: number; poster?: string }>;
-  it('13 photos', () => expect(site.photos).toHaveLength(13));
+  it('14 photos', () => expect(site.photos).toHaveLength(14));
   it('18 vertical reels, all 9:16', () => {
     expect(site.reels).toHaveLength(18);
     for (const r of site.reels) expect(m[r.loop].h, r.loop).toBeGreaterThan(m[r.loop].w);
@@ -115,5 +115,19 @@ describe('round 2 media', () => {
     const { channels } = await sharp('public' + m['reel/typography'].poster).stats();
     // a near-blank frame is almost flat: little variation between pixels
     expect(channels[0].stdev).toBeGreaterThan(20);
+  });
+});
+
+describe('round 4 content', () => {
+  it('long-form keeps three clips and no 3D motion graphics', () => {
+    expect(site.longform).toHaveLength(3);
+    expect(site.longform.map((r) => r.title).join(' ')).not.toMatch(/3D/i);
+  });
+  it('the board shows eight posters, KSFIC uses its posters', () => {
+    expect(site.posters).toHaveLength(8);
+    const k = site.projects.find((p) => p.slug === 'ksfic')!;
+    expect(k.cover).toBe('ksfic/p01-family-meals');
+    expect([k.cover, ...k.gallery].every((g) => /^ksfic\/p0\d-/.test(g))).toBe(true);
+    expect(k.tags).not.toContain('Product Photography');
   });
 });

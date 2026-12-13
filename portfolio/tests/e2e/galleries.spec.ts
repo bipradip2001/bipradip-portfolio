@@ -7,8 +7,8 @@ test.beforeEach(async ({ page }) => {
 
 test('gallery counts', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#photography .photo')).toHaveCount(13);
-  await expect(page.locator('#design .print')).toHaveCount(12);
+  await expect(page.locator('#photography .photo')).toHaveCount(14);
+  await expect(page.locator('#design .print')).toHaveCount(8);
   await expect(page.locator('#motion .reels__grid .reel')).toHaveCount(reels.length);
   expect(reels.length).toBe(18);
 });
@@ -28,39 +28,72 @@ test('desktop: hovering a reel plays it', async ({ page }) => {
   await expect.poll(() => reel.locator('video').evaluate((v: HTMLVideoElement) => v.paused), { timeout: 5000 }).toBe(false);
 });
 
-test('poster board: twelve pinned prints, no black frames', async ({ page }) => {
+test('poster board: eight bigger pinned prints, no black frames', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page.locator('#design .print')).toHaveCount(12);
-  await expect(page.locator('#design .pin:not(.pin--case)')).toHaveCount(12);
+  await expect(page.locator('#design .print')).toHaveCount(8);
+  await expect(page.locator('#design .cpin')).toHaveCount(8);
+  const w = await page.locator('#design .print').first().evaluate((e) => e.getBoundingClientRect().width);
+  expect(w).toBeGreaterThan(200);
   await expect(page.locator('#design h2')).toHaveText('Posters that stop the scroll.');
   await expect(page.locator('#design h2')).toBeVisible();
   const borders = await page.locator('#design .print').evaluateAll((els) => els.map((e) => getComputedStyle(e).borderTopWidth));
   expect(new Set(borders)).toEqual(new Set(['0px']));
 });
 
-test('poster board: red strings run from the case pin to every poster as you scroll', async ({ page }) => {
+test('poster board: strings are threaded one by one, each ending on its poster pin', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const strings = page.locator('#design .board__strings path');
-  await expect(strings).toHaveCount(12);
+  await expect(strings).toHaveCount(8);
   const off = () => strings.evaluateAll((ps) => ps.map((p) => parseFloat(getComputedStyle(p).strokeDashoffset)));
   expect(Math.min(...(await off()))).toBeGreaterThan(0.9);
   await page.locator('#design .board').scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 500);
-  await expect.poll(async () => Math.max(...(await off())), { timeout: 5000 }).toBeLessThan(0.05);
-  // each string ends on its poster's pin
+  // part way through, some strings are done and later ones not yet started: one hand, one string at a time
+  await expect.poll(async () => { const o = await off(); return o[0] < 0.05 && o[7] > 0.9; }, { timeout: 8000 }).toBe(true);
+  await expect.poll(async () => Math.max(...(await off())), { timeout: 15000 }).toBeLessThan(0.05);
   const ends = await page.evaluate(() => {
     const b = document.querySelector('.board')!.getBoundingClientRect();
     const svg = document.querySelector<SVGSVGElement>('.board__strings')!;
     const s = b.width / svg.viewBox.baseVal.width;
-    const pins = [...document.querySelectorAll('.board .pin:not(.pin--case)')].map((p) => p.getBoundingClientRect());
-    return [...svg.querySelectorAll('path')].map((p, i) => {
+    return [...document.querySelectorAll('.board .print')].map((pr, i) => {
+      const pin = (pr.querySelector('.pin--string') ?? pr.querySelector('.pin--hold'))!.getBoundingClientRect();
+      const p = svg.querySelectorAll('path')[i];
       const e = p.getPointAtLength(p.getTotalLength());
-      return Math.hypot(e.x * s + b.left - (pins[i].left + pins[i].width / 2), e.y * s + b.top - (pins[i].top + pins[i].height / 2));
+      return Math.hypot(e.x * s + b.left - (pin.left + pin.width / 2), e.y * s + b.top - (pin.top + pin.height / 2));
     });
   });
   for (const d of ends) expect(d).toBeLessThan(3);
+});
+
+test('poster board: no string runs across a poster', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.locator('#design .board').scrollIntoViewIfNeeded();
+  // once every poster has landed and every string is threaded
+  const strings = page.locator('#design .board__strings path');
+  await expect.poll(async () => Math.max(...(await strings.evaluateAll((ps) => ps.map((p) => parseFloat(getComputedStyle(p).strokeDashoffset))))), { timeout: 15000 }).toBeLessThan(0.05);
+  // walk each string and ask what lies under it
+  const hits = await page.evaluate(() => {
+    const b = document.querySelector('.board')!.getBoundingClientRect();
+    const svg = document.querySelector<SVGSVGElement>('.board__strings')!;
+    const s = b.width / svg.viewBox.baseVal.width;
+    const prints = [...document.querySelectorAll('.board .print')];
+    const out: string[] = [];
+    svg.querySelectorAll('path').forEach((p, i) => {
+      const L = p.getTotalLength();
+      const end = p.getPointAtLength(L);
+      for (let d = 12; d < L; d += 6) {
+        const pt = p.getPointAtLength(d);
+        // the pin sits just inside the poster's white border, so the string may touch the poster right at its pin
+        if (Math.hypot(pt.x - end.x, pt.y - end.y) * s < 30) continue;
+        const under = document.elementsFromPoint(pt.x * s + b.left, pt.y * s + b.top).find((e) => e.closest('.print'))?.closest('.print');
+        if (under) out.push(`string ${i} crosses poster ${prints.indexOf(under)}`);
+      }
+    });
+    return [...new Set(out)];
+  });
+  expect(hits).toEqual([]);
 });
 
 test('a pinned poster swings on hover and opens the lightbox', async ({ page }) => {

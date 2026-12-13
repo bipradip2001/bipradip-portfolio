@@ -143,6 +143,78 @@
     "w": 1080,
     "h": 1350
   },
+  "ksfic/p01-family-meals": {
+    "type": "image",
+    "webp": "/media/ksfic/p01-family-meals.webp",
+    "avif": "/media/ksfic/p01-family-meals.avif",
+    "webpSm": "/media/ksfic/p01-family-meals-sm.webp",
+    "avifSm": "/media/ksfic/p01-family-meals-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/p02-art-meets-comfort": {
+    "type": "image",
+    "webp": "/media/ksfic/p02-art-meets-comfort.webp",
+    "avif": "/media/ksfic/p02-art-meets-comfort.avif",
+    "webpSm": "/media/ksfic/p02-art-meets-comfort-sm.webp",
+    "avifSm": "/media/ksfic/p02-art-meets-comfort-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/p03-rosewood-beds": {
+    "type": "image",
+    "webp": "/media/ksfic/p03-rosewood-beds.webp",
+    "avif": "/media/ksfic/p03-rosewood-beds.avif",
+    "webpSm": "/media/ksfic/p03-rosewood-beds-sm.webp",
+    "avifSm": "/media/ksfic/p03-rosewood-beds-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/p04-teapoy": {
+    "type": "image",
+    "webp": "/media/ksfic/p04-teapoy.webp",
+    "avif": "/media/ksfic/p04-teapoy.avif",
+    "webpSm": "/media/ksfic/p04-teapoy-sm.webp",
+    "avifSm": "/media/ksfic/p04-teapoy-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/p05-families-gather": {
+    "type": "image",
+    "webp": "/media/ksfic/p05-families-gather.webp",
+    "avif": "/media/ksfic/p05-families-gather.avif",
+    "webpSm": "/media/ksfic/p05-families-gather-sm.webp",
+    "avifSm": "/media/ksfic/p05-families-gather-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/p06-chair-comfort": {
+    "type": "image",
+    "webp": "/media/ksfic/p06-chair-comfort.webp",
+    "avif": "/media/ksfic/p06-chair-comfort.avif",
+    "webpSm": "/media/ksfic/p06-chair-comfort-sm.webp",
+    "avifSm": "/media/ksfic/p06-chair-comfort-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/p07-solid-wood": {
+    "type": "image",
+    "webp": "/media/ksfic/p07-solid-wood.webp",
+    "avif": "/media/ksfic/p07-solid-wood.avif",
+    "webpSm": "/media/ksfic/p07-solid-wood-sm.webp",
+    "avifSm": "/media/ksfic/p07-solid-wood-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "ksfic/p08-simple-solid": {
+    "type": "image",
+    "webp": "/media/ksfic/p08-simple-solid.webp",
+    "avif": "/media/ksfic/p08-simple-solid.avif",
+    "webpSm": "/media/ksfic/p08-simple-solid-sm.webp",
+    "avifSm": "/media/ksfic/p08-simple-solid-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
   "photo/01-dining": {
     "type": "image",
     "webp": "/media/photo/01-dining.webp",
@@ -258,6 +330,15 @@
     "webpSm": "/media/photo/13-pizza-sm.webp",
     "avifSm": "/media/photo/13-pizza-sm.avif",
     "w": 1600,
+    "h": 2000
+  },
+  "photo/14-marble-necklace": {
+    "type": "image",
+    "webp": "/media/photo/14-marble-necklace.webp",
+    "avif": "/media/photo/14-marble-necklace.avif",
+    "webpSm": "/media/photo/14-marble-necklace-sm.webp",
+    "avifSm": "/media/photo/14-marble-necklace-sm.avif",
+    "w": 2000,
     "h": 2000
   },
   "portrait/bipradip": {
@@ -383,6 +464,60 @@
     "avif": "/media/poster/12-eat-dink-repeat.avif",
     "webpSm": "/media/poster/12-eat-dink-repeat-sm.webp",
     "avifSm": "/media/poster/12-eat-dink-repeat-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/13-coffee": {
+    "type": "image",
+    "webp": "/media/poster/13-coffee.webp",
+    "avif": "/media/poster/13-coffee.avif",
+    "webpSm": "/media/poster/13-coffee-sm.webp",
+    "avifSm": "/media/poster/13-coffee-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/14-bollywood-night": {
+    "type": "image",
+    "webp": "/media/poster/14-bollywood-night.webp",
+    "avif": "/media/poster/14-bollywood-night.avif",
+    "webpSm": "/media/poster/14-bollywood-night-sm.webp",
+    "avifSm": "/media/poster/14-bollywood-night-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/15-actfit-arena": {
+    "type": "image",
+    "webp": "/media/poster/15-actfit-arena.webp",
+    "avif": "/media/poster/15-actfit-arena.avif",
+    "webpSm": "/media/poster/15-actfit-arena-sm.webp",
+    "avifSm": "/media/poster/15-actfit-arena-sm.avif",
+    "w": 1890,
+    "h": 1890
+  },
+  "poster/16-firstclub-fruits": {
+    "type": "image",
+    "webp": "/media/poster/16-firstclub-fruits.webp",
+    "avif": "/media/poster/16-firstclub-fruits.avif",
+    "webpSm": "/media/poster/16-firstclub-fruits-sm.webp",
+    "avifSm": "/media/poster/16-firstclub-fruits-sm.avif",
+    "w": 1125,
+    "h": 2000
+  },
+  "poster/17-ksfic-art-meets-comfort": {
+    "type": "image",
+    "webp": "/media/poster/17-ksfic-art-meets-comfort.webp",
+    "avif": "/media/poster/17-ksfic-art-meets-comfort.avif",
+    "webpSm": "/media/poster/17-ksfic-art-meets-comfort-sm.webp",
+    "avifSm": "/media/poster/17-ksfic-art-meets-comfort-sm.avif",
+    "w": 1600,
+    "h": 2000
+  },
+  "poster/18-ksfic-families-gather": {
+    "type": "image",
+    "webp": "/media/poster/18-ksfic-families-gather.webp",
+    "avif": "/media/poster/18-ksfic-families-gather.avif",
+    "webpSm": "/media/poster/18-ksfic-families-gather-sm.webp",
+    "avifSm": "/media/poster/18-ksfic-families-gather-sm.avif",
     "w": 1600,
     "h": 2000
   },

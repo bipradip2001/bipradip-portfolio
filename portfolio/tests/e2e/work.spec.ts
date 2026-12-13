@@ -98,3 +98,21 @@ test('next project link wraps around', async ({ page }) => {
   await page.goto('/work/hunkal-stays');
   await expect(page.locator('a.project__next')).toHaveAttribute('href', '/work/ksfic');
 });
+
+test('KSFIC results are small handwritten numbers that write in', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/work/ksfic');
+  const v = page.locator('.result__value').first();
+  expect(await v.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeLessThan(64);
+  expect(await v.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Caveat|hand/i);
+  await v.scrollIntoViewIfNeeded();
+  await expect(page.locator('.result.is-in')).toHaveCount(2);
+});
+
+test('KSFIC page shows the posters, not product photos', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/work/ksfic');
+  await expect(page.locator('.project__cover--trio .trio__item')).toHaveCount(3);
+  const srcs = await page.locator('.project img').evaluateAll((els) => els.map((e) => (e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src));
+  expect(srcs.filter((s) => s.includes('/ksfic/')).every((s) => /\/ksfic\/p0\d-/.test(s))).toBe(true);
+});

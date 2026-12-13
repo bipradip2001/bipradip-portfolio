@@ -122,7 +122,7 @@ test('hero poster is tilted and stays still; only the tape and doodles move', as
   expect(Math.abs(rot)).toBeLessThanOrEqual(5);
   const moving = await poster.evaluate((e) => e.getAnimations({ subtree: true })
     .map((a) => (a as CSSAnimation).effect?.target as Element)
-    .filter((t) => t && !t.closest('.tape, .peel, .hero__plane, .hero__star, .hero__sparks')).length);
+    .filter((t) => t && !t.closest('.tape, .peel, .hero__plane, .flight, .hero__star, .hero__sparks, .hero__scrawl')).length);
   expect(moving).toBe(0);
 });
 
@@ -143,7 +143,8 @@ test('reference highlights in the hero', async ({ page }) => {
   expect(await page.locator('.hero__bubble').evaluate((e) => getComputedStyle(e, '::before').content)).toContain("(that's me!)");
   await expect(page.locator('.hero__title .scribble--loops')).toHaveCount(0);
   await expect(page.locator('.hero__title .scribble--underline.scribble--red')).toHaveCount(1);
-  await expect(page.locator('.hero__scrawl')).toHaveText('500+ creatives, not a typo');
+  await expect(page.locator('.hero__scrawl')).not.toContainText('500+');
+  await expect(page.locator('.hero__line')).toHaveText(['GTM plan tofinal pixel.', 'strategy first,pixels second.', 'ideas that ship,not just shine.']);
   await expect(page.locator('.hero__note')).toHaveCount(0);
 });
 
@@ -159,4 +160,28 @@ test('red scrawl note is readable', async ({ page }) => {
     return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
   });
   expect(ratio).toBeGreaterThanOrEqual(4.5);
+});
+
+// ---- round 4: plane orbits the photo with a trail that follows it; notes take turns ----
+test('the plane orbits the photo, passing behind and in front, its trail following', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const sample = () => page.evaluate(() => {
+    const pl = document.querySelector<HTMLElement>('.hero__plane')!;
+    return { z: getComputedStyle(pl).zIndex, t: pl.style.transform, back: document.querySelectorAll('.flight--back i').length, front: document.querySelectorAll('.flight--front i').length };
+  });
+  await expect.poll(async () => { const s = await sample(); return s.back + s.front; }).toBe(26);
+  const seen = new Set<string>();
+  const transforms = new Set<string>();
+  for (let i = 0; i < 16; i++) { const s = await sample(); seen.add(s.z); transforms.add(s.t); expect(s.back + s.front).toBe(26); await page.waitForTimeout(450); }
+  expect(seen).toEqual(new Set(['0', '4']));
+  expect(transforms.size).toBeGreaterThan(10);
+});
+
+test('the hero notes are written out one at a time', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await expect(page.locator('.hero__line.is-on')).toHaveCount(1);
+  const first = await page.locator('.hero__line.is-on').getAttribute('data-i');
+  await expect.poll(() => page.locator('.hero__line.is-on').getAttribute('data-i'), { timeout: 8000 }).not.toBe(first);
 });

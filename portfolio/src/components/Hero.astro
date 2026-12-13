@@ -7,6 +7,8 @@ import { profile, marquee } from '../data/site';
 // "…create brands that stand out and sell." → highlight the last phrase in orange marker.
 const tagEnd = 'stand out and sell.';
 const tagStart = profile.tagline.endsWith(tagEnd) ? profile.tagline.slice(0, -tagEnd.length) : profile.tagline;
+// handwritten notes beside the photo, written out one after another
+const scrawls: [string, string][] = [['GTM plan to', 'final pixel.'], ['strategy first,', 'pixels second.'], ['ideas that ship,', 'not just shine.']];
 const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ads Matter: 40+ brands, 500+ brand creatives, 150+ campaigns, 375% social engagement growth';
 ---
 <section id="hero" class="hero">
@@ -33,10 +35,12 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
       <Tape tone="yellow" angle={-8} class="hero__tape1" glue={3} />
       <span class="peel" aria-hidden="true"><span class="peel__stuck"></span><span class="peel__shadow"></span><span class="peel__loose"></span></span>
       <Media key={profile.portrait} alt={posterAlt} priority sizes="(max-width: 900px) 300px, 34vw" />
-      <p class="hero__scrawl hand" aria-hidden="true"><span>500+ creatives,</span> <span>not a typo</span></p>
+      <p class="hero__scrawl hand" aria-hidden="true">{scrawls.map(([a, b], i) => <span class="hero__line" data-i={i}><span>{a}</span><span>{b}</span></span>)}</p>
       <Scribble kind="arrow" color="red" class="hero__scrawl-arrow" />
       <!-- doodles that keep moving around the photo -->
-      <svg class="hero__orbit" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path d="M30 120 C 10 40, 150 0, 175 70 S 120 190, 60 160" fill="none" stroke="#151515" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round" /></svg>
+      <!-- a paper plane orbits the photo, passing behind it and back out in front, its dotted trail following -->
+      <span class="flight flight--back" aria-hidden="true"></span>
+      <span class="flight flight--front" aria-hidden="true"></span>
       <svg class="hero__plane" viewBox="0 0 40 30" aria-hidden="true" focusable="false"><path d="M2 14 L38 2 L22 28 L17 18 Z M17 18 L38 2" fill="#fff" stroke="#151515" stroke-width="1.8" stroke-linejoin="round" /></svg>
       <svg class="hero__star" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 3 L24 16 L37 17 L26 25 L30 38 L20 30 L9 38 L13 25 L3 17 L16 16 Z" fill="#ffd84a" stroke="#151515" stroke-width="2" stroke-linejoin="round" /></svg>
       <span class="hero__sparks" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -88,12 +92,11 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
   :global(html:not(.motion)) .peel__loose { transform: rotateY(-50deg); }
   :global(html:not(.motion)) .peel__shadow { opacity: 1; transform: translateX(6px) scaleX(.8); }
 
-  .hero__orbit { position: absolute; width: 190px; top: -70px; right: -110px; opacity: .55; pointer-events: none; }
-  .hero__plane { position: absolute; width: 34px; top: 0; left: 0; pointer-events: none; z-index: 3;
-    offset-path: path("M330 50 C 310 -30, 450 -70, 475 0 S 420 120, 360 90"); offset-rotate: auto; offset-distance: 0%; }
-  :global(html.motion) .hero__plane { animation: fly 7s ease-in-out infinite; }
-  :global(html:not(.motion)) .hero__plane { offset-distance: 40%; }
-  @keyframes fly { 0% { offset-distance: 0%; } 50% { offset-distance: 100%; } 100% { offset-distance: 0%; } }
+  .hero__poster :global(.media) { position: relative; z-index: 1; }
+  .flight { position: absolute; inset: 0; pointer-events: none; }
+  .flight--back { z-index: 0; } .flight--front { z-index: 4; }
+  .flight :global(i) { position: absolute; left: 0; top: 0; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%; background: var(--ink); }
+  .hero__plane { position: absolute; left: 0; top: 0; width: 34px; margin: -12px 0 0 -17px; pointer-events: none; z-index: 4; transform: translate(105%, 20%); }
   .hero__star { position: absolute; width: 46px; left: -30px; top: -28px; z-index: 3; rotate: -12deg; pointer-events: none; }
   :global(html.motion) .hero__star { animation: twirl 6s ease-in-out infinite; }
   @keyframes twirl { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(40deg) scale(1.15); } }
@@ -103,8 +106,16 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
   :global(html.motion) .hero__sparks i { animation: spark 1.8s ease-in-out infinite; }
   .hero__sparks i:nth-child(2) { animation-delay: .15s !important; } .hero__sparks i:nth-child(3) { animation-delay: .3s !important; }
   @keyframes spark { 0%, 100% { scale: 1 .4; opacity: .3; } 45% { scale: 1 1.15; opacity: 1; } }
-  .hero__scrawl { position: absolute; left: -10.5rem; bottom: 24%; margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.05; rotate: -6deg; color: #c4381f; }
-  .hero__scrawl span { display: block; }
+  .hero__scrawl { position: absolute; left: -11rem; bottom: 24%; width: 12rem; height: 4rem; margin: 0; font-size: 1.75rem; font-weight: 700; line-height: 1.05; rotate: -6deg; color: #c4381f; }
+  .hero__line { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  .hero__line > span { display: block; }
+  /* one note at a time; each line is "written" left to right */
+  :global(html.motion) .hero__line { opacity: 0; }
+  :global(html.motion) .hero__line > span { clip-path: inset(0 100% 0 0); }
+  :global(html.motion) .hero__line.is-on { opacity: 1; transition: opacity .3s; }
+  :global(html.motion) .hero__line.is-on > span { clip-path: inset(0 -5% 0 0); transition: clip-path 1.1s steps(14, end); }
+  :global(html.motion) .hero__line.is-on > span + span { transition-delay: 1.05s; }
+  :global(html:not(.motion)) .hero__line:not([data-i="0"]) { display: none; }
   .hero__poster :global(.hero__scrawl-arrow) { position: absolute; left: -5.4rem; bottom: 12%; rotate: -6deg; }
 
   /* selection box with handles, like text picked in a design tool */
@@ -128,7 +139,7 @@ const posterAlt = 'Bipradip Mandal seated on a red chair, poster reading Good Ad
     .hero { padding-top: 5.5rem; }
     .hero__grid { grid-template-columns: 1fr; padding-inline: var(--pad); }
     .hero__poster { order: -1; width: min(72vw, 300px); }
-    .hero__scrawl, .hero__poster :global(.hero__scrawl-arrow), .hero__orbit, .hero__plane { display: none; }
+    .hero__scrawl, .hero__poster :global(.hero__scrawl-arrow), .flight, .hero__plane { display: none; }
     .peel { right: -18px; width: 80px; }
   }
   :global(html.motion) .line__inner { transform: translateY(110%); }

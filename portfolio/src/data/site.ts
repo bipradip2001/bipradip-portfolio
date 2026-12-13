@@ -49,10 +49,10 @@ export const projects: Project[] = [
     title: 'KSFIC',
     line: 'KSFIC, a Karnataka state government body. Meta + Google Ads.',
     credit,
-    tags: ['Website', 'Paid Media', 'Product Photography', 'Video'],
-    cover: 'ksfic/cover',
+    tags: ['Website', 'Paid Media', 'Social Creatives', 'Video'],
+    cover: 'ksfic/p01-family-meals',
     loop: 'reel/ksfic-power-show',
-    gallery: ['ksfic/05', 'ksfic/01', 'ksfic/03', 'ksfic/02', 'ksfic/04', 'ksfic/06', 'ksfic/07'],
+    gallery: ['ksfic/p02-art-meets-comfort', 'ksfic/p03-rosewood-beds', 'ksfic/p04-teapoy', 'ksfic/p05-families-gather', 'ksfic/p06-chair-comfort', 'ksfic/p07-solid-wood', 'ksfic/p08-simple-solid'],
     videos: [{ title: 'KSFIC Website Power Show', loop: 'reel/ksfic-power-show' }],
     results: [
       { value: '30–40%', label: 'more digital reach' },
@@ -107,16 +107,14 @@ export const projects: Project[] = [
 ];
 
 export const photos: string[] = [
-  // ordered so the three masonry columns end level at desktop width
-  'photo/01-dining', 'photo/12-love-drunk', 'photo/09-diamond-set', 'photo/10-ring', 'photo/08-necklace-green',
-  'photo/13-pizza', 'photo/02-staircase', 'photo/07-heirloom', 'photo/05-pendant',
-  'photo/03-lounge', 'photo/04-spiral', 'photo/11-gold-rings', 'photo/06-bridal',
+  'photo/13-pizza', 'photo/12-love-drunk', 'photo/02-staircase', 'photo/08-necklace-green', 'photo/01-dining',
+  'photo/06-bridal', 'photo/03-lounge', 'photo/05-pendant', 'photo/10-ring', 'photo/09-diamond-set',
+  'photo/11-gold-rings', 'photo/04-spiral', 'photo/07-heirloom', 'photo/14-marble-necklace',
 ];
 
 export const posters: string[] = [
-  'poster/01-darsh-bollywood', 'poster/02-own-the-court', 'poster/05-quality-time', 'poster/04-corporate-groove',
-  'poster/03-pickler', 'poster/07-live-music', 'poster/09-caregiver', 'poster/06-drop-dink',
-  'poster/10-savanth', 'poster/08-ready-to-pickle', 'poster/11-what-is-pickleball', 'poster/12-eat-dink-repeat',
+  'poster/14-bollywood-night', 'poster/13-coffee', 'poster/02-own-the-court', 'poster/17-ksfic-art-meets-comfort',
+  'poster/15-actfit-arena', 'poster/16-firstclub-fruits', 'poster/03-pickler', 'poster/18-ksfic-families-gather',
 ];
 
 export const reels: Video[] = [
@@ -145,7 +143,6 @@ export const longform: Video[] = [
   { title: 'Care', loop: 'reel/care' },
   { title: 'Club House', loop: 'reel/club-house' },
   { title: 'KSFIC Website Power Show', loop: 'reel/ksfic-power-show' },
-  { title: '3D Motion Graphics', loop: 'reel/motion-3d' },
 ];
 
 export const roles: Role[] = [

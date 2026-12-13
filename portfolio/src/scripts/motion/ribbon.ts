@@ -54,6 +54,7 @@ export function initRibbon(): () => void {
     if (shape.over) {
       const prev = shape.segs[shape.over - 1].trim().split(/[ ,]+/);
       over.setAttribute('d', `M ${prev[prev.length - 2]} ${prev[prev.length - 1]} ${shape.segs.slice(shape.over).join(' ')}`);
+      svg.querySelector('.ribbon__overshade')?.setAttribute('d', over.getAttribute('d')!);
       before = lengthOf(svg, shape.segs.slice(0, shape.over).join(' '));
     } else {
       over.removeAttribute('d');

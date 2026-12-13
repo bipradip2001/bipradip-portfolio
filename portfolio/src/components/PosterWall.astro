@@ -1,17 +1,26 @@
 ---
-// Posters pinned to the page like a detective's board: prints held by red pins, red string running
-// from the case card in the middle out to every poster, drawn in as the board scrolls into view.
+// Posters pinned round a case card like a detective's board. Every poster is pinned on the edge that faces the
+// card, so the red string only ever runs through the gaps, never across a poster. The strings are threaded one at a
+// time when the board comes into view, as if an invisible hand were pinning them up.
 import Media from './Media.astro';
 import { posters, driveFolders } from '../data/site';
 import DriveLink from './DriveLink.astro';
 import { lightboxFor } from '../lib/lightboxData';
 const label = (k: string) => k.split('/')[1].replace(/^\d+-/, '').replace(/-/g, ' ');
-// where each print sits on the board: left %, top %, width %, tilt deg
-const spots: [number, number, number, number][] = [
-  [2, 4, 12, -5], [18, 1, 12, 3], [34, 6, 12, -2], [53, 2, 12, 4], [69, 6, 12, -3], [85, 2, 12, 2],
-  [3, 41, 13, 3], [19, 53, 12, -4], [70, 51, 12, 3], [85, 41, 12, -2], [37, 69, 11, 2], [52, 71, 11, -3],
+type Side = 'top' | 'left' | 'right' | 'bottom';
+// left %, top %, width %, tilt deg, which side of the card the poster sits on
+const spots: [number, number, number, number, Side][] = [
+  [13, 1, 17, -3, 'top'], [41.5, 0, 17, 2, 'top'], [70, 1.5, 17, -2, 'top'],
+  [2, 35, 15, 3, 'left'], [83, 36, 16, -3, 'right'],
+  [16, 67, 13, 3, 'bottom'], [41.5, 68, 17, -2, 'bottom'], [69, 67, 17, 2, 'bottom'],
 ];
-const notes: [string, number, number, number][] = [['sold out?', 4, 82, -6], ['pickleball x4!', 84, 83, 5]];
+// where each string leaves the card: [edge, % along that edge]
+const cardPins = spots.map(([, , , , side], i) => {
+  const row = spots.filter((s) => s[4] === side);
+  const k = row.findIndex((s) => s === spots[i]);
+  return [side, row.length === 1 ? 50 : 22 + (56 * k) / (row.length - 1)] as const;
+});
+const notes: [string, number, number, number][] = [['sold out?', 2, 82, -6], ['pin it up!', 88, 84, 5]];
 ---
 <section id="design" class="section posters" aria-labelledby="design-title">
   <header class="sec-head">
@@ -21,57 +30,69 @@ const notes: [string, number, number, number][] = [['sold out?', 4, 82, -6], ['p
   <div class="board">
     <svg class="board__strings" aria-hidden="true" focusable="false"></svg>
     <div class="board__case">
+      {cardPins.map(([edge, at], i) => <span class={`cpin cpin--${edge}`} data-to={i} style={`--at:${at}%`} aria-hidden="true"></span>)}
       <span class="board__caseno hand" aria-hidden="true">case no. 04</span>
       <h2 id="design-title" class="display board__title">Posters that stop the scroll.</h2>
     </div>
-    {spots.map(([x, y, w, r], i) => (
-      <button type="button" class="print" style={`--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--i:${i}`} data-cursor="Open"
+    {spots.map(([x, y, w, r, side], i) => (
+      <button type="button" class={`print print--${side}`} style={`--x:${x}%;--y:${y}%;--w:${w}%;--r:${r}deg;--i:${i}`} data-cursor="Open"
         data-lightbox={lightboxFor(posters[i], `Poster: ${label(posters[i])}`)}>
-        <Media key={posters[i]} alt={`Poster: ${label(posters[i])}`} sizes="(max-width: 767px) 45vw, 14vw" />
+        <Media key={posters[i]} alt={`Poster: ${label(posters[i])}`} sizes="(max-width: 767px) 45vw, 18vw" />
+        <span class="pin pin--hold" aria-hidden="true"></span>
+        {side !== 'bottom' && <span class={`pin pin--string pin--${side}`} aria-hidden="true"></span>}
       </button>
     ))}
-    <span class="pin pin--case" aria-hidden="true"></span>
-    {spots.map(([x, y, w], i) => <span class="pin" style={`--x:${x + w / 2}%;--y:${y}%;--i:${i}`} aria-hidden="true"></span>)}
     {notes.map(([t, x, y, r]) => <span class="board__note hand" style={`--x:${x}%;--y:${y}%;--r:${r}deg`} aria-hidden="true">{t}</span>)}
   </div>
   <DriveLink href={driveFolders.design} label="See all designs" />
 </section>
 <style is:global>
-  .board { position: relative; aspect-ratio: 16 / 10.5; margin: 2rem 0 3rem; }
-  .board__strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
-  .board__strings path { fill: none; stroke: #c4281c; stroke-width: 1.6; stroke-linecap: round; filter: drop-shadow(0 1.5px 1px rgba(21,21,21,.25)); }
+  .board { position: relative; aspect-ratio: 16 / 12; margin: 2rem 0 3rem; }
+  .board__strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 0; }
+  .board__strings path { fill: none; stroke: #c4281c; stroke-width: 1.7; stroke-linecap: round; filter: drop-shadow(0 2px 1.5px rgba(21,21,21,.22)); }
 
-  /* the case card: a clipped sheet in the middle that every string runs back to */
-  .board__case { position: absolute; left: 33%; top: 35%; width: 34%; padding: 1.6rem 1.6rem 1.4rem; background: #fffdf6; rotate: -1.5deg; z-index: 2;
+  /* the case card in the middle; strings leave from pins on its edges */
+  .board__case { position: absolute; left: 29%; top: 38%; width: 42%; padding: 1.6rem 1.8rem 1.5rem; background: #fffdf6; rotate: -1deg; z-index: 1;
     box-shadow: 0 1px 2px rgba(21,21,21,.12), 0 10px 24px rgba(21,21,21,.12); }
   .board__caseno { display: block; color: #c4381f; font-size: 1.5rem; font-weight: 700; margin-bottom: .2rem; }
-  .board__title { margin: 0; font-size: clamp(1.6rem, .6rem + 2.4vw, 3.1rem); line-height: .95; text-transform: uppercase; letter-spacing: -0.03em; }
+  .board__title { margin: 0; font-size: clamp(1.5rem, .4rem + 2.3vw, 2.7rem); line-height: .95; text-transform: uppercase; letter-spacing: -0.03em; }
 
-  /* each poster is a print: thin white border, soft paper shadow, hung from its pin */
+  /* each poster is a print with a thin white border and a soft paper shadow, swinging from the pin that holds it */
   .print { all: unset; box-sizing: border-box; cursor: pointer; position: absolute; left: var(--x); top: var(--y); width: var(--w); z-index: 1;
-    padding: 5px; background: #fff; rotate: var(--r); transform-origin: 50% 10px;
-    box-shadow: 0 1px 1px rgba(21,21,21,.12), 0 8px 18px rgba(21,21,21,.16); transition: rotate .5s cubic-bezier(.3,1.6,.5,1), box-shadow .3s; }
+    padding: 6px; background: #fff; rotate: var(--r); transform-origin: 50% 10px;
+    box-shadow: 0 1px 1px rgba(21,21,21,.12), 0 10px 22px rgba(21,21,21,.16); transition: rotate .5s cubic-bezier(.3,1.6,.5,1), box-shadow .3s, scale .3s; }
+  .print--top { transform-origin: 50% calc(100% - 8px); }
+  .print--left { transform-origin: calc(100% - 8px) 50%; }
+  .print--right { transform-origin: 8px 50%; }
   .print .media { display: block; width: 100%; aspect-ratio: var(--ar); }
   .print .media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .print:hover, .print:focus-visible { rotate: calc(var(--r) * -1.6); z-index: 4; box-shadow: 0 2px 2px rgba(21,21,21,.12), 0 20px 34px rgba(21,21,21,.24); }
+  .print:hover, .print:focus-visible { rotate: calc(var(--r) * -1.6); scale: 1.04; z-index: 4; box-shadow: 0 2px 2px rgba(21,21,21,.12), 0 22px 38px rgba(21,21,21,.24); }
   .print:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-  /* red push pins, above the string */
-  .pin { position: absolute; left: var(--x); top: var(--y); z-index: 3; width: 16px; height: 16px; margin: -2px 0 0 -8px; border-radius: 50%; pointer-events: none;
+  /* red push pins */
+  .pin, .cpin { position: absolute; z-index: 3; width: 16px; height: 16px; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle at 35% 30%, #ff8a7a 0 18%, #d8261a 40%, #8f120b 100%); box-shadow: 1px 3px 3px rgba(21,21,21,.35); }
-  .pin--case { left: 50%; top: 35%; width: 20px; height: 20px; margin: -6px 0 0 -10px; }
+  .pin--hold { left: 50%; top: 2px; margin-left: -8px; }
+  .pin--top { left: 50%; bottom: 2px; margin-left: -8px; }
+  .pin--left { right: 2px; top: 50%; margin-top: -8px; }
+  .pin--right { left: 2px; top: 50%; margin-top: -8px; }
+  .print--top .pin--hold, .print--left .pin--hold, .print--right .pin--hold { display: none; }
+  .cpin--top { top: -6px; left: var(--at); margin-left: -8px; }
+  .cpin--bottom { bottom: -6px; left: var(--at); margin-left: -8px; }
+  .cpin--left { left: -6px; top: 50%; margin-top: -8px; }
+  .cpin--right { right: -6px; top: 50%; margin-top: -8px; }
+
   .board__note { position: absolute; left: var(--x); top: var(--y); z-index: 1; rotate: var(--r); font-size: 1.5rem; font-weight: 700; padding: .3rem .8rem .4rem;
     background: #ffe46b; box-shadow: 0 6px 12px rgba(21,21,21,.12); }
 
-  html.motion .board .print, html.motion .board .pin, html.motion .board__note { opacity: 0; }
+  html.motion .board .print, html.motion .board .cpin, html.motion .board .pin, html.motion .board__note { opacity: 0; }
 
   @media (max-width: 767px) {
-    .board { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; margin-top: 1rem; }
-    .board__strings, .pin, .board__note { display: none; }
-    .board__case { position: relative; left: auto; top: auto; width: auto; grid-column: 1 / -1; rotate: -1deg; padding: 1.1rem 1.2rem; }
     .posters { overflow-x: clip; }
-    .print { position: relative; left: auto; top: auto; width: auto; rotate: calc(var(--r) * .5); }
-    .print::before { content: ""; position: absolute; left: 50%; top: -6px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; z-index: 2;
-      background: radial-gradient(circle at 35% 30%, #ff8a7a 0 18%, #d8261a 40%, #8f120b 100%); box-shadow: 1px 2px 2px rgba(21,21,21,.35); }
+    .board { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1rem; margin-top: 1rem; align-items: start; }
+    .board__strings, .cpin, .board__note, .pin--string { display: none; }
+    .board__case { position: relative; left: auto; top: auto; width: auto; grid-column: 1 / -1; rotate: -1deg; padding: 1.1rem 1.2rem; }
+    .print { position: relative; left: auto; top: auto; width: auto; rotate: calc(var(--r) * .5); transform-origin: 50% 10px; }
+    .print .pin--hold { display: block; }
   }
 </style>

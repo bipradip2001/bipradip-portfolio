@@ -24,7 +24,7 @@ import Contact from '../components/Contact.astro';
   <Contact />
   <script>
     import { initLoader } from '../scripts/motion/loader';
-    import { revealHero } from '../scripts/motion/hero';
+    import { revealHero, initHeroExtras } from '../scripts/motion/hero';
     import { initStats } from '../scripts/motion/stats';
     import { initFeatured } from '../scripts/motion/featured';
     import { initGalleries } from '../scripts/motion/galleries';
@@ -44,7 +44,8 @@ import Contact from '../components/Contact.astro';
       const stopRibbon = initRibbon();
       let stopHero = () => {};
       const stopBoard = initBoard();
-      document.addEventListener('astro:before-swap', () => { off(); stopRibbon(); stopHero(); stopBoard(); }, { once: true });
+      const stopExtras = initHeroExtras();
+      document.addEventListener('astro:before-swap', () => { off(); stopRibbon(); stopHero(); stopBoard(); stopExtras(); }, { once: true });
       await initLoader();
       stopHero = revealHero();
     });

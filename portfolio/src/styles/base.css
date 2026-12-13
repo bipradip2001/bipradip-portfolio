@@ -133,3 +133,15 @@ html.motion :is(.hl, .hl-o, .sel):not(.is-in) { background-size: 0% 100%; }
 .sticky--photos { right: var(--pad); top: clamp(3rem, 8vh, 5.5rem); }
 .sticky--reels { right: var(--pad); top: clamp(3rem, 8vh, 5.5rem); }
 .sec-head { position: relative; }
+
+/* every button answers the pointer: it lifts, gives a little wiggle and its shadow drops away */
+:is(.hero__cta, .drive-link, .form__submit, .lightbox__close, .nav__logo, .copy-email, .project__next) { transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out), background-color .25s, color .25s; }
+:is(.hero__cta, .drive-link, .form__submit, .lightbox__close, .nav__logo):is(:hover, :focus-visible) { transform: translate(-2px, -3px); box-shadow: 5px 6px 0 var(--ink); animation: btn-wiggle .55s cubic-bezier(.3, 1.6, .5, 1); }
+:is(.hero__cta, .drive-link, .form__submit, .lightbox__close, .nav__logo):active { transform: translate(1px, 1px); box-shadow: 0 0 0 var(--ink); animation: none; }
+.copy-email:is(:hover, :focus-visible) { animation: btn-wiggle .55s cubic-bezier(.3, 1.6, .5, 1); }
+.reel:is(:hover, :focus-visible) .reel__play { animation: play-pulse 1s ease-in-out infinite; }
+@keyframes btn-wiggle { 0% { rotate: 0deg; } 30% { rotate: -3deg; } 60% { rotate: 2deg; } 100% { rotate: 0deg; } }
+@keyframes play-pulse { 0%, 100% { scale: 1; } 50% { scale: 1.18; } }
+@media (prefers-reduced-motion: reduce) {
+  :is(.hero__cta, .drive-link, .form__submit, .lightbox__close, .nav__logo, .copy-email):is(:hover, :focus-visible), .reel:hover .reel__play { animation: none; }
+}
