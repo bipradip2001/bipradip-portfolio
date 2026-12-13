@@ -58,19 +58,25 @@ export function initHeroExtras(): () => void {
     let visible = true;
     const pos = (a: number) => {
       const w = fig.offsetWidth, h = fig.offsetHeight;
-      const ex = Math.cos(a) * w * 0.72, ey = Math.sin(a) * h * 0.16;
-      return { x: w / 2 + ex * Math.cos(tilt) - ey * Math.sin(tilt), y: h * 0.42 + ex * Math.sin(tilt) + ey * Math.cos(tilt), near: Math.sin(a) > 0 };
+      const ex = Math.cos(a) * w * 0.72, ey = Math.sin(a) * h * 0.26;
+      return { x: w / 2 + ex * Math.cos(tilt) - ey * Math.sin(tilt), y: h * 0.42 + ex * Math.sin(tilt) + ey * Math.cos(tilt), near: Math.sin(a) > 0, depth: Math.sin(a) };
     };
     const t0 = performance.now();
+    let heading: number | null = null;
     const tick = (now: number) => {
       raf = 0;
       if (!visible) return;
       const a = ((now - t0) / 7000) * Math.PI * 2;
       const p = pos(a), q = pos(a + 0.02);
-      const ang = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;
-      plane.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${ang + 18}deg) scale(${p.near ? 1.15 : 0.7})`;
+      // the nose eases round to where it's heading instead of snapping, and the plane grows and shrinks smoothly
+      // with its distance; it only swaps sides of the photo at the far left and right, clear of the photo
+      const want = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;
+      if (heading === null) heading = want;
+      heading += ((((want - heading) % 360) + 540) % 360 - 180) * 0.12;
+      const size = 0.92 + 0.14 * p.depth;
+      plane.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${heading + 18}deg) scale(${size})`;
       plane.style.zIndex = p.near ? '4' : '0';
-      plane.style.opacity = p.near ? '1' : '.75';
+      plane.style.opacity = String(0.85 + 0.15 * p.depth);
       dots.forEach((d, i) => {
         const t = pos(a - 0.09 * (i + 1));
         d.style.transform = `translate(${t.x}px, ${t.y}px)`;

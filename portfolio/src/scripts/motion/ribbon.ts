@@ -54,7 +54,18 @@ export function initRibbon(): () => void {
     if (shape.over) {
       const prev = shape.segs[shape.over - 1].trim().split(/[ ,]+/);
       over.setAttribute('d', `M ${prev[prev.length - 2]} ${prev[prev.length - 1]} ${shape.segs.slice(shape.over).join(' ')}`);
-      svg.querySelector('.ribbon__overshade')?.setAttribute('d', over.getAttribute('d')!);
+      // the crossing's shadow begins only where the band starts to climb over itself, well clear of the join at
+      // the bottom of the loop, so no dark patch shows there
+      const shade = svg.querySelector<SVGPathElement>('.ribbon__overshade');
+      if (shade) {
+        shade.setAttribute('d', over.getAttribute('d')!);
+        const start = lengthOf(svg, `M ${prev[prev.length - 2]} ${prev[prev.length - 1]} ${shape.segs[shape.over]}`) * 0.6;
+        // one dash the path's full length, slid along so it begins at `start` (a zero-length leading dash would
+        // still paint a round dot of shadow at the join)
+        const L = shade.getTotalLength();
+        shade.style.strokeDasharray = `${L} ${L}`;
+        shade.style.strokeDashoffset = String(-start);
+      }
       before = lengthOf(svg, shape.segs.slice(0, shape.over).join(' '));
     } else {
       over.removeAttribute('d');

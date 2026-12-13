@@ -16,7 +16,7 @@ const { items } = Astro.props;
     <g class="ribbon__over">
       <!-- the over-crossing casts its shadow only where it actually lies across the band; no shadow where it joins,
            so the join is seamless -->
-      <path class="ribbon__overshade" pathLength="1" filter="url(#ribbon-blur)" />
+      <path class="ribbon__overshade" filter="url(#ribbon-blur)" />
       <path id="ribbon-over" class="ribbon__band" />
       <text dy="9"><textPath class="ribbon__t2" href="#ribbon-over"></textPath></text>
     </g>
@@ -27,6 +27,6 @@ const { items } = Astro.props;
   .ribbon { display: block; width: 100%; height: auto; overflow: visible; user-select: none; }
   .ribbon__band { fill: none; stroke: var(--marker, #ffd84a); stroke-width: 52; stroke-linecap: butt; }
   .ribbon text, .ribbon :global(.ribbon__probe) { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; fill: var(--ink); }
-  .ribbon__overshade { fill: none; stroke: rgba(21,21,21,.2); stroke-width: 50; stroke-linecap: round; stroke-dasharray: 0 .04 .96 0; transform: translateY(4px); }
+  .ribbon__overshade { fill: none; stroke: rgba(21,21,21,.2); stroke-width: 50; stroke-linecap: round; transform: translateY(4px); }
   @media (max-width: 767px) { .ribbon__over { display: none; } }
 </style>

@@ -52,27 +52,21 @@ export function initBoard(): () => void {
     triggers.push(ScrollTrigger.create({
       trigger: board, start: 'top 70%', once: true,
       onEnter: () => {
-        // posters land on the board, then a hand threads the string to each one in turn:
-        // the pin goes into the card, the string runs out, the pin goes into the poster
+        // posters land on the board, then a hand threads the string out from under the card to each one in turn
+        // and pushes its pin in
         tl = gsap.timeline();
-        tl.fromTo(prints, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.07, clearProps: 'transform' })
-          .to('.board .pin--hold', { opacity: 1, duration: 0.01 }, '<')
-          .fromTo('.board .pin--hold', { scale: 2.2 }, { scale: 1, duration: 0.3, ease: 'power3.in', stagger: 0.07 }, '<')
+        tl.fromTo(prints, { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out', stagger: 0.04, clearProps: 'transform' })
           .add(() => { strings = layStrings(board, svg); });
         prints.forEach((print, i) => {
-          const from = board.querySelector(`.cpin[data-to="${i}"]`);
-          const to = print.querySelector('.pin--string');
-          tl!.fromTo(from, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'power3.in' })
-            .to(strings[i], { strokeDashoffset: 0, duration: 0.85, ease: 'power1.inOut' });
-          if (to) tl!.fromTo(to, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'power3.in' });
-          tl!.add(() => {}, '+=0.08');
+          tl!.to(strings[i], { strokeDashoffset: 0, duration: 0.38, ease: 'power1.inOut' })
+            .fromTo(print.querySelector('.pin'), { opacity: 0, scale: 2 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power3.in' });
         });
-        tl.fromTo(notes, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(2)', stagger: 0.15 });
+        tl.fromTo(notes, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)', stagger: 0.1 });
       },
     }));
   } else {
     gsap.set(prints, { opacity: 0, y: 30 });
-    gsap.set('.board .pin--hold', { opacity: 1 });
+    gsap.set('.board .pin', { opacity: 1 });
     triggers.push(...ScrollTrigger.batch(prints, { start: 'top 92%', once: true, onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 0.7, ease: 'back.out(1.6)', stagger: 0.08 }) }));
   }
   return () => { removeEventListener('resize', onResize); tl?.kill(); triggers.forEach((t) => t.kill()); };

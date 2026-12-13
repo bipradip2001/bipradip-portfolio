@@ -185,3 +185,22 @@ test('the hero notes are written out one at a time', async ({ page }) => {
   const first = await page.locator('.hero__line.is-on').getAttribute('data-i');
   await expect.poll(() => page.locator('.hero__line.is-on').getAttribute('data-i'), { timeout: 8000 }).not.toBe(first);
 });
+
+test('the plane changes size smoothly as it goes round, never jumping', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const sizes = await page.evaluate(async () => {
+    const pl = document.querySelector<HTMLElement>('.hero__plane')!;
+    const out: number[] = [];
+    for (let i = 0; i < 240; i++) {
+      await new Promise((r) => requestAnimationFrame(r));
+      const m = pl.style.transform.match(/scale\(([\d.]+)\)/);
+      if (m) out.push(parseFloat(m[1]));
+    }
+    return out;
+  });
+  expect(sizes.length).toBeGreaterThan(100);
+  let worst = 0;
+  for (let i = 1; i < sizes.length; i++) worst = Math.max(worst, Math.abs(sizes[i] - sizes[i - 1]));
+  expect(worst).toBeLessThan(0.03);
+});

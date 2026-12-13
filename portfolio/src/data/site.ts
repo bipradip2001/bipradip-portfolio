@@ -114,7 +114,7 @@ export const photos: string[] = [
 
 export const posters: string[] = [
   'poster/14-bollywood-night', 'poster/13-coffee', 'poster/02-own-the-court', 'poster/17-ksfic-art-meets-comfort',
-  'poster/15-actfit-arena', 'poster/16-firstclub-fruits', 'poster/03-pickler', 'poster/18-ksfic-families-gather',
+  'poster/15-actfit-arena', 'poster/09-caregiver', 'poster/03-pickler', 'poster/18-ksfic-families-gather',
 ];
 
 export const reels: Video[] = [

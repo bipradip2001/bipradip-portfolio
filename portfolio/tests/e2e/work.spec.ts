@@ -116,3 +116,11 @@ test('KSFIC page shows the posters, not product photos', async ({ page }) => {
   const srcs = await page.locator('.project img').evaluateAll((els) => els.map((e) => (e as HTMLImageElement).currentSrc || (e as HTMLImageElement).src));
   expect(srcs.filter((s) => s.includes('/ksfic/')).every((s) => /\/ksfic\/p0\d-/.test(s))).toBe(true);
 });
+
+test('home KSFIC numbers are small and handwritten', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const s = page.locator('.spread__results strong').first();
+  expect(await s.evaluate((e) => getComputedStyle(e).fontFamily)).toMatch(/Caveat/);
+  expect(await s.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeLessThan(30);
+});
