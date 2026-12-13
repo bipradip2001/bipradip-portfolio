@@ -204,3 +204,16 @@ test('the plane changes size smoothly as it goes round, never jumping', async ({
   for (let i = 1; i < sizes.length; i++) worst = Math.max(worst, Math.abs(sizes[i] - sizes[i - 1]));
   expect(worst).toBeLessThan(0.03);
 });
+
+test('loader: the paper plane writes BM with a trail that follows it, then the page appears', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/', { waitUntil: 'commit' });
+  await expect(page.locator('.loader__plane')).toBeVisible();
+  const shown = () => page.locator('.loader__reveal').evaluate((e) => {
+    const L = (e as SVGPathElement).getTotalLength();
+    return 1 - parseFloat(getComputedStyle(e).strokeDashoffset) / L;
+  });
+  await expect.poll(shown, { timeout: 1500 }).toBeGreaterThan(0.3);
+  expect(await shown()).toBeLessThan(0.95);
+  await expect(page.locator('.loader')).toBeHidden({ timeout: 2500 });
+});

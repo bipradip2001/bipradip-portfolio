@@ -1,21 +1,54 @@
 ---
-import Tape from './Tape.astro';
+// First-visit loader: the paper plane loops in from the left and its dotted trail writes "BM." in one stroke,
+// then it shoots off the top right and the page appears. The trail is a dotted line revealed by a mask that grows
+// along the same path the plane flies.
+const flight = [
+  'M -60 410',
+  'C 80 450, 220 410, 230 340',
+  'C 238 285, 170 285, 185 335', // a loop-the-loop on the way in
+  'C 198 378, 280 370, 300 320',
+  'L 300 180', // B
+  'C 345 170, 385 195, 360 230',
+  'C 345 250, 320 250, 305 250',
+  'C 360 245, 400 280, 365 310',
+  'C 345 328, 315 325, 300 320',
+  'C 340 345, 400 345, 425 320',
+  'L 432 180', // M
+  'L 482 285',
+  'L 532 180',
+  'L 540 320',
+  'C 550 350, 600 345, 640 320', // past the full stop
+  'C 700 280, 780 190, 880 60', // and away
+].join(' ');
 ---
 <div class="loader" aria-hidden="true">
-  <div class="loader__cover">
-    <Tape tone="orange" angle={-4} class="loader__tape" />
-    <p class="loader__name marker-font">Bipradip Mandal</p>
-    <p class="loader__sub hand">portfolio · notebook no. 1</p>
-  </div>
+  <svg class="loader__sky" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" focusable="false">
+    <defs>
+      <mask id="loader-reveal" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1000" height="700">
+        <path class="loader__reveal" d={flight} />
+      </mask>
+    </defs>
+    <path class="loader__trail" d={flight} mask="url(#loader-reveal)" />
+    <path class="loader__route" d={flight} />
+    <circle class="loader__dot" cx="566" cy="318" r="7" />
+    <g class="loader__plane">
+      <path d="M2 14 L38 2 L22 28 L17 18 Z M17 18 L38 2" fill="#fffdf8" stroke="#151515" stroke-width="1.8" stroke-linejoin="round" />
+      <path d="M17 18 L19 25 L22 21" fill="none" stroke="#151515" stroke-width="1.6" stroke-linejoin="round" />
+    </g>
+  </svg>
+  <p class="loader__sub hand">bipradip mandal · portfolio</p>
 </div>
 <style>
-  .loader { display: none; position: fixed; inset: 0; z-index: 9700; align-items: center; justify-content: center; perspective: 1600px;
+  .loader { display: none; position: fixed; inset: 0; z-index: 9700; flex-direction: column; align-items: center; justify-content: center; gap: .5rem;
     background-color: var(--paper); background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 22px 22px; }
   :global(html[data-loader='on']) .loader { display: flex; }
-  .loader__cover { position: relative; width: min(78vw, 440px); aspect-ratio: 3 / 4; background: var(--accent); border: 2px solid var(--ink); border-radius: 4px 14px 14px 4px;
-    box-shadow: 8px 8px 0 var(--ink); transform-origin: left center; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; text-align: center; padding: 2rem; }
-  .loader__cover::before { content: ""; position: absolute; left: 18px; top: 0; bottom: 0; width: 3px; background: rgba(21,21,21,.25); }
-  .loader__cover :global(.loader__tape) { top: 18%; left: 50%; translate: -50% 0; width: 70%; height: 34px; }
-  .loader__name { margin: 0; font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1; color: var(--ink); position: relative; z-index: 3; }
-  .loader__sub { margin: 0; font-size: 1.5rem; color: var(--ink); }
+  .loader__sky { width: min(92vw, 900px); height: auto; overflow: visible; }
+  /* on phones the letters run wider than the screen; the lead-in and exit simply leave the edges */
+  @media (max-width: 767px) { .loader { overflow: hidden; } .loader__sky { width: 170vw; flex: none; } }
+  .loader__route { fill: none; stroke: none; }
+  .loader__reveal { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 99999; }
+  .loader__trail { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .1 13; }
+  .loader__dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2; }
+  .loader__plane path { vector-effect: non-scaling-stroke; }
+  .loader__sub { margin: -1rem 0 0; font-size: 1.5rem; color: var(--pencil); opacity: 0; }
 </style>
